@@ -4,6 +4,17 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.1 (2026-12-15)
+
+### Changed
+- The **bottom bar** sits lower, closer to the bottom edge, like the other Ctrl apps.
+
+### Fixed
+- **Sending from further up a chat** now goes to the end, to your message and the answer coming in; before, the chat stayed where you had scrolled to.
+- **"Add your API key" in a new chat** with large text or a narrow screen: the button goes under the message instead of squeezing it to a word a line.
+- **Back** tapped twice quickly could close the main screen too and leave an empty screen.
+- **Large text:** the bottom bar's tabs always fit; the selected tab's name shortens if it must.
+
 ## v0.1.0 (2026-12-15)
 
 The first Android version of AskCtrl, the Ctrl series' AI chat client for Claude, OpenAI and your own servers (until now only on Linux phones).

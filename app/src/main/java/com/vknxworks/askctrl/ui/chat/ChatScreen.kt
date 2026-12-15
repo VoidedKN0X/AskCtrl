@@ -240,6 +240,9 @@ fun ChatScreen(route: ChatRoute) {
     val ready = Providers.ready(s, keys, conv.provider)
     val busy = live != null
 
+    // Whether the list follows the end of the chat (off while you've scrolled up to read).
+    var stick by remember { mutableStateOf(true) }
+
     fun send() {
         if (busy) return
         val body = text.trimEnd()
@@ -258,6 +261,8 @@ fun ChatScreen(route: ChatRoute) {
         c.store.save(toSave)
         text = ""
         pending.clear()
+        // Sending from further up the chat goes to the end, to your message and the answer coming in.
+        stick = true
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         c.generator.generate(conv.id, uid, conv.provider, conv.model)
     }
@@ -319,7 +324,6 @@ fun ChatScreen(route: ChatRoute) {
         }
 
         val listState = rememberLazyListState()
-        var stick by remember { mutableStateOf(true) }
         LaunchedEffect(listState) {
             snapshotFlow { listState.isScrollInProgress }.collect { if (!it) stick = !listState.canScrollForward }
         }
@@ -367,14 +371,30 @@ fun ChatScreen(route: ChatRoute) {
         // The composer.
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Gutter, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!ready) {
-                Row(
+                // Narrow or large text: the button goes under the message, so the message isn't squeezed to a word a line.
+                androidx.compose.foundation.layout.BoxWithConstraints(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, RoundedCornerShape(18.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.Key, null, Modifier.size(20.dp), tint = CtrlColors.Muted)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(R.string.add_key_banner, Providers.name(s, conv.provider)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }) { Text(stringResource(R.string.add_key)) }
+                    val stacked = maxWidth / androidx.compose.ui.platform.LocalDensity.current.fontScale < 300.dp
+                    val message = @Composable { m: Modifier ->
+                        Row(m, verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Outlined.Key, null, Modifier.size(20.dp), tint = CtrlColors.Muted)
+                            Spacer(Modifier.width(10.dp))
+                            Text(stringResource(R.string.add_key_banner, Providers.name(s, conv.provider)), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    val button = @Composable { m: Modifier -> TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }, modifier = m) { Text(stringResource(R.string.add_key)) } }
+                    if (stacked) {
+                        Column(Modifier.fillMaxWidth()) {
+                            message(Modifier.padding(top = 8.dp, end = 10.dp))
+                            button(Modifier.align(Alignment.End))
+                        }
+                    } else {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            message(Modifier.weight(1f))
+                            button(Modifier)
+                        }
+                    }
                 }
             }
             if (pending.isNotEmpty()) {
