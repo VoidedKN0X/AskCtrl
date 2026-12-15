@@ -212,6 +212,7 @@ fun ProviderScreen(id: String) {
                     visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false, imeAction = ImeAction.Done),
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { saveKey() }),
+                    onEnter = { _, _ -> saveKey(); true },
                     trailingIcon = {
                         androidx.compose.foundation.layout.Row {
                             IconButton(onClick = { showKey = !showKey }) { Icon(if (showKey) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, null) }
@@ -236,6 +237,7 @@ fun ProviderScreen(id: String) {
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false, imeAction = ImeAction.Done),
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { saveUrl() }),
+                    onEnter = { _, _ -> saveUrl(); true },
                     trailingIcon = if (url.trim().trimEnd('/') != prov.baseUrl) ({ IconButton(onClick = { saveUrl() }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) } }) else null,
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                 )

@@ -126,7 +126,7 @@ While AskCtrl is locked nothing is shown; answers being written keep coming in t
 - **Voice input and voice mode:** AskCtrl has no microphone permission; use your keyboard's voice typing if it has one. Voice mode, image generation, artifacts/canvas, memory across chats and syncing with claude.ai or chatgpt.com belong to the subscription apps and accounts, not to the APIs AskCtrl uses (and a subscription can't be used through an API key).
 - **Answers after the app is closed:** an answer keeps coming while you look at other chats or switch to another app, as long as Android keeps AskCtrl running (like AskCtrl for Linux while its window is open). If Android closes the app, or you swipe it away, the answer stops where it was; there's no background service.
 - **Theme choice:** AskCtrl follows your phone's dark theme like every Ctrl app on Android; the Linux version's Theme setting is kept in backups but not shown.
-- **Enter sends:** with an on-screen keyboard there's no Shift+Enter; with **Enter sends** on, the keyboard's Enter key sends the message.
+- **Enter sends** works with the on-screen keyboard's Enter key; with a hardware keyboard, Ctrl+Enter always sends and Shift+Enter makes a new line, as on Linux.
 
 ## How AskCtrl is made
 

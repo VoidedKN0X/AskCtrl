@@ -1,4 +1,10 @@
 package com.vknxworks.askctrl.ui.components
+
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import com.vknxworks.askctrl.ui.theme.islandToggle
 import com.vknxworks.askctrl.ui.theme.islandTrack
 import com.vknxworks.askctrl.ui.theme.islandBar
@@ -367,11 +373,18 @@ fun CtrlTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
+    /** A hardware keyboard's Enter (with its modifiers: ctrl, shift); true when handled. Null: Enter as usual. */
+    onEnter: ((ctrl: Boolean, shift: Boolean) -> Boolean)? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = modifier,
+        modifier = if (onEnter == null) modifier else modifier.onPreviewKeyEvent { e ->
+            val enter = e.key == androidx.compose.ui.input.key.Key.Enter || e.key == androidx.compose.ui.input.key.Key.NumPadEnter
+            if (!enter) return@onPreviewKeyEvent false
+            if (e.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) return@onPreviewKeyEvent true
+            onEnter(e.isCtrlPressed, e.isShiftPressed)
+        },
         label = label,
         placeholder = placeholder,
         leadingIcon = leadingIcon,

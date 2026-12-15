@@ -394,6 +394,8 @@ fun ChatScreen(route: ChatRoute) {
                     placeholder = { Text(stringResource(R.string.ask_anything)) },
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (s.enterSends) ImeAction.Send else ImeAction.Default),
                     keyboardActions = KeyboardActions(onSend = { send() }),
+                    // A hardware keyboard: Ctrl+Enter always sends; Enter sends when chosen (Shift+Enter: a new line).
+                    onEnter = { ctrl, shift -> if (ctrl || (s.enterSends && !shift)) { send(); true } else false },
                     modifier = Modifier.weight(1f).heightIn(max = 180.dp),
                 )
                 Spacer(Modifier.width(8.dp))

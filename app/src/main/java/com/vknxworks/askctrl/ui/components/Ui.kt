@@ -202,8 +202,9 @@ fun GroupRow(
     titleColor: Color = CtrlColors.Text,
     showChevron: Boolean = false,
     value: String? = null,
-    onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    // Last, so a trailing lambda is the click action (never composed by mistake).
+    onClick: (() -> Unit)? = null,
 ) {
     val divider = rowNeedsDivider()
     Row(
