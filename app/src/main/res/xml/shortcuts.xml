@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the launcher icon: New chat, Projects, Usage (AskCtrl for Linux's .desktop actions). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_chat"
+        android:shortcutId="new_chat"
+        android:shortcutShortLabel="@string/new_chat">
+        <intent
+            android:action="com.vknxworks.askctrl.NEW_CHAT"
+            android:targetClass="com.vknxworks.askctrl.MainActivity"
+            android:targetPackage="com.vknxworks.askctrl" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_projects"
+        android:shortcutId="projects"
+        android:shortcutShortLabel="@string/tab_projects">
+        <intent
+            android:action="com.vknxworks.askctrl.PROJECTS"
+            android:targetClass="com.vknxworks.askctrl.MainActivity"
+            android:targetPackage="com.vknxworks.askctrl" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_usage"
+        android:shortcutId="usage"
+        android:shortcutShortLabel="@string/tab_usage">
+        <intent
+            android:action="com.vknxworks.askctrl.USAGE"
+            android:targetClass="com.vknxworks.askctrl.MainActivity"
+            android:targetPackage="com.vknxworks.askctrl" />
+    </shortcut>
+</shortcuts>

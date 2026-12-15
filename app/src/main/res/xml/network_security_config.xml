@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AskCtrl talks to Anthropic and OpenAI over HTTPS, and to the servers you add yourself at the address you
+     type, as AskCtrl for Linux does: plain HTTP is permitted for those (an Ollama or llama.cpp server on your own
+     network usually has no certificate). Redirects are never followed (Http.kt), so a key can't be sent on to
+     another host. System and user-installed CAs are trusted, for servers behind a private CA. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

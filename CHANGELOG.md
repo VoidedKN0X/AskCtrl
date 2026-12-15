@@ -1,0 +1,26 @@
+# Changelog
+
+What changed in each AskCtrl release. Every release on the [Releases page](https://github.com/VoidedKN0X/AskCtrl/releases) also lists the exact changes in that build.
+
+To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
+
+## v0.1.0 (2026-12-15)
+
+The first Android version of AskCtrl, the Ctrl series' AI chat client for Claude, OpenAI and your own servers (until now only on Linux phones).
+
+### New
+- **Chats** with search, pinned chats and sections by day; rename, pin, move to a project, export or delete.
+- **A model picker per chat** with the Claude and GPT models, your servers' models or any id you type, list prices shown; the lists can be fetched from the providers.
+- **Streaming answers** with Stop, Regenerate (also with another model), editing an earlier message into a new branch, and arrows to flip between branches.
+- **Markdown** with code colours and a copy button, tables, lists, quotes and maths shown simply (tap for the TeX).
+- **Thinking** (Claude's adaptive thinking and effort, OpenAI's reasoning effort) with the summary folded above the answer.
+- **Web search** per chat, with the sources under the answer.
+- **Attachments:** pictures (made smaller when large; HEIC photos become JPEG), PDFs and text files from the pickers or the camera, or shared to AskCtrl from another app.
+- **Projects** with their own instructions and model, and **About you** for every chat.
+- **Share** a chat, copy it as Markdown or export a `.md` file.
+- **Usage and cost** per provider and model, this month or all time, and on every answer.
+- **Prompt caching** and declined-request fallbacks for Claude.
+- **Your own OpenAI-compatible servers** (Ollama, OpenRouter, llama.cpp, vLLM, LM Studio…).
+- Chats, projects and attachments **encrypted at rest**; API keys encrypted with their own key and never in a backup.
+- **Settings backup** in the same format as AskCtrl for Linux, the **app lock** with PIN and fingerprint, **Hide in screenshots** and **Hide in recent apps**, launcher shortcuts.
+- English, Dutch, French and German.
