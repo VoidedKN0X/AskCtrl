@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vknxworks.askctrl.R
 import com.vknxworks.askctrl.ui.lock.AppLock
@@ -45,7 +46,7 @@ class MenuItem(val label: String, val icon: ImageVector? = null, val destructive
 fun MenuSheet(title: String?, items: List<MenuItem>, onDismiss: () -> Unit) {
     CtrlBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp).verticalScroll(rememberScrollState())) {
-            if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 2, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            if (title != null) Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             for (it in items) {
                 GroupRow(
                     it.label,

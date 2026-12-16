@@ -131,7 +131,7 @@ fun YouScreen() {
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, maxLines = 1)
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         plural(R.string.n_chat_one, R.string.n_chat_other, chats.size.toLong()) + " · " + plural(R.string.n_project_one, R.string.n_project_other, projects.size.toLong()),
                         style = CtrlType.Data,

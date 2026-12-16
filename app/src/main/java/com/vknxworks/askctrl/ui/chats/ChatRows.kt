@@ -130,7 +130,7 @@ fun ChatRow(c: Conversation, showProject: Boolean, menus: ChatMenuState, divider
                 }
                 Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
-                Text(whenText(c.updated), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1)
+                Text(whenText(c.updated), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val snippet = androidx.compose.runtime.remember(c.leaf, c.nodes.size) { c.snippet() }
             if (snippet.isNotEmpty()) Text(snippet, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)

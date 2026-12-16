@@ -730,7 +730,7 @@ private fun SourceChips(list: List<com.vknxworks.askctrl.data.core.Source>, open
                 "${i + 1} $host",
                 style = MaterialTheme.typography.labelMedium,
                 color = CtrlColors.Text,
-                maxLines = 1,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.clip(shape).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, shape).clickable { open(src.url) }
                     .padding(horizontal = 10.dp, vertical = 6.dp).semantics { contentDescription = src.title.ifEmpty { src.url } },
             )
@@ -767,7 +767,7 @@ private fun AttachmentChip(a: Attachment, onRemove: (() -> Unit)?) {
                 com.vknxworks.askctrl.data.core.AttachKind.PDF -> "PDF"
                 com.vknxworks.askctrl.data.core.AttachKind.TEXT -> stringResource(R.string.text)
             }
-            Text("$kind · ${Attachments.humanSize(a.size)}", style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1)
+            Text("$kind · ${Attachments.humanSize(a.size)}", style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (onRemove != null) {
             SmallAction(Icons.Outlined.Close, stringResource(R.string.remove), onClick = onRemove)
