@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -114,7 +116,10 @@ fun UsageScreen() {
             )
         }
         if (totals.isEmpty()) {
-            MessageView(Icons.Outlined.Insights, stringResource(R.string.nothing_used), stringResource(R.string.nothing_used_body), Modifier.height(280.dp))
+            // This page already scrolls and keeps clear of the bottom bar: the message takes the height it needs.
+            CompositionLocalProvider(LocalBottomClearance provides 0.dp) {
+                MessageView(Icons.Outlined.Insights, stringResource(R.string.nothing_used), stringResource(R.string.nothing_used_body), Modifier.heightIn(min = 280.dp))
+            }
         }
         for ((prov, models) in totals) {
             var sum = Usage()
