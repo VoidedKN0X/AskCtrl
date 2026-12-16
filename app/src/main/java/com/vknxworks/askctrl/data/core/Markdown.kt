@@ -459,29 +459,14 @@ object Markdown {
                 i += n
                 continue
             }
-            // Inline maths: $x$ (not "$5 and $6": no space inside the ends, no digit right after).
-            if (ch == '$' && c.getOrNull(i + 1)?.let { it != '$' && !Txt.isWs(it) } == true) {
-                var j = i + 1
-                var end: Int? = null
-                while (j < c.size) {
-                    if (c[j] == '\\') {
-                        j += 2
-                        continue
-                    }
-                    if (c[j] == '$') {
-                        if (!Txt.isWs(c[j - 1]) && c.getOrNull(j + 1)?.let { it in '0'..'9' } != true) end = j
-                        break
-                    }
-                    j++
-                }
-                if (end != null) {
-                    val src = String(sub(i + 1, end))
-                    if (!src.all { it in '0'..'9' || it == '.' || it == ',' }) {
-                        flush()
-                        out += Inline.Math(Latex.render(src))
-                        i = end + 1
-                        continue
-                    }
+            // Inline maths: $x$.
+            if (ch == '$') {
+                val m = dollarMath(c, i)
+                if (m != null) {
+                    flush()
+                    out += Inline.Math(Latex.render(m.first))
+                    i = m.second
+                    continue
                 }
             }
             // Links and images: [text](url), ![alt](url).
@@ -595,7 +580,96 @@ object Markdown {
         flush()
     }
 
-    /** The text without markup (for copying, the chat list's second line). */
+    /**
+     * Inline maths starting at the `$` at [i]: its TeX source and where the text goes on. Not "$5 and $6": no
+     * space inside the ends, no digit right after, and not only a number.
+     */
+    private fun dollarMath(c: CharArray, i: Int): Pair<String, Int>? {
+        if (c.getOrNull(i + 1)?.let { it != '$' && !Txt.isWs(it) } != true) return null
+        var j = i + 1
+        while (j < c.size) {
+            if (c[j] == '\\') {
+                j += 2
+                continue
+            }
+            if (c[j] == '$') {
+                if (Txt.isWs(c[j - 1]) || c.getOrNull(j + 1)?.let { it in '0'..'9' } == true) return null
+                val src = String(c.copyOfRange(i + 1, j))
+                return if (src.all { it in '0'..'9' || it == '.' || it == ',' }) null else src to j + 1
+            }
+            j++
+        }
+        return null
+    }
+
+    /**
+     * [s] with its maths written out the way the chat shows it ($x^2$ → x²) and everything else left as it is:
+     * for one-line titles, which are no Markdown. Code spans stay as written.
+     */
+    fun mathsPlain(s: String): String {
+        val c = s.toCharArray()
+        val out = StringBuilder()
+        var i = 0
+        while (i < c.size) {
+            val ch = c[i]
+            if (ch == '`') {
+                var n = 0
+                while (i + n < c.size && c[i + n] == '`') n++
+                val end = findSeq(c, i + n, CharArray(n) { '`' })?.let { it + n } ?: (i + n)
+                out.append(c, i, end - i)
+                i = end
+                continue
+            }
+            val delimited: Triple<Int, Int, Int>? = when {
+                ch == '$' && c.getOrNull(i + 1) == '$' -> findSeq(c, i + 2, charArrayOf('$', '$'))?.let { Triple(i + 2, it, it + 2) }
+                ch == '\\' && (c.getOrNull(i + 1) == '(' || c.getOrNull(i + 1) == '[') ->
+                    findSeq(c, i + 2, charArrayOf('\\', if (c[i + 1] == '(') ')' else ']'))?.let { Triple(i + 2, it, it + 2) }
+                else -> null
+            }
+            if (delimited != null) {
+                out.append(Latex.render(String(c.copyOfRange(delimited.first, delimited.second)).trim()).trim())
+                i = delimited.third
+                continue
+            }
+            if (ch == '$') {
+                val m = dollarMath(c, i)
+                if (m != null) {
+                    out.append(Latex.render(m.first))
+                    i = m.second
+                    continue
+                }
+            }
+            out.append(ch)
+            i++
+        }
+        return out.toString()
+    }
+
+    /** What [blocks] say, as plain text pieces in reading order: no Markdown marks, maths written out as in the chat, code as written. */
+    private fun plainBlocks(blocks: List<Block>, out: MutableList<String>) {
+        for (b in blocks) when (b) {
+            is Block.Heading -> out += plain(b.text.replace('\n', ' '))
+            is Block.Para -> out += plain(b.text.replace('\n', ' '))
+            is Block.Code -> out += b.text
+            is Block.ListBlock -> b.items.forEach { plainBlocks(it.blocks, out) }
+            is Block.Quote -> plainBlocks(b.blocks, out)
+            is Block.Table -> (b.head + b.rows.flatten()).forEach { out += plain(it) }
+            Block.Rule -> {}
+            is Block.Math -> out += Latex.render(b.tex.trim()).trim()
+        }
+    }
+
+    /**
+     * A message in one line of plain text, read with the same rules as the chat shows it (the chat list's second
+     * line): at most [max] characters.
+     */
+    fun oneLine(src: String, max: Int): String {
+        val parts = mutableListOf<String>()
+        plainBlocks(parse(src), parts)
+        return Conversation.takeChars(Txt.words(parts.joinToString(" ")).joinToString(" "), max)
+    }
+
+    /** The text without markup (for copying). */
     fun plain(s: String): String = plainOf(inline(s))
 
     fun plainOf(list: List<Inline>): String {

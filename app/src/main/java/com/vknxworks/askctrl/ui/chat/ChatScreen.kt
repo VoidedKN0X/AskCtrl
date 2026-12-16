@@ -309,7 +309,7 @@ fun ChatScreen(route: ChatRoute) {
         ) {
             CtrlSquareButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), onClick = nav::back)
             Spacer(Modifier.width(12.dp))
-            val title = conv.title.ifEmpty { if (conv.nodes.isEmpty()) stringResource(R.string.new_chat) else conv.guessTitle() }
+            val title = if (conv.title.isEmpty() && conv.nodes.isEmpty()) stringResource(R.string.new_chat) else conv.shownTitle()
             Text(
                 title,
                 style = MaterialTheme.typography.titleLarge,

@@ -112,7 +112,7 @@ fun ChatRow(c: Conversation, showProject: Boolean, menus: ChatMenuState, divider
     val ctx = LocalContext.current
     val container = ctx.container
     val live by container.generator.live.collectAsStateWithLifecycle()
-    val title = c.displayTitle().ifEmpty { stringResource(R.string.new_chat) }
+    val title = c.shownTitle().ifEmpty { stringResource(R.string.new_chat) }
     Row(
         Modifier.fillMaxWidth().then(if (divider) Modifier.topDivider(CtrlColors.Outline) else Modifier)
             .clickable { nav.navigate(ChatRoute(c.id)) }.heightIn(min = 64.dp).padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),

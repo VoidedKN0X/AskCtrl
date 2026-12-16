@@ -43,6 +43,37 @@ class CoreTest {
         assertTrue(c.matches("STORY"))
     }
 
+    /** The chat list shows maths the way the chat does: no raw `$…$` or TeX in the title or in the last message's line. */
+    @Test
+    fun listLinesRenderMaths() {
+        fun ask(q: String, a: String): Conversation {
+            val (c1, u) = Conversation().push(msg(Role.USER, q), null)
+            return c1.push(msg(Role.ASSISTANT, a), u).first
+        }
+        var c = ask("Solve \$x^2 = 4\$ for me", "Sure: \$x = \\pm 2\$, since \$x^2 = 4\$.")
+        assertEquals("Solve x² = 4 for me", c.guessTitle())
+        assertEquals("Solve x² = 4 for me", c.shownTitle())
+        assertEquals("Sure: x = ± 2, since x² = 4.", c.snippet())
+        // A title stored before this (raw) shows its maths written out too.
+        assertEquals("About x² and more", c.copy(title = "About \$x^2\$ and more").shownTitle())
+        // Display maths: on one line, over several lines, and with \[ \].
+        c = ask("Area?", "The area is\n\n\$\$A = \\pi r^2\$\$\n\nwhere \$r\$ is the radius.")
+        assertEquals("The area is A = π r² where r is the radius.", c.snippet())
+        c = ask("Roots?", "Use\n\n\$\$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\$\$\n\nDone.")
+        assertTrue(c.snippet(), !c.snippet().contains('$') && !c.snippet().contains('\\'))
+        assertTrue(c.snippet(), c.snippet().startsWith("Use x = ") && c.snippet().endsWith("Done."))
+        c = ask("What is \\(e^{i\\pi}\\)?", "It is\n\\[\ne^{i\\pi} = -1\n\\]\nexactly.")
+        assertTrue(c.guessTitle(), !c.guessTitle().contains('\\') && c.guessTitle().startsWith("What is e"))
+        assertEquals("It is e^(iπ) = −1 exactly.", c.snippet())
+        // Maths over two lines of one paragraph.
+        c = ask("Sum?", "We get \$a +\nb\$ here.")
+        assertEquals("We get a + b here.", c.snippet())
+        // Money is no maths, code stays as written.
+        c = ask("It costs \$5 and \$6", "Run:\n```sh\necho \$HOME \$PATH\n```\nand `\$x\$` stays.")
+        assertEquals("It costs \$5 and \$6", c.guessTitle())
+        assertEquals("Run: echo \$HOME \$PATH and \$x\$ stays.", c.snippet())
+    }
+
     @Test
     fun snippetAndTitle() {
         val (c, _) = Conversation().push(msg(Role.USER, "# Head\n\n```py\nx = 1\n```\n| a | b |\n|---|---|\n**bold** text"), null)

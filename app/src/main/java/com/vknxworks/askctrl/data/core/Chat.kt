@@ -157,12 +157,15 @@ data class Conversation(
     /** The first user message's text, for a title until you give one. */
     fun guessTitle(): String {
         val first = path().firstOrNull { it.role == Role.USER }?.text.orEmpty()
-        val oneLine = Txt.words(first).joinToString(" ")
+        val oneLine = Txt.words(Markdown.mathsPlain(first)).joinToString(" ")
         return if (oneLine.codePointCount(0, oneLine.length) > 60) takeChars(oneLine, 58).trimEnd() + "…" else oneLine
     }
 
     /** The title to show: yours, or a guess. */
     fun displayTitle(): String = title.ifEmpty { guessTitle() }
+
+    /** The title a list shows: [displayTitle] with maths in it written out ($x^2$ → x²). */
+    fun shownTitle(): String = Markdown.mathsPlain(displayTitle())
 
     /** All of the chat as Markdown (the path on screen). */
     fun toMarkdown(you: String, assistant: String): String {
@@ -189,24 +192,13 @@ data class Conversation(
         return title.lowercase().contains(ql) || nodes.any { it.text.lowercase().contains(ql) }
     }
 
-    /** The last message's text in one line, without Markdown (the list's second line). */
+    /**
+     * The last message's text in one line, without Markdown and with maths written out as the chat shows it (the
+     * list's second line). Only the start of a long message is read.
+     */
     fun snippet(): String {
         val t = path().lastOrNull()?.text.orEmpty()
-        val lines = mutableListOf<String>()
-        var inCode = false
-        for (l in t.lines().take(40)) {
-            val s = l.trim()
-            if (s.startsWith("```") || s.startsWith("~~~")) {
-                inCode = !inCode
-                continue
-            }
-            if (s.isEmpty() || s == "$$" || s.all { it in "-|: =*_" }) continue
-            val st = s.trimStart('#', '>', ' ').removePrefix("- ").removePrefix("* ")
-            val p = if (inCode) st else Markdown.plain(st)
-            lines += p.replace('|', ' ').replace("$$", "")
-        }
-        val one = Txt.words(lines.joinToString(" ")).joinToString(" ")
-        return takeChars(one, 140)
+        return Markdown.oneLine(t.lines().take(40).joinToString("\n"), 140)
     }
 
     companion object {
