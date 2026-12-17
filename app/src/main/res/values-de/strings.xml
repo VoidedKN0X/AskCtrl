@@ -355,4 +355,6 @@
     <string name="remove_server_body">Sein Schlüssel wird von diesem Telefon gelöscht. Chats mit seinen Modellen bleiben, können aber erst weitergehen, wenn du ein anderes Modell wählst.</string>
     <string name="about_you_intro">Was soll das Modell über dich wissen, und wie soll es antworten? Das wird zu Beginn jedes Chats geschickt (nach den Anweisungen eines Projekts).</string>
     <string name="about_you_example">Zum Beispiel: „Ich bin Pflegekraft in Gent. Antworte auf Deutsch, kurz, und nutze metrische Einheiten.“</string>
+    <string name="address_plain_http_public">Einfaches http:// funktioniert nur für Adressen in deinem eigenen Netz (wie 192.168…, ein .lan-Name oder dieses Telefon). Nutze https:// für einen Server im Internet.</string>
+    <string name="address_plain_http_warning">Diese Adresse nutzt einfaches HTTP über das Internet: Dein API-Schlüssel und deine Chats können unterwegs mitgelesen werden. Ändere sie auf https://.</string>
 </resources>

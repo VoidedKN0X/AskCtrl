@@ -355,4 +355,6 @@
     <string name="remove_server_body">Sa clé est supprimée de ce téléphone. Les discussions avec ses modèles restent, mais ne peuvent continuer qu\'après avoir choisi un autre modèle.</string>
     <string name="about_you_intro">Que doit savoir le modèle sur vous, et comment doit-il répondre ? C\'est envoyé au début de chaque discussion (après les instructions d\'un projet).</string>
     <string name="about_you_example">Par exemple : « Je suis infirmier à Gand. Répondez en français, brièvement, et utilisez les unités métriques. »</string>
+    <string name="address_plain_http_public">Le simple http:// ne fonctionne que pour les adresses de votre propre réseau (comme 192.168…, un nom en .lan ou ce téléphone). Utilisez https:// pour un serveur sur Internet.</string>
+    <string name="address_plain_http_warning">Cette adresse utilise le simple HTTP sur Internet : votre clé API et vos discussions peuvent être lues en chemin. Passez à https://.</string>
 </resources>

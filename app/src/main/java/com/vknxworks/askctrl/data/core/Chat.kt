@@ -198,7 +198,9 @@ data class Conversation(
      */
     fun snippet(): String {
         val t = path().lastOrNull()?.text.orEmpty()
-        return Markdown.oneLine(t.lines().take(40).joinToString("\n"), 140)
+        // Cut short: says so, also where the row is wide enough to show all of it (a phone on its side).
+        val line = Markdown.oneLine(t.lines().take(40).joinToString("\n"), 140)
+        return if (line.codePointCount(0, line.length) >= 140) line.trimEnd() + "…" else line
     }
 
     companion object {

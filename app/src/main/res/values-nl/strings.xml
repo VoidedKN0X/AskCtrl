@@ -351,4 +351,6 @@
     <string name="remove_server_body">Zijn sleutel wordt van deze telefoon verwijderd. Chats met zijn modellen blijven, maar kunnen pas verder als je een ander model kiest.</string>
     <string name="about_you_intro">Wat moet het model over jou weten, en hoe moet het antwoorden? Dit wordt aan het begin van elke chat gestuurd (na de eigen instructies van een project).</string>
     <string name="about_you_example">Bijvoorbeeld: \"Ik ben verpleegkundige in Gent. Antwoord in het Nederlands, kort, en gebruik metrische eenheden.\"</string>
+    <string name="address_plain_http_public">Gewoon http:// werkt alleen voor adressen op je eigen netwerk (zoals 192.168…, een .lan-naam of deze telefoon). Gebruik https:// voor een server op internet.</string>
+    <string name="address_plain_http_warning">Dit adres gebruikt gewoon HTTP over internet: je API-sleutel en chats kunnen onderweg worden meegelezen. Wijzig het naar https://.</string>
 </resources>

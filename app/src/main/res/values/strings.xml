@@ -384,4 +384,6 @@
     <string name="remove_server_body">Its key is deleted from this phone. Chats with its models stay, but can\'t continue until you pick another model.</string>
     <string name="about_you_intro">What should the model know about you, and how should it answer? This is sent at the start of every chat (after a project\'s own instructions).</string>
     <string name="about_you_example">For example: \"I\'m a nurse in Ghent. Answer in Dutch, briefly, and use metric units.\"</string>
+    <string name="address_plain_http_public">Plain http:// only works for addresses on your own network (like 192.168…, a .lan name or this phone). Use https:// for a server on the internet.</string>
+    <string name="address_plain_http_warning">This address uses plain HTTP over the internet: your API key and chats can be read on the way. Change it to https://.</string>
 </resources>

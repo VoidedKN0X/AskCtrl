@@ -111,6 +111,8 @@ fun ProvidersScreen() {
         }
     }
     if (adding) {
+        // Said in the dialog, which stays open: a toast would be cut off after two lines, and the address lost.
+        var refused by remember { mutableStateOf<Int?>(null) }
         TextPromptDialog(
             title = stringResource(R.string.add_server),
             body = stringResource(R.string.add_server_body),
@@ -119,14 +121,20 @@ fun ProvidersScreen() {
             confirm = stringResource(R.string.add),
             keyboard = KeyboardType.Uri,
             maxLength = 400,
+            error = refused?.let { stringResource(it) },
             onDismiss = { adding = false },
         ) { raw ->
-            adding = false
             val url = raw.trim().trimEnd('/')
             if (!(url.startsWith("http://") || url.startsWith("https://"))) {
-                ctx.toast(R.string.address_scheme)
+                refused = R.string.address_scheme
                 return@TextPromptDialog
             }
+            // Plain HTTP only to your own network: a key or a chat must not cross the internet unencrypted.
+            if (com.vknxworks.askctrl.data.core.PrivateHosts.isPublicPlainHttp(url)) {
+                refused = R.string.address_plain_http_public
+                return@TextPromptDialog
+            }
+            adding = false
             val host = url.substringAfter("://").substringBefore('/')
             val name = when {
                 host.contains("11434") -> "Ollama"
@@ -145,6 +153,7 @@ fun ProvidersScreen() {
 /** One provider: its key (kept encrypted, never shown again), testing the connection, and where it is. */
 @Composable
 fun ProviderScreen(id: String) {
+    com.vknxworks.askctrl.ui.lock.SecretScreen()
     val ctx = LocalContext.current
     val c = ctx.container
     val nav = LocalNavigator.current
@@ -162,6 +171,7 @@ fun ProviderScreen(id: String) {
     var removingKey by remember { mutableStateOf(false) }
     var removingServer by remember { mutableStateOf(false) }
     var url by remember(prov.baseUrl) { mutableStateOf(prov.baseUrl) }
+    var urlRefused by remember(prov.baseUrl) { mutableStateOf(false) }
     var name by remember(prov.name) { mutableStateOf(prov.name) }
     var models by remember(endpoint?.models) { mutableStateOf(endpoint?.models?.joinToString(", ").orEmpty()) }
 
@@ -181,6 +191,12 @@ fun ProviderScreen(id: String) {
             ctx.toast(R.string.address_scheme)
             return
         }
+        // A new address over plain HTTP must be on your own network (a saved one keeps working, with a warning below).
+        if (com.vknxworks.askctrl.data.core.PrivateHosts.isPublicPlainHttp(u) && u != prov.baseUrl) {
+            urlRefused = true
+            return
+        }
+        urlRefused = false
         c.appScope.launch {
             c.settings.update { p ->
                 when (id) {
@@ -241,6 +257,11 @@ fun ProviderScreen(id: String) {
                     trailingIcon = if (url.trim().trimEnd('/') != prov.baseUrl) ({ IconButton(onClick = { saveUrl() }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) } }) else null,
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                 )
+                if (urlRefused) Text(stringResource(R.string.address_plain_http_public), style = MaterialTheme.typography.bodySmall, color = CtrlColors.Error, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                // An address saved before this rule existed keeps working, but says what it costs.
+                else if (com.vknxworks.askctrl.data.core.PrivateHosts.isPublicPlainHttp(prov.baseUrl)) {
+                    Text(stringResource(R.string.address_plain_http_warning), style = MaterialTheme.typography.bodySmall, color = CtrlColors.Error, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                }
                 if (builtin) {
                     GroupRow(stringResource(R.string.official_address), icon = Icons.AutoMirrored.Outlined.Undo) {
                         val u = if (id == Providers.ANTHROPIC) Api.ANTHROPIC_URL else Api.OPENAI_URL

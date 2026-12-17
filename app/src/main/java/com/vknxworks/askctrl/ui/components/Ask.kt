@@ -74,6 +74,8 @@ fun TextPromptDialog(
     confirm: String,
     keyboard: KeyboardType = KeyboardType.Text,
     maxLength: Int = 200,
+    /** Why what was typed isn't accepted, under the field. */
+    error: String? = null,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -100,6 +102,7 @@ fun TextPromptDialog(
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (error != null) Text(error, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Error, modifier = Modifier.padding(top = 8.dp))
             }
         },
         confirmButton = { TextButton(onClick = { onConfirm(text.trim()) }, enabled = text.isNotBlank()) { Text(confirm) } },
@@ -132,7 +135,7 @@ fun Context.openUrl(url: String) {
 /** Puts [text] on the clipboard (Android shows that it was copied). */
 fun Context.copyText(text: String) {
     val cm = getSystemService(android.content.ClipboardManager::class.java)
-    cm?.setPrimaryClip(android.content.ClipData.newPlainText("AskCtrl", text))
+    cm?.setPrimaryClip(android.content.ClipData.newPlainText("AskCtrl", text).apply { description.extras = android.os.PersistableBundle().apply { putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true) } })
 }
 
 /** Muted colour for small captions. */

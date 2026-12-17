@@ -4,6 +4,20 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.3 (2026-12-17)
+
+### Security
+- **Plain `http://` only works for servers on your own network** (192.168…, a .lan name, this phone). A new address on the internet needs `https://`, and AskCtrl says so in the dialog. A server you already added that way keeps working, with a warning on its page.
+- A provider's page (where the API key is typed) never shows in screenshots or screen recordings, and copied text has no preview.
+- The keyboard is asked not to learn from what you type in AskCtrl. Words it already knows are still suggested.
+- Releases are signed with APK Signature Scheme v3 as well as v2, with the same key: updates install as before.
+
+### Fixed
+- The chat list shows maths as in the chat instead of raw `$…$`, and a preview that is cut short ends in "…".
+- Usage: the empty screen shows its whole explanation.
+- The current tab always shows its name when there is room for it.
+- A switch's explanation is never cut short; tiles next to each other are the same height; sideways, the tab names keep clear of the screen's edge; single-line texts end in an ellipsis or shrink instead of being cut off.
+
 ## v0.1.2 (2026-12-15)
 
 ### Fixed
