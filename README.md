@@ -55,16 +55,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 
 If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/AskCtrl` in Obtainium by hand.
 
-## Getting started
-
-1. Tap your profile picture at the top right, then **Providers and API keys** (or the button on the empty Chats tab).
-2. **Anthropic (Claude):** paste your API key (`sk-ant-…`) and tap ✓. Optionally **Test the connection** (it lists the models and costs nothing). Likewise **OpenAI** (`sk-…`).
-3. For a server of your own: **Add a server**, its address with `/v1` (for example `http://192.0.2.10:11434/v1` for Ollama on your computer, `https://openrouter.ai/api/v1` for OpenRouter), and a key only if it needs one.
-4. Optionally pick a **Default model** in Settings and write **About you**.
-5. Back on **Chats**, tap **New chat**. The model chip at the top switches the chat's model; **+** next to the message field attaches a photo, a picture, a PDF or a text file, and turns web search on for the chat.
-
-Settings and About are behind your profile picture at the top right of every tab.
-
 ## Is it safe to install?
 
 - **Open source.** All of AskCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -96,6 +86,16 @@ No camera, storage, microphone, location, contacts or notification permission. P
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+1. Tap your profile picture at the top right, then **Providers and API keys** (or the button on the empty Chats tab).
+2. **Anthropic (Claude):** paste your API key (`sk-ant-…`) and tap ✓. Optionally **Test the connection** (it lists the models and costs nothing). Likewise **OpenAI** (`sk-…`).
+3. For a server of your own: **Add a server**, its address with `/v1` (for example `http://192.0.2.10:11434/v1` for Ollama on your computer, `https://openrouter.ai/api/v1` for OpenRouter), and a key only if it needs one.
+4. Optionally pick a **Default model** in Settings and write **About you**.
+5. Back on **Chats**, tap **New chat**. The model chip at the top switches the chat's model; **+** next to the message field attaches a photo, a picture, a PDF or a text file, and turns web search on for the chat.
+
+Settings and About are behind your profile picture at the top right of every tab.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -120,6 +120,10 @@ While AskCtrl is locked nothing is shown; answers being written keep coming in t
 - The **usage counter** holds only counts (tokens, searches, cost) per provider and model, no text.
 - AskCtrl is left out of Android's cloud backup and its phone-to-phone transfer.
 - Links in answers, the sources under an answer and the links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/AskCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## What AskCtrl can't do on Android
 
