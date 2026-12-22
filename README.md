@@ -12,6 +12,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 
 **About cost:** AskCtrl uses the providers' **APIs**, which Anthropic and OpenAI bill per token, separately from a Claude Pro/Max or ChatGPT Plus subscription. You need an API key from [console.anthropic.com](https://console.anthropic.com/settings/keys) and/or [platform.openai.com](https://platform.openai.com/api-keys) (with credit on the account), or a server of your own.
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-chat.png" width="200" alt="Chat">
+<img src=".github/assets/screenshots/2-chats.png" width="200" alt="Chats">
+<img src=".github/assets/screenshots/3-usage.png" width="200" alt="Usage">
+<img src=".github/assets/screenshots/4-chat-light.png" width="200" alt="Chat light">
+</p>
+
 ## Features
 
 - **Chats** like the official apps: a list with search (titles and every message), pinned chats first, then by day; rename, pin, move to a project, export or delete from a chat's ⋮ menu
