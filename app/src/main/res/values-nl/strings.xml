@@ -84,6 +84,7 @@
     <string name="app_lock_subtitle">Vraag een app-pincode (en eventueel je vingerafdruk) bij het openen van AskCtrl</string>
     <string name="lock_prompt_subtitle">Je chats en projecten</string>
     <string name="lock_forgot_body">De pincode kan niet worden hersteld. AskCtrl verwijdert je chats en projecten en zet de app-vergrendeling uit; je instellingen en API-sleutels blijven.</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van AskCtrl in de instellingen van Android.</string>
     <string name="lock_forgot_confirm">Chats wissen en resetten</string>
     <string name="lock_enable_intro">Minstens %1$d cijfers, anders dan de pincode van je telefoon. Als je ze vergeet, moet AskCtrl je chats wissen.</string>
     <string name="privacy_footer">Zolang AskCtrl vergrendeld is, wordt niets getoond; antwoorden die geschreven worden komen op de achtergrond verder binnen.</string>

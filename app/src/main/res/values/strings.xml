@@ -117,6 +117,7 @@
     <string name="app_lock_subtitle">Ask for an app PIN (and optionally your fingerprint) when opening AskCtrl</string>
     <string name="lock_prompt_subtitle">Your chats and projects</string>
     <string name="lock_forgot_body">The PIN can\'t be recovered. AskCtrl will delete your chats and projects and turn the app lock off; your settings and API keys stay.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear AskCtrl\'s storage in Android\'s settings.</string>
     <string name="lock_forgot_confirm">Delete chats and reset</string>
     <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, AskCtrl will have to delete your chats.</string>
     <string name="privacy_footer">While AskCtrl is locked, nothing is shown; answers being written keep coming in the background.</string>

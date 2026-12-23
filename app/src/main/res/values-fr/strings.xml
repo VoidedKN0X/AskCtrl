@@ -88,6 +88,7 @@
     <string name="app_lock_subtitle">Demander un code PIN (et éventuellement votre empreinte) à l\'ouverture de AskCtrl</string>
     <string name="lock_prompt_subtitle">Vos discussions et vos projets</string>
     <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. AskCtrl supprimera vos discussions et vos projets et désactivera le verrouillage de l\'app ; vos réglages et vos clés d\'API restent.</string>
+    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de AskCtrl dans les paramètres Android.</string>
     <string name="lock_forgot_confirm">Supprimer les discussions et réinitialiser</string>
     <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, AskCtrl devra supprimer vos discussions.</string>
     <string name="privacy_footer">Tant qu\'AskCtrl est verrouillé, rien n\'est affiché ; les réponses en cours continuent d\'arriver en arrière-plan.</string>

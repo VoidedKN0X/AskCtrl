@@ -4,6 +4,13 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.4 (2026-12-23)
+
+Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up chat file: a reset with the app closed right after confirming, a reset that was cut off earlier, and updating from 0.1.3 with the app lock on. Not tried: confirming with a phone's screen lock, and a reset with real chats or API keys saved.
+
+### Fixed
+- **"Forgot PIN?" turns the app lock off only once your chats are really gone.** The files were deleted in the background, so an app that was closed at that moment could leave chats behind without a lock. The reset is now written down first, the lock goes last, and a reset that was cut off is finished at the next start, before anything is shown.
+
 ## v0.1.3 (2026-12-17)
 
 ### Security

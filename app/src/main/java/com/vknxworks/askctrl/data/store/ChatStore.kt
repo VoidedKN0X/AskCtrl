@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -137,6 +138,21 @@ class ChatStore(private val dir: File, private val keys: DataKeyStore, private v
         scope.launch(io) {
             if (safe(id)) File(chatsDir, "$id.chat").delete()
             blobs.forEach { deleteBlobNow(it) }
+        }
+    }
+
+    /**
+     * Everything goes ("Forgot PIN?"), and it's gone from the disk when this returns. Throws when a file couldn't be
+     * deleted. Runs after every write that was asked for before.
+     */
+    suspend fun wipe() = withContext(io) {
+        chatsDir.deleteRecursively()
+        blobsDir.deleteRecursively()
+        dir.listFiles { f -> f.name.startsWith("projects.sealed") }?.forEach { it.delete() }
+        _chats.value = emptyList()
+        _projects.value = emptyList()
+        if (chatsDir.exists() || blobsDir.exists() || dir.listFiles().orEmpty().any { it.name.startsWith("projects.sealed") }) {
+            throw java.io.IOException("not everything could be deleted")
         }
     }
 

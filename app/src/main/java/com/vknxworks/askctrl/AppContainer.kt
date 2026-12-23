@@ -5,6 +5,7 @@ import com.vknxworks.askctrl.data.Generator
 import com.vknxworks.askctrl.data.core.Http
 import com.vknxworks.askctrl.data.crypto.DataKeyStore
 import com.vknxworks.askctrl.data.crypto.KeystoreWrapper
+import com.vknxworks.askctrl.data.lock.LockReset
 import com.vknxworks.askctrl.data.lock.LockVault
 import com.vknxworks.askctrl.data.settings.SettingsRepository
 import com.vknxworks.askctrl.data.store.ApiKeys
@@ -74,14 +75,23 @@ class AppContainer(val context: Context) {
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
      * protects (your chats, projects and attachments) is deleted and the lock turned off. Settings and API keys stay,
      * as in AskCtrl for Linux.
+     * It is written down before anything goes and finished at the next start when it is cut off ([LockReset]).
      */
-    suspend fun forgetEverything() {
-        withContext(Dispatchers.Main) {
-            generator.stopAll()
-            store.deleteAll(projectsToo = true)
+    fun resetLock() {
+        appScope.launch { runReset(LockReset.KEEP) }
+    }
+
+    /** At the start, before anything is shown: finishes a reset that was cut off. */
+    fun finishReset() {
+        vault.unfinishedReset?.let { appScope.launch { runReset(it) } }
+    }
+
+    private suspend fun runReset(what: String) {
+        val ok = LockReset.run(vault, what, eraseAll = { false }) {
+            withContext(Dispatchers.Main) { generator.stopAll() }
+            store.wipe()
         }
-        vault.disable()
-        AppLock.markUnlocked()
+        if (ok) AppLock.markUnlocked() else LockReset.tellFailed(context)
     }
 
     fun onLocked() {
