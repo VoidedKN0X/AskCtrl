@@ -4,6 +4,14 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.5 (2026-12-23)
+
+Checked before this release was published: a debug build of this code on a Samsung Galaxy S9 without a screen lock, with a made-up API key, project and chat on a stand-in server. After updating from 0.1.4 with the app lock on, all three were still there and the chat could go on. A reset asked twice, and afterwards no file of AskCtrl was left and the lock was off. Not tried on a phone: confirming with the phone's screen lock, and finishing a reset that was cut off in 0.1.4.
+
+### Changed
+- **"Forgot PIN?" now erases everything the app lock protects.** Until now your API keys, your "About you" text and AskCtrl's settings stayed, so someone who reset the lock could go on using your keys. Now they go together with your chats, projects and attachments. The page lists what is erased and AskCtrl asks a second time before it starts.
+- A reset that was started in 0.1.4 and cut off also erases everything at the next start.
+
 ## v0.1.4 (2026-12-23)
 
 Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up chat file: a reset with the app closed right after confirming, a reset that was cut off earlier, and updating from 0.1.3 with the app lock on. Not tried: confirming with a phone's screen lock, and a reset with real chats or API keys saved.

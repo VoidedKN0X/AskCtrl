@@ -114,7 +114,7 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - **The PIN is never stored.** It's stretched with 600,000 rounds of PBKDF2 and mixed with a key held in the phone's secure hardware.
 - **Wrong PINs:** after 5 tries you wait 30 seconds, doubling up to 15 minutes. Restarting the app or the phone, or changing the clock, doesn't skip the wait.
 - **Lock again:** as soon as you leave the app (the default), after 1, 5 or 15 minutes or 1 hour away, or only when the app restarts.
-- **Forgot your PIN?** It can't be recovered. The lock screen offers to delete your chats and projects (what the lock protects) and turn the lock off; your settings and API keys stay. If your phone has a screen lock, it asks for that first, so someone who picks up your unlocked phone can't reset AskCtrl's lock and get in.
+- **Forgot your PIN?** It can't be recovered. The lock can only go together with everything it protects: your chats, projects and attachments, your API keys, your "About you" text and AskCtrl's settings. The lock screen says so and asks twice before it erases anything. If your phone has a screen lock, it asks for that first, so someone who picks up your unlocked phone can't reset AskCtrl's lock and get in.
 
 While AskCtrl is locked nothing is shown; answers being written keep coming in the background. **Hide in screenshots** and **Hide in recent apps** (both off by default) keep AskCtrl out of screenshots and recordings, or show a blank card in the recent-apps view. With the app lock on, the recent-apps view always shows a blank card.
 

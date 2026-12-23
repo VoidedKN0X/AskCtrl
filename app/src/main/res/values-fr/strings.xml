@@ -87,10 +87,13 @@
     <string name="settings_subtitle">Fournisseurs, réponses, prix, confidentialité et sauvegarde</string>
     <string name="app_lock_subtitle">Demander un code PIN (et éventuellement votre empreinte) à l\'ouverture de AskCtrl</string>
     <string name="lock_prompt_subtitle">Vos discussions et vos projets</string>
-    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. AskCtrl supprimera vos discussions et vos projets et désactivera le verrouillage de l\'app ; vos réglages et vos clés d\'API restent.</string>
+    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. Le verrouillage de l\'app ne peut disparaître qu\'avec tout ce qu\'il protège. AskCtrl effacera :\n\n• vos discussions, projets et pièces jointes\n• vos clés API enregistrées\n• votre texte « À propos de vous »\n• les compteurs d\'utilisation et les réglages de AskCtrl\n\nVos comptes chez les fournisseurs restent tels quels. AskCtrl se ferme ensuite ; rouvrez-la pour recommencer.</string>
+    <string name="lock_erase_continue">Continuer</string>
+    <string name="lock_erase_sure_title">Effacer définitivement ?</string>
+    <string name="lock_erase_sure_body">C\'est irréversible. Vos discussions et projets, vos clés API et votre texte « À propos de vous » disparaissent définitivement ; vous devrez saisir les clés à nouveau.</string>
     <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de AskCtrl dans les paramètres Android.</string>
-    <string name="lock_forgot_confirm">Supprimer les discussions et réinitialiser</string>
-    <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, AskCtrl devra supprimer vos discussions.</string>
+    <string name="lock_forgot_confirm">Tout effacer</string>
+    <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, tout devra être effacé dans AskCtrl, y compris vos discussions et vos clés API.</string>
     <string name="privacy_footer">Tant qu\'AskCtrl est verrouillé, rien n\'est affiché ; les réponses en cours continuent d\'arriver en arrière-plan.</string>
     <string name="label_footer_badges">Sans Google · Sans télémétrie · arm64</string>
     <string name="backup_title">Sauvegarde et restauration</string>

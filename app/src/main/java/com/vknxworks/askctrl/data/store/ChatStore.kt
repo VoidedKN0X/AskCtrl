@@ -141,22 +141,7 @@ class ChatStore(private val dir: File, private val keys: DataKeyStore, private v
         }
     }
 
-    /**
-     * Everything goes ("Forgot PIN?"), and it's gone from the disk when this returns. Throws when a file couldn't be
-     * deleted. Runs after every write that was asked for before.
-     */
-    suspend fun wipe() = withContext(io) {
-        chatsDir.deleteRecursively()
-        blobsDir.deleteRecursively()
-        dir.listFiles { f -> f.name.startsWith("projects.sealed") }?.forEach { it.delete() }
-        _chats.value = emptyList()
-        _projects.value = emptyList()
-        if (chatsDir.exists() || blobsDir.exists() || dir.listFiles().orEmpty().any { it.name.startsWith("projects.sealed") }) {
-            throw java.io.IOException("not everything could be deleted")
-        }
-    }
-
-    /** Deletes every chat and attachment; projects stay unless [projectsToo] ("Forgot PIN?"). */
+    /** Deletes every chat and attachment; projects stay unless [projectsToo]. */
     fun deleteAll(projectsToo: Boolean) {
         _chats.value = emptyList()
         if (projectsToo) _projects.value = emptyList()

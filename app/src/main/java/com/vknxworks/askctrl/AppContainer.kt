@@ -72,26 +72,28 @@ class AppContainer(val context: Context) {
     }
 
     /**
-     * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
-     * protects (your chats, projects and attachments) is deleted and the lock turned off. Settings and API keys stay,
-     * as in AskCtrl for Linux.
+     * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so everything behind
+     * the lock (chats, projects, attachments, API keys, "About you", usage and every setting) is erased with it.
+     * Android clears the storage in one go and closes the app.
      * It is written down before anything goes and finished at the next start when it is cut off ([LockReset]).
      */
     fun resetLock() {
-        appScope.launch { runReset(LockReset.KEEP) }
+        appScope.launch { runReset() }
     }
 
-    /** At the start, before anything is shown: finishes a reset that was cut off. */
+    /**
+     * At the start, before anything is shown: finishes a reset that was cut off. One noted by 0.1.4 (which kept
+     * the API keys) erases everything too.
+     */
     fun finishReset() {
-        vault.unfinishedReset?.let { appScope.launch { runReset(it) } }
+        if (vault.unfinishedReset != null) appScope.launch { runReset() }
     }
 
-    private suspend fun runReset(what: String) {
-        val ok = LockReset.run(vault, what, eraseAll = { false }) {
-            withContext(Dispatchers.Main) { generator.stopAll() }
-            store.wipe()
-        }
-        if (ok) AppLock.markUnlocked() else LockReset.tellFailed(context)
+    private suspend fun runReset() {
+        // No answer is being written (or paid for) while everything goes.
+        withContext(Dispatchers.Main) { generator.stopAll() }
+        val ok = LockReset.run(vault, LockReset.ERASE, eraseAll = { LockReset.eraseApp(context) }) { error("AskCtrl erases everything") }
+        if (!ok) LockReset.tellFailed(context)
     }
 
     fun onLocked() {

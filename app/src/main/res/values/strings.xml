@@ -116,10 +116,13 @@
     <string name="settings_subtitle">Providers, answers, prices, privacy and backup</string>
     <string name="app_lock_subtitle">Ask for an app PIN (and optionally your fingerprint) when opening AskCtrl</string>
     <string name="lock_prompt_subtitle">Your chats and projects</string>
-    <string name="lock_forgot_body">The PIN can\'t be recovered. AskCtrl will delete your chats and projects and turn the app lock off; your settings and API keys stay.</string>
+    <string name="lock_forgot_body">The PIN can\'t be recovered. The app lock can only go together with everything it protects. AskCtrl will erase:\n\n• your chats, projects and attachments\n• your saved API keys\n• your \"About you\" text\n• usage counts and AskCtrl\'s settings\n\nYour accounts at the providers stay as they are. AskCtrl closes when it\'s done; open it again to start over.</string>
+    <string name="lock_erase_continue">Continue</string>
+    <string name="lock_erase_sure_title">Erase it for good?</string>
+    <string name="lock_erase_sure_body">This can\'t be undone. Your chats and projects, your API keys and your \"About you\" text go for good; you\'ll have to enter the keys again.</string>
     <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear AskCtrl\'s storage in Android\'s settings.</string>
-    <string name="lock_forgot_confirm">Delete chats and reset</string>
-    <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, AskCtrl will have to delete your chats.</string>
+    <string name="lock_forgot_confirm">Erase everything</string>
+    <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, everything in AskCtrl has to be erased, your chats and API keys too.</string>
     <string name="privacy_footer">While AskCtrl is locked, nothing is shown; answers being written keep coming in the background.</string>
     <string name="label_footer_badges">Google-free · Telemetry-free · arm64</string>
     <string name="backup_title">Backup and restore</string>

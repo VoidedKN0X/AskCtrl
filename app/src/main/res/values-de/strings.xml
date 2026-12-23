@@ -87,10 +87,13 @@
     <string name="settings_subtitle">Anbieter, Antworten, Preise, Datenschutz und Sicherung</string>
     <string name="app_lock_subtitle">Beim Öffnen von AskCtrl nach einer App-PIN (und optional deinem Fingerabdruck) fragen</string>
     <string name="lock_prompt_subtitle">Deine Chats und Projekte</string>
-    <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. AskCtrl löscht deine Chats und Projekte und schaltet die App-Sperre aus; deine Einstellungen und API-Schlüssel bleiben.</string>
+    <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. Die App-Sperre kann nur zusammen mit allem verschwinden, was sie schützt. AskCtrl löscht:\n\n• deine Chats, Projekte und Anhänge\n• deine gespeicherten API-Schlüssel\n• deinen Text unter „Über dich“\n• die Nutzungszähler und die Einstellungen von AskCtrl\n\nDeine Konten bei den Anbietern bleiben, wie sie sind. AskCtrl schließt sich danach; öffne es erneut, um neu anzufangen.</string>
+    <string name="lock_erase_continue">Weiter</string>
+    <string name="lock_erase_sure_title">Endgültig löschen?</string>
+    <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. Deine Chats und Projekte, deine API-Schlüssel und dein Text unter „Über dich“ sind endgültig weg; die Schlüssel musst du neu eingeben.</string>
     <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von AskCtrl in den Android-Einstellungen.</string>
-    <string name="lock_forgot_confirm">Chats löschen und zurücksetzen</string>
-    <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Handys. Wenn du sie vergisst, muss AskCtrl deine Chats löschen.</string>
+    <string name="lock_forgot_confirm">Alles löschen</string>
+    <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Handys. Wenn du sie vergisst, muss alles in AskCtrl gelöscht werden, auch deine Chats und API-Schlüssel.</string>
     <string name="privacy_footer">Solange AskCtrl gesperrt ist, wird nichts angezeigt; Antworten, die gerade entstehen, kommen im Hintergrund weiter an.</string>
     <string name="label_footer_badges">Google-frei · Telemetriefrei · arm64</string>
     <string name="backup_title">Sichern und wiederherstellen</string>
