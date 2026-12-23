@@ -64,6 +64,8 @@ import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.nav.ChatRoute
 import com.vknxworks.askctrl.ui.nav.LocalNavigator
 import com.vknxworks.askctrl.ui.nav.ProjectRoute
+import com.vknxworks.askctrl.ui.nav.ProjectsRoute
+import com.vknxworks.askctrl.ui.nav.rememberTabScrollState
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.Gutter
 import com.vknxworks.askctrl.ui.theme.glass
@@ -78,7 +80,7 @@ fun ProjectsScreen() {
     val projects by c.store.projects.collectAsStateWithLifecycle()
     val chats by c.store.chats.collectAsStateWithLifecycle()
     var creating by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = LocalBottomClearance.current + 24.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberTabScrollState(ProjectsRoute)).padding(bottom = LocalBottomClearance.current + 24.dp)) {
         TabTitle(stringResource(R.string.tab_projects), Modifier.statusBarsPadding()) {
             CtrlSquareButton(Icons.Outlined.Add, stringResource(R.string.new_project), onClick = { creating = true })
         }

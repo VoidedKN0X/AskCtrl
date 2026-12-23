@@ -45,8 +45,10 @@ import com.vknxworks.askctrl.ui.components.SectionLabel
 import com.vknxworks.askctrl.ui.components.TabTitle
 import com.vknxworks.askctrl.ui.components.plural
 import com.vknxworks.askctrl.ui.nav.ChatRoute
+import com.vknxworks.askctrl.ui.nav.ChatsRoute
 import com.vknxworks.askctrl.ui.nav.LocalNavigator
 import com.vknxworks.askctrl.ui.nav.ProvidersRoute
+import com.vknxworks.askctrl.ui.nav.rememberTabListState
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.Gutter
 import com.vknxworks.askctrl.ui.theme.glass
@@ -67,7 +69,7 @@ fun ChatsScreen() {
     val bottom = LocalBottomClearance.current
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom + 96.dp)) {
+        LazyColumn(state = rememberTabListState(ChatsRoute), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom + 96.dp)) {
             item("title") { TabTitle(stringResource(R.string.tab_chats), Modifier.statusBarsPadding()) }
             item("search") {
                 CtrlTextField(

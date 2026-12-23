@@ -4,6 +4,13 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.6 (2026-12-23)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9 and a stand-in server: updating from 0.1.5 with the app lock on keeps the server, a project and its chat, and going back to the top on Usage (Chats and Projects had too little to scroll).
+
+### Fixed
+- **Tap the tab you're on to go back to the top** of its page, in the bar at the bottom and in the side rail in landscape. Until now that did nothing.
+
 ## v0.1.5 (2026-12-23)
 
 Checked before this release was published: a debug build of this code on a Samsung Galaxy S9 without a screen lock, with a made-up API key, project and chat on a stand-in server. After updating from 0.1.4 with the app lock on, all three were still there and the chat could go on. A reset asked twice, and afterwards no file of AskCtrl was left and the lock was off. Not tried on a phone: confirming with the phone's screen lock, and finishing a reset that was cut off in 0.1.4.

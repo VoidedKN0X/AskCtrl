@@ -54,6 +54,8 @@ import com.vknxworks.askctrl.ui.components.SectionLabel
 import com.vknxworks.askctrl.ui.components.TabTitle
 import com.vknxworks.askctrl.ui.components.plural
 import com.vknxworks.askctrl.ui.components.toast
+import com.vknxworks.askctrl.ui.nav.UsageRoute
+import com.vknxworks.askctrl.ui.nav.rememberTabScrollState
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.CtrlType
 import com.vknxworks.askctrl.ui.theme.Gutter
@@ -90,7 +92,7 @@ fun UsageScreen() {
         all += ctr.usage
         requests += ctr.requests
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = LocalBottomClearance.current + 24.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberTabScrollState(UsageRoute)).padding(bottom = LocalBottomClearance.current + 24.dp)) {
         TabTitle(stringResource(R.string.tab_usage), Modifier.statusBarsPadding())
         Row(Modifier.padding(horizontal = Gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((v, label) in listOf(true to R.string.this_month, false to R.string.all_time)) {
