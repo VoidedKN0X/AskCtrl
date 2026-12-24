@@ -153,8 +153,10 @@ class KeptTest {
         kept().save(listOf("a"))
         File(dir, "$NAME.tmp").writeBytes(file.readBytes().copyOf(30))
         file.delete()
-        assertEquals(emptyList<String>(), kept().load())
-        assertEquals(30L, asides().single().length())
+        val k = kept()
+        assertEquals(emptyList<String>(), k.load())
+        assertEquals(30L, dir.listFiles()!!.single { it.name.startsWith("$NAME.cutoff") }.length())
+        assertFalse("nothing to tell or to wait for", k.hasAside)
     }
 
     @Test fun aDamagedFileIsKept() {
@@ -165,7 +167,7 @@ class KeptTest {
 
     @Test fun wipeTakesEverything() {
         kept().save(listOf("a"))
-        listOf("$NAME.unreadable", "$NAME.unreadable.17", "$NAME.unreadable-18", "$NAME.tmp", "another.json").forEach { File(dir, it).writeText("x") }
+        listOf("$NAME.cutoff-19", "$NAME.unreadable", "$NAME.unreadable.17", "$NAME.unreadable-18", "$NAME.tmp", "another.json").forEach { File(dir, it).writeText("x") }
         kept().wipe()
         assertEquals(listOf("another.json"), dir.list()!!.filter { !it.startsWith("data.key") })
     }
