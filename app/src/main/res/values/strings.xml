@@ -390,4 +390,19 @@
     <string name="about_you_example">For example: \"I\'m a nurse in Ghent. Answer in Dutch, briefly, and use metric units.\"</string>
     <string name="address_plain_http_public">Plain http:// only works for addresses on your own network (like 192.168…, a .lan name or this phone). Use https:// for a server on the internet.</string>
     <string name="address_plain_http_warning">This address uses plain HTTP over the internet: your API key and chats can be read on the way. Change it to https://.</string>
+    <string name="lock_no_answer">The phone\'s secure storage didn\'t answer, so your PIN couldn\'t be checked. This doesn\'t count as a wrong try. Try again in a moment. If this keeps happening, restart the phone.</string>
+    <string name="lock_key_lost">Your PIN isn\'t wrong: this phone can\'t use the secure key behind it any more. That can happen after a phone update. Nothing AskCtrl keeps was deleted.</string>
+    <string name="lock_key_lost_fingerprint">Unlock with your fingerprint, then choose a PIN again. It can be the same one.</string>
+    <string name="lock_key_lost_forgot">A later phone update may bring the key back. Without it, the only way in is \"Forgot PIN?\", which erases what AskCtrl keeps on this phone.</string>
+    <string name="lock_key_lost_reset">You can reset the lock and keep your chats, API keys and settings.</string>
+    <string name="lock_reset_keep">Reset the lock, keep settings</string>
+    <string name="lock_reset_keep_body">Everything AskCtrl keeps on this phone stays: chats, projects, attachments, API keys and settings. You choose a new PIN first; until that\'s done nothing changes. Your phone\'s screen lock is asked for now, so only you can reset it.</string>
+    <string name="lock_reset_keep_confirm">Reset the lock</string>
+    <string name="lock_key_still_lost">The key still can\'t be used.</string>
+    <string name="lock_try_again">Try again</string>
+    <string name="lock_try_pin">Enter the PIN anyway</string>
+    <string name="lock_lost_fingerprint_changed">A fingerprint was added or removed on this phone, so the fingerprint can\'t open the lock either.</string>
+    <string name="lock_lost_fingerprint_failed">Your fingerprint couldn\'t open the lock. Nothing was changed. Try again, or restart the phone first.</string>
+    <string name="lock_renew_title">Choose your PIN again</string>
+    <string name="lock_renew_intro">The fingerprint opened the lock and nothing was lost. Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
 </resources>

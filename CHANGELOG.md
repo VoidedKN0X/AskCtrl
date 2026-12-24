@@ -4,6 +4,19 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.7 (2026-12-24)
+
+Not checked on a phone yet.
+
+### Fixed
+- **API keys no longer seem to be gone because the phone's secure storage failed for a moment.** AskCtrl looked only once, at the start, and a key added after that took the place of the others. Now it looks again, and keys it still can't open are set aside instead of written over.
+- **"Wrong PIN" for the right PIN after a phone update.** The PIN is checked with a key in the phone's secure hardware, and after a system update some phones can't use that key any more. AskCtrl now asks the hardware itself. If the key is lost, the lock screen says so, your fingerprint opens it, and you choose a PIN again. Without a fingerprint, the phone's screen lock lets you reset the lock and keep your chats, API keys and settings. If the secure storage only didn't answer, it says that instead of counting a wrong try.
+- After a fingerprint was added on the phone, fingerprint unlock turns itself off once the PIN has opened the app, instead of saying so at every lock. Turn it on again in Settings.
+
+### Security
+- New keys for the PIN are no longer made in the separate security chip but in the phone's ordinary secure hardware, and a key that still works moves over by itself. This gives up some protection against someone who takes the phone apart, for keys that survive a phone update.
+- The PIN's key is only replaced after the new copy was read back and opened, and nothing is deleted before that.
+
 ## v0.1.6 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9 and a stand-in server: updating from 0.1.5 with the app lock on keeps the server, a project and its chat, and going back to the top on Usage (Chats and Projects had too little to scroll).

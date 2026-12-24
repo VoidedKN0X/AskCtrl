@@ -12,7 +12,7 @@ import java.io.File
 /**
  * Your API keys (Anthropic, OpenAI, your own servers), by provider id. Never in a settings file or backup, never
  * logged, never shown again in full: they're kept in `api_keys.bin`, encrypted by their own AES-256-GCM key in the
- * Android Keystore (not exportable, StrongBox when the phone has it), and only sent to their own provider.
+ * Android Keystore (not exportable, see KeystoreAes), and only sent to their own provider.
  */
 class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
     private val json = Json
@@ -32,12 +32,15 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
         val m = if (file.exists()) {
             runCatching { json.decodeFromString(MapSerializer(String.serializer(), String.serializer()), String(wrapper.unwrap(file.readBytes()), Charsets.UTF_8)) }
                 .getOrElse {
+                    // Not remembered: the secure storage may answer the next time.
                     readable = false
-                    emptyMap()
+                    _ids.value = emptySet()
+                    return emptyMap()
                 }
         } else {
             emptyMap()
         }
+        readable = true
         cache = m
         _ids.value = m.keys
         return m
@@ -55,7 +58,9 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
     /** Saves (or with an empty [key], removes) the key of [id]. Call off the main thread. */
     @Synchronized
     fun set(id: String, key: String): Boolean {
-        val m = all().toMutableMap()
+        var now = all()
+        if (!readable) { Thread.sleep(400); now = all() }
+        val m = now.toMutableMap()
         if (key.isBlank()) m.remove(id) else m[id] = key.trim()
         // An unreadable file is set aside rather than overwritten.
         if (!readable && file.exists()) file.renameTo(File(file.path + ".unreadable"))
