@@ -107,7 +107,10 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        c.store.replaceProjects(b.projects)
+                        if (!c.store.replaceProjects(b.projects)) {
+                            withContext(Dispatchers.Main) { Toast.makeText(app, R.string.store_locked_projects, Toast.LENGTH_LONG).show() }
+                            return@launch
+                        }
                         c.settings.update { SettingsBackups.apply(b.settings, it) }
                         withContext(Dispatchers.Main) {
                             b.settings.wallpaperColour?.let { PulseAccent.set(it) }

@@ -1,5 +1,11 @@
 package com.vknxworks.askctrl.ui.chats
 
+import androidx.compose.material3.TextButton
+import com.vknxworks.askctrl.ui.components.toast
+import androidx.compose.runtime.remember
+import com.vknxworks.askctrl.ui.components.ConfirmDialog
+import com.vknxworks.askctrl.ui.components.WarningCard
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -60,6 +66,9 @@ fun ChatsScreen() {
     val c = ctx.container
     val nav = LocalNavigator.current
     val state by c.store.state.collectAsStateWithLifecycle()
+    val mayStart by c.store.mayStartEmpty.collectAsStateWithLifecycle()
+    val unopened by c.store.unopened.collectAsStateWithLifecycle()
+    var starting by remember { mutableStateOf(false) }
     val all by c.store.chats.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
@@ -68,6 +77,12 @@ fun ChatsScreen() {
     val list = c.store.sorted(all).filter { q.isBlank() || it.matches(q.trim()) }
     val bottom = LocalBottomClearance.current
 
+    if (starting) {
+        ConfirmDialog(stringResource(R.string.start_empty_title), stringResource(R.string.start_empty_body), stringResource(R.string.start_empty), onDismiss = { starting = false }) {
+            starting = false
+            c.appScope.launch { if (!c.store.startEmpty()) ctx.toast(R.string.start_empty_failed) }
+        }
+    }
     Box(Modifier.fillMaxSize()) {
         LazyColumn(state = rememberTabListState(ChatsRoute), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom + 96.dp)) {
             item("title") { TabTitle(stringResource(R.string.tab_chats), Modifier.statusBarsPadding()) }
@@ -84,9 +99,21 @@ fun ChatsScreen() {
             }
             when {
                 state == ChatStore.State.LOCKED -> item("locked") {
-                    MessageView(Icons.Outlined.Lock, stringResource(R.string.store_locked), stringResource(R.string.store_locked_body), Modifier.padding(top = 40.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        MessageView(
+                            Icons.Outlined.Lock, stringResource(R.string.store_locked), stringResource(R.string.store_locked_body), Modifier.padding(top = 40.dp),
+                            actionLabel = stringResource(R.string.unreadable_try), onAction = { c.store.retry() },
+                        )
+                        if (mayStart) TextButton(onClick = { starting = true }) { Text(stringResource(R.string.start_empty), color = CtrlColors.Muted) }
+                    }
                 }
                 state == ChatStore.State.LOADING -> {}
+                else -> {}
+            }
+            if (state == ChatStore.State.READY && unopened > 0 && q.isBlank()) item("unopened") {
+                WarningCard(stringResource(R.string.store_unopened), Icons.Outlined.Lock, Modifier.padding(horizontal = Gutter, vertical = 8.dp))
+            }
+            if (state == ChatStore.State.READY) when {
                 list.isEmpty() && q.isNotBlank() -> item("none") { MessageView(Icons.Outlined.SearchOff, stringResource(R.string.no_chats_found), null, Modifier.padding(top = 40.dp)) }
                 list.isEmpty() -> item("empty") {
                     val ready = Providers.all(s).any { it.kind != Kind.COMPATIBLE && Providers.ready(s, keys, it.id) } || s.endpoints.isNotEmpty()

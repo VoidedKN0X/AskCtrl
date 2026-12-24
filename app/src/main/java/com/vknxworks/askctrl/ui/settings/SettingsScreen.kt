@@ -184,9 +184,12 @@ fun SettingsScreen() {
     if (deleteAll) {
         ConfirmDialog(stringResource(R.string.delete_all_title), stringResource(R.string.delete_all_body), stringResource(R.string.delete_all), onDismiss = { deleteAll = false }) {
             deleteAll = false
-            c.generator.stopAll()
-            c.store.deleteAll(projectsToo = false)
-            context.toast(R.string.deleted)
+            // Not while they can't be opened: nobody could see what goes.
+            if (!c.store.available) context.toast(R.string.store_locked) else {
+                c.generator.stopAll()
+                c.store.deleteAll(projectsToo = false)
+                context.toast(R.string.deleted)
+            }
         }
     }
 }

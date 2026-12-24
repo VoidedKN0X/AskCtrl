@@ -122,8 +122,8 @@
     <string name="add_key_to_start_body">AskCtrl praat met Claude (Anthropic) en OpenAI met je eigen API-sleutels, die zij per gebruik aanrekenen (los van een Claude- of ChatGPT-abonnement), of met je eigen OpenAI-compatibele server zoals Ollama.</string>
     <string name="add_provider">Een provider toevoegen</string>
     <string name="store_locked">Je chats kunnen niet worden geopend</string>
-    <string name="store_locked_body">AskCtrl versleutelt je chats met een sleutel in de beveiligde hardware van je telefoon, en die sleutel kon niet worden gebruikt. Start je telefoon opnieuw op en open AskCtrl nog eens.</string>
-    <string name="store_locked_send">Je chats kunnen nu niet worden opgeslagen. Start je telefoon opnieuw op en probeer het nog eens.</string>
+    <string name="store_locked_body">AskCtrl bewaart je chats versleuteld, en de telefoon geeft de sleutel nu niet. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd of veranderd. AskCtrl blijft proberen; je chats verschijnen weer zodra de sleutel werkt.</string>
+    <string name="store_locked_send">Je chats kunnen nu niet bewaard worden, dus er is niets verstuurd. Kijk bij Chats.</string>
     <string name="store_locked_projects">Projecten kunnen nu niet worden opgeslagen.</string>
     <string name="n_chat_one">%1$d chat</string>
     <string name="n_chat_other">%1$d chats</string>
@@ -372,4 +372,10 @@
     <string name="lock_lost_fingerprint_failed">Je vingerafdruk kon de vergrendeling niet openen. Er is niets veranderd. Probeer het opnieuw, of herstart eerst de telefoon.</string>
     <string name="lock_renew_title">Kies je pincode opnieuw</string>
     <string name="lock_renew_intro">De vingerafdruk heeft de vergrendeling geopend en er is niets verloren. Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="store_unopened">Sommige chats of projecten kunnen niet geopend worden: hun sleutel werkt niet. Ze blijven op de telefoon en verschijnen weer als hij ooit terug werkt.</string>
+    <string name="unreadable_try">Opnieuw proberen</string>
+    <string name="start_empty">Leeg beginnen</string>
+    <string name="start_empty_title">Beginnen met een lege lijst?</string>
+    <string name="start_empty_body">Je chats, bijlagen en projecten blijven op de telefoon, maar kunnen nu niet geopend worden. Nieuwe worden met een nieuwe sleutel bewaard. Werkt de oude sleutel ooit weer, dan komen de oude erbij. Is de telefoon hem voorgoed kwijt, dan kan geen enkele versie van AskCtrl ze openen.</string>
+    <string name="start_empty_failed">Dat is niet gelukt. Er is niets verwijderd. Probeer het later opnieuw.</string>
 </resources>

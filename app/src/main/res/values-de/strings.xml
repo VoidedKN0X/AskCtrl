@@ -126,8 +126,8 @@
     <string name="add_key_to_start_body">AskCtrl spricht mit Claude (Anthropic) und OpenAI über deine eigenen API-Schlüssel, die sie nach Nutzung abrechnen (getrennt von einem Claude- oder ChatGPT-Abo), oder mit deinem eigenen OpenAI-kompatiblen Server wie Ollama.</string>
     <string name="add_provider">Anbieter hinzufügen</string>
     <string name="store_locked">Deine Chats lassen sich nicht öffnen</string>
-    <string name="store_locked_body">AskCtrl verschlüsselt deine Chats mit einem Schlüssel in der sicheren Hardware deines Telefons, und dieser Schlüssel ließ sich nicht verwenden. Starte das Telefon neu und öffne AskCtrl erneut.</string>
-    <string name="store_locked_send">Deine Chats lassen sich gerade nicht speichern. Starte das Telefon neu und versuche es erneut.</string>
+    <string name="store_locked_body">AskCtrl speichert deine Chats verschlüsselt, und das Smartphone gibt den Schlüssel gerade nicht heraus. Das kann nach einem Update des Smartphones passieren. Es wurde nichts gelöscht oder geändert. AskCtrl versucht es weiter; deine Chats erscheinen wieder, sobald der Schlüssel funktioniert.</string>
+    <string name="store_locked_send">Deine Chats können gerade nicht gespeichert werden, deshalb wurde nichts gesendet. Siehe Chats.</string>
     <string name="store_locked_projects">Projekte lassen sich gerade nicht speichern.</string>
     <string name="n_chat_one">%1$d Chat</string>
     <string name="n_chat_other">%1$d Chats</string>
@@ -376,4 +376,10 @@
     <string name="lock_lost_fingerprint_failed">Dein Fingerabdruck konnte die Sperre nicht öffnen. Es wurde nichts geändert. Versuche es erneut oder starte zuerst das Telefon neu.</string>
     <string name="lock_renew_title">Wähle deine PIN erneut</string>
     <string name="lock_renew_intro">Der Fingerabdruck hat die Sperre geöffnet, und nichts ging verloren. Wähle eine PIN mit mindestens %1$d Ziffern; dieselbe wie bisher ist in Ordnung.</string>
+    <string name="store_unopened">Einige Chats oder Projekte lassen sich nicht öffnen: Ihr Schlüssel funktioniert nicht. Sie bleiben auf dem Smartphone und erscheinen wieder, falls er je wieder funktioniert.</string>
+    <string name="unreadable_try">Erneut versuchen</string>
+    <string name="start_empty">Leer beginnen</string>
+    <string name="start_empty_title">Mit einer leeren Liste beginnen?</string>
+    <string name="start_empty_body">Deine Chats, Anhänge und Projekte bleiben auf dem Smartphone, lassen sich aber gerade nicht öffnen. Neue werden mit einem neuen Schlüssel gespeichert. Funktioniert der alte Schlüssel je wieder, kommen die alten dazu. Hat das Smartphone ihn endgültig verloren, kann keine Version von AskCtrl sie öffnen.</string>
+    <string name="start_empty_failed">Das hat nicht geklappt. Es wurde nichts gelöscht. Versuche es später erneut.</string>
 </resources>

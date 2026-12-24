@@ -13,9 +13,11 @@ Not checked on a phone yet.
 - **"Wrong PIN" for the right PIN after a phone update.** The PIN is checked with a key in the phone's secure hardware, and after a system update some phones can't use that key any more. AskCtrl now asks the hardware itself. If the key is lost, the lock screen says so, your fingerprint opens it, and you choose a PIN again. Without a fingerprint, the phone's screen lock lets you reset the lock and keep your chats, API keys and settings. If the secure storage only didn't answer, it says that instead of counting a wrong try.
 - After a fingerprint was added on the phone, fingerprint unlock turns itself off once the PIN has opened the app, instead of saying so at every lock. Turn it on again in Settings.
 - **Turning the phone keeps the page you were on,** with what you typed. It started again when the phone was turned on its side or back.
+- **Chats, projects and attachments that can't be opened are never deleted or written over,** and come back by themselves as soon as the phone gives their key again. AskCtrl keeps trying and has a "Try again"; until now it looked only once per start. "Start empty" is your own choice: the old chats stay on the phone and join the new ones if their key ever works again. What was encrypted with a key the phone has lost for good can't be opened by any version of AskCtrl.
 
 ### Security
 - New keys for the PIN are no longer made in the separate security chip but in the phone's ordinary secure hardware, and a key that still works moves over by itself. This gives up some protection against someone who takes the phone apart, for keys that survive a phone update.
+- The key your chats and API keys are encrypted with moves to the ordinary secure hardware in the same way, one step per start.
 - The PIN's key is only replaced after the new copy was read back and opened, and nothing is deleted before that.
 
 ## v0.1.6 (2026-12-23)

@@ -155,8 +155,8 @@
     <string name="add_key_to_start_body">AskCtrl talks to Claude (Anthropic) and OpenAI with your own API keys, billed by them per use (separate from a Claude or ChatGPT subscription), or to your own OpenAI-compatible server such as Ollama.</string>
     <string name="add_provider">Add a provider</string>
     <string name="store_locked">Your chats can\'t be opened</string>
-    <string name="store_locked_body">AskCtrl keeps your chats encrypted with a key in the phone\'s secure hardware, and that key couldn\'t be used. Restart the phone and open AskCtrl again.</string>
-    <string name="store_locked_send">Your chats can\'t be saved right now. Restart the phone and try again.</string>
+    <string name="store_locked_body">AskCtrl keeps your chats encrypted, and the phone doesn\'t give the key right now. That can happen after a phone update. Nothing was deleted or changed. AskCtrl keeps trying; your chats show again as soon as the key works.</string>
+    <string name="store_locked_send">Your chats can\'t be saved right now, so nothing was sent. See Chats.</string>
     <string name="store_locked_projects">Projects can\'t be saved right now.</string>
     <string name="n_chat_one">%1$d chat</string>
     <string name="n_chat_other">%1$d chats</string>
@@ -405,4 +405,10 @@
     <string name="lock_lost_fingerprint_failed">Your fingerprint couldn\'t open the lock. Nothing was changed. Try again, or restart the phone first.</string>
     <string name="lock_renew_title">Choose your PIN again</string>
     <string name="lock_renew_intro">The fingerprint opened the lock and nothing was lost. Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="store_unopened">Some chats or projects can\'t be opened: their key doesn\'t work. They are kept on the phone and show again if it ever does.</string>
+    <string name="unreadable_try">Try again</string>
+    <string name="start_empty">Start empty</string>
+    <string name="start_empty_title">Start with an empty list?</string>
+    <string name="start_empty_body">Your chats, attachments and projects stay on the phone, but they can\'t be opened now. New ones are saved with a new key. If the old key ever works again, the old ones join the list. If the phone has lost it for good, no version of AskCtrl can open them.</string>
+    <string name="start_empty_failed">That didn\'t work. Nothing was deleted. Try again later.</string>
 </resources>

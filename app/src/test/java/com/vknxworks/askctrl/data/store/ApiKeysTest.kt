@@ -16,7 +16,8 @@ import java.io.File
 class ApiKeysTest {
     @get:Rule val tmp = TemporaryFolder()
 
-    private class Wrapper(var failing: Int = 0) : KeyWrapper {
+    private class Wrapper(var failing: Int = 0, val busy: Boolean = false) : KeyWrapper {
+        override fun isBusy(error: Throwable) = busy
         override fun wrap(plain: ByteArray) = plain.reversedArray()
         override fun unwrap(wrapped: ByteArray): ByteArray {
             if (failing > 0) { failing--; throw IllegalStateException("no answer") }
@@ -50,12 +51,28 @@ class ApiKeysTest {
         assertEquals("key-two", ApiKeys(file, Wrapper()).get("b"))
     }
 
-    @Test fun keysThatCanNotBeOpenedAreSetAside() {
+    @Test fun keysThatCanNotBeOpenedAreSetAsideAndJoinLater() {
         val before = file.readBytes()
-        val keys = ApiKeys(file, Wrapper(failing = 9))
+        // Fails for load, get and the two looks in set; the new copy can be made and opened.
+        val keys = ApiKeys(file, Wrapper(failing = 4))
         keys.load()
         assertNull(keys.get("a"))
         assertTrue(keys.set("b", "key-two"))
-        assertArrayEquals(before, File(file.path + ".unreadable").readBytes())
+        assertEquals("key-two", keys.get("b"))
+        val aside = tmp.root.listFiles()!!.single { ".unreadable" in it.name }
+        assertArrayEquals(before, aside.readBytes())
+        val later = ApiKeys(file, Wrapper())
+        assertEquals("key-one", later.get("a"))
+        assertEquals("key-two", later.get("b"))
+        assertFalse(aside.exists())
+    }
+
+    @Test fun aBusyPhoneChangesNothing() {
+        val before = file.readBytes()
+        val keys = ApiKeys(file, Wrapper(failing = 99, busy = true))
+        keys.load()
+        assertFalse(keys.set("b", "key-two"))
+        assertArrayEquals(before, file.readBytes())
+        assertEquals(1, tmp.root.listFiles()!!.size)
     }
 }

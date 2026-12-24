@@ -126,8 +126,8 @@
     <string name="add_key_to_start_body">AskCtrl dialogue avec Claude (Anthropic) et OpenAI avec vos propres clés API, facturées à l\'usage par eux (indépendamment d\'un abonnement Claude ou ChatGPT), ou avec votre propre serveur compatible OpenAI comme Ollama.</string>
     <string name="add_provider">Ajouter un fournisseur</string>
     <string name="store_locked">Vos discussions ne peuvent pas être ouvertes</string>
-    <string name="store_locked_body">AskCtrl chiffre vos discussions avec une clé conservée dans le matériel sécurisé du téléphone, et cette clé n\'a pas pu être utilisée. Redémarrez le téléphone et rouvrez AskCtrl.</string>
-    <string name="store_locked_send">Vos discussions ne peuvent pas être enregistrées pour l\'instant. Redémarrez le téléphone et réessayez.</string>
+    <string name="store_locked_body">AskCtrl garde vos discussions chiffrées, et le téléphone ne donne pas la clé pour l\'instant. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé ni modifié. AskCtrl continue d\'essayer ; vos discussions reviendront dès que la clé fonctionnera.</string>
+    <string name="store_locked_send">Vos discussions ne peuvent pas être enregistrées pour l\'instant, donc rien n\'a été envoyé. Voir Discussions.</string>
     <string name="store_locked_projects">Les projets ne peuvent pas être enregistrés pour l\'instant.</string>
     <string name="n_chat_one">%1$d discussion</string>
     <string name="n_chat_other">%1$d discussions</string>
@@ -376,4 +376,10 @@
     <string name="lock_lost_fingerprint_failed">Votre empreinte n\'a pas pu ouvrir le verrouillage. Rien n\'a été modifié. Réessayez, ou redémarrez d\'abord le téléphone.</string>
     <string name="lock_renew_title">Choisissez à nouveau votre code PIN</string>
     <string name="lock_renew_intro">L\'empreinte a ouvert le verrouillage et rien n\'est perdu. Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="store_unopened">Certaines discussions ou certains projets ne peuvent pas être ouverts : leur clé ne fonctionne pas. Ils restent sur le téléphone et reviendront si elle fonctionne un jour.</string>
+    <string name="unreadable_try">Réessayer</string>
+    <string name="start_empty">Commencer à vide</string>
+    <string name="start_empty_title">Commencer avec une liste vide ?</string>
+    <string name="start_empty_body">Vos discussions, pièces jointes et projets restent sur le téléphone, mais ne peuvent pas être ouverts pour l\'instant. Les nouveaux sont enregistrés avec une nouvelle clé. Si l\'ancienne clé fonctionne à nouveau, les anciens rejoindront la liste. Si le téléphone l\'a perdue pour de bon, aucune version d\'AskCtrl ne pourra les ouvrir.</string>
+    <string name="start_empty_failed">Cela n\'a pas fonctionné. Rien n\'a été supprimé. Réessayez plus tard.</string>
 </resources>
