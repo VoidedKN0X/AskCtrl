@@ -1,7 +1,7 @@
 package com.vknxworks.askctrl.data.store
 
 import com.vknxworks.askctrl.data.core.Usage
-import com.vknxworks.askctrl.data.crypto.SealedFile
+import com.vknxworks.askctrl.data.crypto.LastGood
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
@@ -24,19 +24,24 @@ data class Counters(
  * The usage counter: tokens, web searches and the estimated cost per provider and model, from the usage fields of
  * every answer, by month. Only counts, no text: a plain JSON file in the app's private folder.
  */
-class UsageCounter(private val file: File) {
+class UsageCounter(file: File, copy: File) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+    /** Kept twice; what can't be read is set aside, never written over. */
+    private val saved = LastGood(file, copy) { decode(it) != null }
+
+    private fun decode(b: ByteArray) = runCatching { json.decodeFromString(Counters.serializer(), String(b)) }.getOrNull()
     private val _counters = MutableStateFlow(Counters())
     val counters: StateFlow<Counters> = _counters
 
     @Synchronized
     fun load() {
-        _counters.value = runCatching { json.decodeFromString(Counters.serializer(), file.readText()) }.getOrDefault(Counters())
+        _counters.value = saved.read().bytes?.let(::decode) ?: Counters()
     }
 
-    private fun write(c: Counters) {
+    private fun write(c: Counters, startOver: Boolean = false) {
         _counters.value = c
-        runCatching { SealedFile.writeAtomic(file, File(file.path + ".tmp"), json.encodeToString(Counters.serializer(), c).toByteArray()) }
+        saved.write(json.encodeToString(Counters.serializer(), c).toByteArray(), another = startOver)
     }
 
     @Synchronized
@@ -52,7 +57,7 @@ class UsageCounter(private val file: File) {
     }
 
     @Synchronized
-    fun reset() = write(Counters(since = System.currentTimeMillis() / 1000))
+    fun reset() = write(Counters(since = System.currentTimeMillis() / 1000), startOver = true)
 
     companion object {
         fun thisMonth(): String = YearMonth.now().toString()

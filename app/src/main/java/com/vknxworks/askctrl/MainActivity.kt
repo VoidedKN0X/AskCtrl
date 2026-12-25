@@ -134,7 +134,10 @@ class MainActivity : ComponentActivity() {
             }
             AskCtrlTheme(dark) {
                 // Nothing of the app is shown while the app lock is locked.
-                AppLockGate { AppRoot() }
+                AppLockGate {
+                    AppRoot()
+                    com.vknxworks.askctrl.ui.components.SettingsNotice(c.settings.safe)
+                }
             }
         }
     }

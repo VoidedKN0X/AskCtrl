@@ -162,8 +162,8 @@ fun ProvidersScreen() {
             }
             val id = "ep-${Conversation.newId()}"
             c.appScope.launch {
-                c.settings.update { it.copy(endpoints = it.endpoints + CustomEndpoint(id, name, url, emptyList())) }
-                nav.navigate(ProviderRoute(id))
+                if (c.settings.update { it.copy(endpoints = it.endpoints + CustomEndpoint(id, name, url, emptyList())) }) nav.navigate(ProviderRoute(id))
+                else ctx.toast(R.string.settings_not_saved)
             }
         }
     }
@@ -218,14 +218,14 @@ fun ProviderScreen(id: String) {
         }
         urlRefused = false
         c.appScope.launch {
-            c.settings.update { p ->
+            val ok = c.settings.update { p ->
                 when (id) {
                     Providers.ANTHROPIC -> p.copy(anthropicUrl = u)
                     Providers.OPENAI -> p.copy(openaiUrl = u)
                     else -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(baseUrl = u) else it })
                 }
             }
-            ctx.toast(R.string.saved)
+            ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
         }
     }
 
@@ -288,8 +288,8 @@ fun ProviderScreen(id: String) {
                         val u = if (id == Providers.ANTHROPIC) Api.ANTHROPIC_URL else Api.OPENAI_URL
                         url = u
                         c.appScope.launch {
-                            c.settings.update { p -> if (id == Providers.ANTHROPIC) p.copy(anthropicUrl = u) else p.copy(openaiUrl = u) }
-                            ctx.toast(R.string.saved)
+                            val ok = c.settings.update { p -> if (id == Providers.ANTHROPIC) p.copy(anthropicUrl = u) else p.copy(openaiUrl = u) }
+                            ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                         }
                     }
                 } else {
@@ -302,8 +302,8 @@ fun ProviderScreen(id: String) {
                             IconButton(onClick = {
                                 val n = name.trim()
                                 c.appScope.launch {
-                                    c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(name = n) else it }) }
-                                    ctx.toast(R.string.saved)
+                                    val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(name = n) else it }) }
+                                    ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                                 }
                             }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) }
                         }) else null,
@@ -322,8 +322,8 @@ fun ProviderScreen(id: String) {
                             IconButton(onClick = {
                                 val list = models.split(',').map { it.trim() }.filter { it.isNotEmpty() }
                                 c.appScope.launch {
-                                    c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(models = list) else it }) }
-                                    ctx.toast(R.string.saved)
+                                    val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(models = list) else it }) }
+                                    ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                                 }
                             }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) }
                         }) else null,
@@ -353,9 +353,9 @@ fun ProviderScreen(id: String) {
         ConfirmDialog(stringResource(R.string.remove_server_title), stringResource(R.string.remove_server_body), stringResource(R.string.remove), onDismiss = { removingServer = false }) {
             removingServer = false
             c.appScope.launch {
-                withContext(Dispatchers.IO) { c.apiKeys.set(id, "") }
-                c.settings.update { p -> p.copy(endpoints = p.endpoints.filter { it.id != id }, modelLists = p.modelLists - id) }
-                ctx.toast(R.string.removed)
+                val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.filter { it.id != id }, modelLists = p.modelLists - id) }
+                if (ok) withContext(Dispatchers.IO) { c.apiKeys.set(id, "") }
+                ctx.toast(if (ok) R.string.removed else R.string.settings_not_saved)
             }
             nav.back()
         }
@@ -366,7 +366,10 @@ fun ProviderScreen(id: String) {
 @Composable
 fun AboutYouScreen() {
     val c = LocalContext.current.container
-    var text by remember { mutableStateOf(c.settings.settings.value.aboutYou) }
+    // Read again when the settings can be read again, so an empty field never takes the place of what you wrote before.
+    val saved by c.settings.settings.collectAsStateWithLifecycle()
+    val unreadable by c.settings.safe.unreadable.collectAsStateWithLifecycle()
+    var text by remember(unreadable) { mutableStateOf(saved.aboutYou) }
     LaunchedEffect(text) {
         if (text == c.settings.settings.value.aboutYou) return@LaunchedEffect
         kotlinx.coroutines.delay(600)

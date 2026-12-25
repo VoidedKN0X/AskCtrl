@@ -416,4 +416,15 @@
     <string name="keys_busy">The phone\'s secure storage doesn\'t answer, so AskCtrl can\'t open your saved API keys right now. They are still there, and AskCtrl keeps trying.</string>
     <string name="keys_lost">This phone can\'t use the secure key your API keys are encrypted with any more. That can happen after a phone update. They are kept as they are and come back if the key works again. Until then, enter the ones you need again.</string>
     <string name="err_no_answer">The server gave no answer. It may still have counted this request, so AskCtrl didn\'t send it again by itself.</string>
+    <string name="settings_unreadable">Your settings can\'t be read</string>
+    <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
+    <string name="settings_unreadable_try_again">Try again</string>
+    <string name="settings_unreadable_start_over">Start over</string>
+    <string name="settings_unreadable_still">The settings still can\'t be read.</string>
+    <string name="settings_unreadable_sure">Start over with the standard settings?</string>
+    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
+    <string name="settings_unreadable_back">Back</string>
+    <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="settings_unreadable_send">Your settings can\'t be read right now, so nothing was sent.</string>
+    <string name="settings_not_saved">That couldn\'t be saved. Nothing was changed.</string>
 </resources>

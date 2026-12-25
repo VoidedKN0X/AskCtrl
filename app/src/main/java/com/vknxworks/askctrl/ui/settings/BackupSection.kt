@@ -51,6 +51,9 @@ fun BackupGroup() {
 
     fun toast(id: Int) = Toast.makeText(context, id, Toast.LENGTH_LONG).show()
 
+    /** Neither saves nor replaces settings that can't be read now. */
+    fun readable() = !c.settings.safe.unreadable.value.also { if (it) toast(R.string.settings_unreadable) }
+
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, c.store.projects.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
@@ -86,13 +89,13 @@ fun BackupGroup() {
             stringResource(R.string.backup_save),
             stringResource(R.string.backup_save_sub),
             icon = Icons.Outlined.FileDownload,
-            onClick = { AppLock.expectReturn(); save.launch("askctrl-backup-${LocalDate.now()}.json") },
+            onClick = { if (readable()) { AppLock.expectReturn(); save.launch("askctrl-backup-${LocalDate.now()}.json") } },
         )
         GroupRow(
             stringResource(R.string.backup_restore),
             stringResource(R.string.backup_restore_sub),
             icon = Icons.Outlined.FileUpload,
-            onClick = { AppLock.expectReturn(); open.launch(arrayOf("application/json", "text/*", "application/octet-stream")) },
+            onClick = { if (readable()) { AppLock.expectReturn(); open.launch(arrayOf("application/json", "text/*", "application/octet-stream")) } },
         )
     }
 
@@ -111,7 +114,10 @@ fun BackupGroup() {
                             withContext(Dispatchers.Main) { Toast.makeText(app, R.string.store_locked_projects, Toast.LENGTH_LONG).show() }
                             return@launch
                         }
-                        c.settings.update { SettingsBackups.apply(b.settings, it) }
+                        if (!c.settings.update { SettingsBackups.apply(b.settings, it) }) {
+                            withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_not_saved, Toast.LENGTH_LONG).show() }
+                            return@launch
+                        }
                         withContext(Dispatchers.Main) {
                             b.settings.wallpaperColour?.let { PulseAccent.set(it) }
                             b.settings.reduceTransparency?.let { PulseAccent.changeReduceTransparency(it) }

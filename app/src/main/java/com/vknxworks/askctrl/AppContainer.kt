@@ -43,7 +43,7 @@ class AppContainer(val context: Context) {
     val apiKeys = ApiKeys(File(context.filesDir, "api_keys.bin"), KeystoreWrapper("askctrl_api_keys"))
 
     /** Tokens and estimated cost per provider and model (only counts). */
-    val usage = UsageCounter(File(context.filesDir, "usage.json"))
+    val usage = UsageCounter(File(context.filesDir, "usage.json"), File(context.noBackupFilesDir, "usage.json.copy"))
 
     val generator = Generator(context, appScope, settings, store, apiKeys, usage)
 

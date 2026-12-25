@@ -387,4 +387,15 @@
     <string name="keys_busy">Le stockage sécurisé du téléphone ne répond pas, AskCtrl ne peut donc pas ouvrir vos clés API pour le moment. Elles sont toujours là, et AskCtrl continue d\'essayer.</string>
     <string name="keys_lost">Ce téléphone ne peut plus utiliser la clé sécurisée qui chiffre vos clés API. Cela peut arriver après une mise à jour du téléphone. Elles sont conservées telles quelles et reviennent si la clé fonctionne à nouveau. D\'ici là, saisissez de nouveau celles dont vous avez besoin.</string>
     <string name="err_no_answer">Le serveur n\'a pas répondu. Il a peut-être quand même compté cette demande, AskCtrl ne l\'a donc pas renvoyée automatiquement.</string>
+    <string name="settings_unreadable">Vos réglages ne peuvent pas être lus</string>
+    <string name="settings_unreadable_body">Le fichier de vos réglages est endommagé ou vide. Rien n\'a été modifié. Tant qu\'il ne peut pas être lu, les réglages par défaut s\'appliquent, avec tout ce qui masque ou protège activé, et les changements de réglages ne sont pas enregistrés.</string>
+    <string name="settings_unreadable_try_again">Réessayer</string>
+    <string name="settings_unreadable_start_over">Recommencer</string>
+    <string name="settings_unreadable_still">Les réglages ne peuvent toujours pas être lus.</string>
+    <string name="settings_unreadable_sure">Recommencer avec les réglages par défaut ?</string>
+    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
+    <string name="settings_unreadable_back">Retour</string>
+    <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
+    <string name="settings_unreadable_send">Vos réglages ne peuvent pas être lus pour le moment, rien n\'a donc été envoyé.</string>
+    <string name="settings_not_saved">Impossible d\'enregistrer. Rien n\'a été modifié.</string>
 </resources>

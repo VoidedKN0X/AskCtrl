@@ -72,6 +72,8 @@ class Generator(
     /** Writes a new answer under the message [userNode], with [provider] and [model]. */
     fun generate(convId: String, userNode: String, provider: String, model: String) {
         if (generating(convId) != null) return
+        // The servers and addresses you chose are in the settings: without them a question could go somewhere else.
+        val unreadable = settings.safe.unreadable.value
         val c0 = store.chat(convId) ?: return
         val (c, nodeId) = c0.push(Node(role = Role.ASSISTANT, provider = provider, model = model, created = now()), userNode)
         store.save(c.copy(updated = now()))
@@ -95,6 +97,10 @@ class Generator(
         calls[convId] = call
         _live.update { it + (convId to Live(nodeId)) }
         scope.launch(Dispatchers.IO) {
+            if (unreadable) {
+                finishError(convId, nodeId, model, ApiError(0, "settings_unreadable", ""))
+                return@launch
+            }
             val ep = Providers.endpoint(s, keys, provider)
             if (ep == null) {
                 finishError(convId, nodeId, model, ApiError(0, "no_provider", ""))
@@ -215,6 +221,7 @@ class Generator(
                 e.status == 404 || e.kind == "not_found_error" -> context.getString(R.string.err_model_not_found, model) + detail
                 // The HTTP library's own words mean nothing to you.
                 e.status == 0 && (e.kind == "connect" || e.kind == "network") -> s(R.string.err_unreachable)
+                e.kind == "settings_unreadable" -> s(R.string.settings_unreadable_send)
                 e.kind == "bad_response" -> s(R.string.err_bad_response)
                 e.status == 0 && e.kind == "no_answer" -> s(R.string.err_no_answer)
                 e.status == 0 && e.kind == "timeout" -> s(R.string.err_timeout)

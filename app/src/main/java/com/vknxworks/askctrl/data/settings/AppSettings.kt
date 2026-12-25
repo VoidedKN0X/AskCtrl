@@ -4,26 +4,23 @@ import android.content.Context
 import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.vknxworks.askctrl.R
 import com.vknxworks.askctrl.data.core.Api
 import com.vknxworks.askctrl.data.core.Models
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "askctrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "askctrl")
 
 /** How long AskCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -102,15 +99,18 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
     private val key = stringPreferencesKey("settings")
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; coerceInputValues = true }
 
-    /** The saved settings; if the settings file can't be read, the defaults instead of a crash. */
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    /**
+     * The settings file. While it can't be read: hidden in screenshots and recent apps, no web search, no other model
+     * instead, and nothing is sent at all ([com.vknxworks.askctrl.data.Generator]), because your own servers are in it too.
+     */
+    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/askctrl.preferences_pb")) {
+        it[key] = json.encodeToString(AppSettings.serializer(), AppSettings(hideScreenshots = true, hideRecents = true, webSearch = false, fallbacks = false))
     }
 
-    private val current = MutableStateFlow(AppSettings())
+    private val current = MutableStateFlow(decode(safe.cautious[key]))
     private val read = MutableStateFlow(false)
 
-    /** The settings; the defaults until the saved ones have been read (see [loaded]). */
+    /** The settings; careful ones until the saved ones have been read (see [loaded]). */
     val settings: StateFlow<AppSettings> = current
 
     /** True once the saved settings have been read from storage (set after [settings] got them). */
@@ -118,7 +118,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
 
     init {
         scope.launch {
-            prefs.map { decode(it[key]) }.collect { s ->
+            safe.dataOrCautious.map { decode(it[key]) }.collect { s ->
                 current.value = s
                 read.value = true
             }
@@ -128,15 +128,14 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
     private fun decode(text: String?): AppSettings =
         text?.let { runCatching { json.decodeFromString(AppSettings.serializer(), it) }.getOrNull() } ?: AppSettings()
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
-        try {
-            context.appDataStore.edit { p ->
-                val s = transform(decode(p[key]))
-                p[key] = json.encodeToString(AppSettings.serializer(), s)
-            }
-        } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+    /** Saves a change. False when that isn't possible: the settings stay as they were. */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean = try {
+        safe.edit { p ->
+            val s = transform(decode(p[key]))
+            p[key] = json.encodeToString(AppSettings.serializer(), s)
         }
+        true
+    } catch (e: IOException) {
+        false
     }
 }

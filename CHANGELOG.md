@@ -16,6 +16,9 @@ Not checked on a phone yet.
 - **Turning the phone keeps the page you were on,** with what you typed. It started again when the phone was turned on its side or back.
 - **Chats, projects and attachments that can't be opened are never deleted or written over,** and come back by themselves as soon as the phone gives their key again. AskCtrl keeps trying and has a "Try again"; until now it looked only once per start. "Start empty" is your own choice: the old chats stay on the phone and join the new ones if their key ever works again. What was encrypted with a key the phone has lost for good can't be opened by any version of AskCtrl.
 - A save that fails halfway no longer costs the last good copy of the file.
+- **A damaged file can no longer turn the app lock off.** Android reads such a file as empty, and AskCtrl then took it for "no PIN was ever set". The lock now has a second copy. If neither can be read, AskCtrl stays locked and offers the reset with the phone's own screen lock.
+- **Settings that can't be read are no longer taken for the standard ones.** AskCtrl says so, keeps the file, and lets you try again or start over. Until then nothing is sent, because your own servers and addresses are among the settings, and "Hide in screenshots" and "Hide in recent apps" count as on.
+- The usage counter is kept twice, and a damaged one is no longer written over.
 
 ### Security
 - New keys for the PIN are no longer made in the separate security chip but in the phone's ordinary secure hardware, and a key that still works moves over by itself. This gives up some protection against someone who takes the phone apart, for keys that survive a phone update.
