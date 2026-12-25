@@ -216,6 +216,7 @@ class Generator(
                 // The HTTP library's own words mean nothing to you.
                 e.status == 0 && (e.kind == "connect" || e.kind == "network") -> s(R.string.err_unreachable)
                 e.kind == "bad_response" -> s(R.string.err_bad_response)
+                e.status == 0 && e.kind == "no_answer" -> s(R.string.err_no_answer)
                 e.status == 0 && e.kind == "timeout" -> s(R.string.err_timeout)
                 e.status == 400 || e.status == 413 || e.kind == "invalid_request_error" -> s(R.string.err_refused) + detail
                 e.status > 0 -> context.getString(R.string.err_code, e.status) + detail

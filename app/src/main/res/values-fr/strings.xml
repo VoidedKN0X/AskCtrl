@@ -386,4 +386,5 @@
     <string name="keys_unreadable_more">Détails</string>
     <string name="keys_busy">Le stockage sécurisé du téléphone ne répond pas, AskCtrl ne peut donc pas ouvrir vos clés API pour le moment. Elles sont toujours là, et AskCtrl continue d\'essayer.</string>
     <string name="keys_lost">Ce téléphone ne peut plus utiliser la clé sécurisée qui chiffre vos clés API. Cela peut arriver après une mise à jour du téléphone. Elles sont conservées telles quelles et reviennent si la clé fonctionne à nouveau. D\'ici là, saisissez de nouveau celles dont vous avez besoin.</string>
+    <string name="err_no_answer">Le serveur n\'a pas répondu. Il a peut-être quand même compté cette demande, AskCtrl ne l\'a donc pas renvoyée automatiquement.</string>
 </resources>

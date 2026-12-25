@@ -415,4 +415,5 @@
     <string name="keys_unreadable_more">Details</string>
     <string name="keys_busy">The phone\'s secure storage doesn\'t answer, so AskCtrl can\'t open your saved API keys right now. They are still there, and AskCtrl keeps trying.</string>
     <string name="keys_lost">This phone can\'t use the secure key your API keys are encrypted with any more. That can happen after a phone update. They are kept as they are and come back if the key works again. Until then, enter the ones you need again.</string>
+    <string name="err_no_answer">The server gave no answer. It may still have counted this request, so AskCtrl didn\'t send it again by itself.</string>
 </resources>

@@ -9,6 +9,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 Not checked on a phone yet.
 
 ### Fixed
+- **A request is sent once.** When a server had taken a question and the connection broke before its answer, the phone's own network code could send the question again by itself, and a provider counts each one. Now it goes out once, and AskCtrl says that no answer came and that it may have been counted.
 - **API keys no longer seem to be gone because the phone's secure storage failed for a moment.** AskCtrl looked only once, at the start, and a key added after that took the place of the others. Now it looks again, and keys it still can't open are set aside instead of written over. While they can't be opened AskCtrl says so and why, instead of "No key yet".
 - **"Wrong PIN" for the right PIN after a phone update.** The PIN is checked with a key in the phone's secure hardware, and after a system update some phones can't use that key any more. AskCtrl now asks the hardware itself. If the key is lost, the lock screen says so, your fingerprint opens it, and you choose a PIN again. Without a fingerprint, the phone's screen lock lets you reset the lock and keep your chats, API keys and settings. If the secure storage only didn't answer, it says that instead of counting a wrong try.
 - After a fingerprint was added on the phone, fingerprint unlock turns itself off once the PIN has opened the app, instead of saying so at every lock. Turn it on again in Settings.

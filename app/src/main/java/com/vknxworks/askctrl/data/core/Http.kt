@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import java.io.IOException
 import java.io.InputStream
 import java.net.ConnectException
+import java.net.HttpRetryException
 import java.net.HttpURLConnection
 import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
@@ -67,9 +68,9 @@ object Http {
             c.requestMethod = "POST"
             c.doOutput = true
             c.setRequestProperty("Content-Type", "application/json")
-            // Large bodies (attachments) are streamed instead of copied once more in memory. Small ones aren't:
-            // in streaming mode the JDK's HttpURLConnection can't give a 401's error body.
-            if (bytes.size > 256 * 1024) c.setFixedLengthStreamingMode(bytes.size)
+            // Streamed, so it goes out once: a request kept in memory is sent again by the phone itself when the
+            // connection ends before the answer, and each one is paid for.
+            c.setFixedLengthStreamingMode(bytes.size)
             c.outputStream.use { it.write(bytes) }
         } else {
             c.requestMethod = "GET"
@@ -124,11 +125,14 @@ object Http {
             }
             val conn: HttpURLConnection
             val status: Int
+            var sent = false
             try {
                 conn = open(ep, path, body, beta, call)
-                status = conn.responseCode
+                sent = true
+                status = try { conn.responseCode } catch (e: HttpRetryException) { e.responseCode() }
             } catch (e: Exception) {
-                if (!call.cancelled) send(Ev.Error(netError(e)))
+                // Gone out without an answer: it may have been carried out, and counted.
+                if (!call.cancelled) send(Ev.Error(if (sent) ApiError(0, "no_answer", e.javaClass.simpleName) else netError(e)))
                 return
             }
             if (status !in 200..299) {

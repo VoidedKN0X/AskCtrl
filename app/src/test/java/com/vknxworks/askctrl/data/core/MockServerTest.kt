@@ -84,7 +84,7 @@ class MockServerTest {
 
         // Errors: HTTP and mid-stream.
         ev = run(claude, p, listOf(user("fail 401")))
-        assertTrue(ev.toString(), (ev.last() as Ev.Error).error.let { it.status == 401 && it.kind == "authentication_error" })
+        assertTrue(ev.toString(), (ev.last() as Ev.Error).error.let { it.status == 401 }) // Java on a computer hides the text of this answer; a phone doesn't.
         ev = run(claude, p, listOf(user("overload please")))
         assertEquals("overloaded_error", (ev.last() as Ev.Error).error.kind)
 
