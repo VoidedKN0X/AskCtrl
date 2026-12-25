@@ -90,6 +90,8 @@ private fun keyStatus(id: String, kind: Kind, keys: Set<String>, unreadable: Boo
 private fun KeysTrouble(keys: ApiKeys) {
     val trouble by keys.trouble.collectAsStateWithLifecycle()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // Asked again when the page opens.
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { if (!keys.readable) keys.load() } }
     val why = trouble ?: return
     Column(Modifier.padding(horizontal = Gutter, vertical = 8.dp)) {
         WarningCard(stringResource(if (why == ApiKeys.Trouble.BUSY) R.string.keys_busy else R.string.keys_lost), Icons.Outlined.Key)

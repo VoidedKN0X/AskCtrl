@@ -249,7 +249,7 @@ fun ChatScreen(route: ChatRoute) {
         val body = text.trimEnd()
         if (body.isBlank() && pending.isEmpty()) return
         if (!ready) {
-            context.toast(if (keysTrouble != null) context.getString(R.string.keys_unreadable_short) else context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
+            if (keysTrouble != null) context.toast(R.string.keys_unreadable_short) else context.toast(context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
             return
         }
         if (!c.store.available) {
@@ -273,7 +273,7 @@ fun ChatScreen(route: ChatRoute) {
         val parent = conv.node(answerId)?.parent ?: return
         val (prov, model) = other ?: (conv.provider to conv.model)
         if (!Providers.ready(s, keys, prov)) {
-            context.toast(if (keysTrouble != null) context.getString(R.string.keys_unreadable_short) else context.getString(R.string.add_key_first, Providers.name(s, prov)))
+            if (keysTrouble != null) context.toast(R.string.keys_unreadable_short) else context.toast(context.getString(R.string.add_key_first, Providers.name(s, prov)))
             return
         }
         c.generator.generate(conv.id, parent, prov, model)

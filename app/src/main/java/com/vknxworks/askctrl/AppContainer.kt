@@ -56,10 +56,10 @@ class AppContainer(val context: Context) {
         appScope.launch(Dispatchers.IO) {
             apiKeys.load()
             usage.load()
-            // Keys that can't be opened are asked for again by itself, further and further apart.
-            for (pause in listOf(300L, 1_000L, 4_000L, 15_000L, 60_000L, 300_000L)) {
-                if (apiKeys.readable) break
-                kotlinx.coroutines.delay(pause)
+            // Keys that can't be opened are asked for again: a few times, and once a minute for as long as the phone is busy.
+            var tries = 0
+            while (!apiKeys.readable && (tries < 4 || apiKeys.trouble.value == ApiKeys.Trouble.BUSY)) {
+                kotlinx.coroutines.delay(longArrayOf(300, 1_000, 4_000, 15_000).getOrElse(tries++) { 60_000 })
                 apiKeys.load()
             }
         }
