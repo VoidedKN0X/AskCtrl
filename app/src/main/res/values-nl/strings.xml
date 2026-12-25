@@ -125,6 +125,10 @@
     <string name="store_locked_body">AskCtrl bewaart je chats versleuteld, en de telefoon geeft de sleutel nu niet. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd of veranderd. AskCtrl blijft proberen; je chats verschijnen weer zodra de sleutel werkt.</string>
     <string name="store_locked_send">Je chats kunnen nu niet bewaard worden, dus er is niets verstuurd. Kijk bij Chats.</string>
     <string name="store_locked_projects">Projecten kunnen nu niet worden opgeslagen.</string>
+    <string name="store_locked_projects_title">Je projecten kunnen niet worden geopend</string>
+    <string name="store_locked_projects_body">AskCtrl bewaart je projecten versleuteld, en de telefoon geeft de sleutel nu niet. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd of veranderd. AskCtrl blijft proberen; je projecten verschijnen weer zodra de sleutel werkt.</string>
+    <string name="backup_projects_locked">Geen back-up gemaakt: je projecten kunnen nu niet geopend worden en zouden erin ontbreken.</string>
+    <string name="backup_saved_part">Back-up opgeslagen, zonder de projecten die niet geopend kunnen worden</string>
     <string name="n_chat_one">%1$d chat</string>
     <string name="n_chat_other">%1$d chats</string>
     <string name="n_project_one">%1$d project</string>

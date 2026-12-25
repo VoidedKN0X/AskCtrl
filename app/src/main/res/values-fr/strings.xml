@@ -129,6 +129,10 @@
     <string name="store_locked_body">AskCtrl garde vos discussions chiffrées, et le téléphone ne donne pas la clé pour l\'instant. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé ni modifié. AskCtrl continue d\'essayer ; vos discussions reviendront dès que la clé fonctionnera.</string>
     <string name="store_locked_send">Vos discussions ne peuvent pas être enregistrées pour l\'instant, donc rien n\'a été envoyé. Voir Discussions.</string>
     <string name="store_locked_projects">Les projets ne peuvent pas être enregistrés pour l\'instant.</string>
+    <string name="store_locked_projects_title">Vos projets ne peuvent pas être ouverts</string>
+    <string name="store_locked_projects_body">AskCtrl garde vos projets chiffrés, et le téléphone ne donne pas la clé pour l\'instant. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé ni modifié. AskCtrl continue d\'essayer ; vos projets reviendront dès que la clé fonctionnera.</string>
+    <string name="backup_projects_locked">Aucune sauvegarde : vos projets ne peuvent pas être ouverts pour l\'instant et y manqueraient.</string>
+    <string name="backup_saved_part">Sauvegarde enregistrée, sans les projets qui ne s\'ouvrent pas</string>
     <string name="n_chat_one">%1$d discussion</string>
     <string name="n_chat_other">%1$d discussions</string>
     <string name="n_project_one">%1$d projet</string>

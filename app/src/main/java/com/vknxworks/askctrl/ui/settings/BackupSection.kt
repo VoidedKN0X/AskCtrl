@@ -56,7 +56,10 @@ fun BackupGroup() {
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null || !readable()) return@rememberLauncherForActivityResult
-        val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, c.store.projects.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
+        // Asked again: they may have been closed since the file was picked. A backup without them would look whole.
+        val projects = c.store.projectsForBackup() ?: return@rememberLauncherForActivityResult toast(R.string.backup_projects_locked)
+        val part = c.store.unopened.value > 0
+        val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, projects, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
         val app = context.applicationContext
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.
         c.appScope.launch {
@@ -66,7 +69,7 @@ fun BackupGroup() {
                 }
             }.isSuccess
             withContext(Dispatchers.Main) {
-                Toast.makeText(app, if (ok) R.string.backup_saved else R.string.backup_save_failed, Toast.LENGTH_LONG).show()
+                Toast.makeText(app, if (!ok) R.string.backup_save_failed else if (part) R.string.backup_saved_part else R.string.backup_saved, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -89,7 +92,7 @@ fun BackupGroup() {
             stringResource(R.string.backup_save),
             stringResource(R.string.backup_save_sub),
             icon = Icons.Outlined.FileDownload,
-            onClick = { if (readable()) { AppLock.expectReturn(); save.launch("askctrl-backup-${LocalDate.now()}.json") } },
+            onClick = { if (readable()) if (c.store.projectsForBackup() == null) toast(R.string.backup_projects_locked) else { AppLock.expectReturn(); save.launch("askctrl-backup-${LocalDate.now()}.json") } },
         )
         GroupRow(
             stringResource(R.string.backup_restore),

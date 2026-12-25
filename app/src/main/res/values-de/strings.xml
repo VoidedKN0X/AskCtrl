@@ -129,6 +129,10 @@
     <string name="store_locked_body">AskCtrl speichert deine Chats verschlüsselt, und das Smartphone gibt den Schlüssel gerade nicht heraus. Das kann nach einem Update des Smartphones passieren. Es wurde nichts gelöscht oder geändert. AskCtrl versucht es weiter; deine Chats erscheinen wieder, sobald der Schlüssel funktioniert.</string>
     <string name="store_locked_send">Deine Chats können gerade nicht gespeichert werden, deshalb wurde nichts gesendet. Siehe Chats.</string>
     <string name="store_locked_projects">Projekte lassen sich gerade nicht speichern.</string>
+    <string name="store_locked_projects_title">Deine Projekte lassen sich nicht öffnen</string>
+    <string name="store_locked_projects_body">AskCtrl speichert deine Projekte verschlüsselt, und das Smartphone gibt den Schlüssel gerade nicht heraus. Das kann nach einem Update des Smartphones passieren. Es wurde nichts gelöscht oder geändert. AskCtrl versucht es weiter; deine Projekte erscheinen wieder, sobald der Schlüssel funktioniert.</string>
+    <string name="backup_projects_locked">Kein Backup erstellt: Deine Projekte lassen sich gerade nicht öffnen und würden darin fehlen.</string>
+    <string name="backup_saved_part">Backup gespeichert, ohne die Projekte, die sich nicht öffnen lassen</string>
     <string name="n_chat_one">%1$d Chat</string>
     <string name="n_chat_other">%1$d Chats</string>
     <string name="n_project_one">%1$d Projekt</string>

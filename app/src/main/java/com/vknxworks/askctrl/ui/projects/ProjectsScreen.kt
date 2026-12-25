@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Undo
 import androidx.compose.material3.MaterialTheme
@@ -39,11 +40,13 @@ import com.vknxworks.askctrl.container
 import com.vknxworks.askctrl.data.core.Conversation
 import com.vknxworks.askctrl.data.core.Models
 import com.vknxworks.askctrl.data.now
+import com.vknxworks.askctrl.data.store.ChatStore
 import com.vknxworks.askctrl.data.store.Project
 import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.ui.chat.ModelPickerSheet
 import com.vknxworks.askctrl.ui.chats.ChatMenus
 import com.vknxworks.askctrl.ui.chats.ChatRow
+import com.vknxworks.askctrl.ui.chats.StoreLocked
 import com.vknxworks.askctrl.ui.chats.rememberChatMenus
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
 import com.vknxworks.askctrl.ui.components.CtrlSquareButton
@@ -59,6 +62,7 @@ import com.vknxworks.askctrl.ui.components.ScreenTopBar
 import com.vknxworks.askctrl.ui.components.SectionLabel
 import com.vknxworks.askctrl.ui.components.TabTitle
 import com.vknxworks.askctrl.ui.components.TextPromptDialog
+import com.vknxworks.askctrl.ui.components.WarningCard
 import com.vknxworks.askctrl.ui.components.plural
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.nav.ChatRoute
@@ -79,6 +83,8 @@ fun ProjectsScreen() {
     val nav = LocalNavigator.current
     val projects by c.store.projects.collectAsStateWithLifecycle()
     val chats by c.store.chats.collectAsStateWithLifecycle()
+    val state by c.store.state.collectAsStateWithLifecycle()
+    val unopened by c.store.unopened.collectAsStateWithLifecycle()
     var creating by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberTabScrollState(ProjectsRoute)).padding(bottom = LocalBottomClearance.current + 24.dp)) {
         TabTitle(stringResource(R.string.tab_projects), Modifier.statusBarsPadding()) {
@@ -86,7 +92,14 @@ fun ProjectsScreen() {
         }
         Text(stringResource(R.string.projects_intro), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, modifier = Modifier.padding(horizontal = Gutter + 4.dp, vertical = 4.dp))
         val list = c.store.sortedProjects(projects)
-        if (list.isEmpty()) {
+        if (state == ChatStore.State.READY && unopened > 0) {
+            WarningCard(stringResource(R.string.store_unopened), Icons.Outlined.Lock, Modifier.padding(horizontal = Gutter, vertical = 8.dp))
+        }
+        if (state == ChatStore.State.LOCKED) {
+            StoreLocked(R.string.store_locked_projects_title, R.string.store_locked_projects_body)
+        } else if (state == ChatStore.State.LOADING) {
+            // Nothing yet: "No projects yet" would be a guess.
+        } else if (list.isEmpty()) {
             MessageView(Icons.Outlined.Folder, stringResource(R.string.no_projects), null, Modifier.heightIn(min = 320.dp), actionLabel = stringResource(R.string.new_project), onAction = { creating = true })
         } else {
             Group {

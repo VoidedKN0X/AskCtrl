@@ -158,6 +158,10 @@
     <string name="store_locked_body">AskCtrl keeps your chats encrypted, and the phone doesn\'t give the key right now. That can happen after a phone update. Nothing was deleted or changed. AskCtrl keeps trying; your chats show again as soon as the key works.</string>
     <string name="store_locked_send">Your chats can\'t be saved right now, so nothing was sent. See Chats.</string>
     <string name="store_locked_projects">Projects can\'t be saved right now.</string>
+    <string name="store_locked_projects_title">Your projects can\'t be opened</string>
+    <string name="store_locked_projects_body">AskCtrl keeps your projects encrypted, and the phone doesn\'t give the key right now. That can happen after a phone update. Nothing was deleted or changed. AskCtrl keeps trying; your projects show again as soon as the key works.</string>
+    <string name="backup_projects_locked">No backup made: your projects can\'t be opened right now, so they would be missing from it.</string>
+    <string name="backup_saved_part">Backup saved, without the projects that can\'t be opened</string>
     <string name="n_chat_one">%1$d chat</string>
     <string name="n_chat_other">%1$d chats</string>
     <string name="n_project_one">%1$d project</string>

@@ -255,6 +255,9 @@ class ChatStore(
         scope.launch(io) { if (available) projectsFile.save(list) }
     }
 
+    /** The projects for a backup; null while they can't be opened, so that no backup is made without them. */
+    fun projectsForBackup(): List<Project>? = _projects.value.takeIf { available }
+
     fun saveProject(p: Project): Boolean {
         if (!available) return false
         _projects.update { l -> if (l.any { it.id == p.id }) l.map { if (it.id == p.id) p else it } else l + p }

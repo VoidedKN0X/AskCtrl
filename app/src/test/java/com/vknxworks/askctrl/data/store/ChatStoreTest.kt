@@ -64,6 +64,7 @@ class ChatStoreTest {
         val blob = store().fill("a")
         val s = store()
         assertEquals(listOf("Chat a"), s.titles())
+        assertEquals(listOf("Project a"), s.projectsForBackup()!!.map { it.name })
         assertEquals(listOf("Project a"), s.projects.value.map { it.name })
         assertEquals("bytes a", String(s.blob(blob)!!))
         assertEquals(0, s.unopened.value)
@@ -80,6 +81,8 @@ class ChatStoreTest {
         s.save(Conversation(id = "chat-b", title = "Chat b"))
         assertFalse(s.saveProject(Project(id = "pb", name = "b")))
         assertFalse(s.replaceProjects(emptyList()))
+        // Not an empty list: a backup made from that would look whole, and restoring it would remove the projects.
+        assertEquals(null, s.projectsForBackup())
         assertEquals(null, s.putBlob(byteArrayOf(1)))
         Thread.sleep(200)
         assertEquals(before, files())

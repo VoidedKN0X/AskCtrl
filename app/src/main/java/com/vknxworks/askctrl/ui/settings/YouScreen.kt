@@ -105,6 +105,7 @@ fun YouScreen() {
     val nav = LocalNavigator.current
     val chats by c.store.chats.collectAsStateWithLifecycle()
     val projects by c.store.projects.collectAsStateWithLifecycle()
+    val store by c.store.state.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
     val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
@@ -134,7 +135,8 @@ fun YouScreen() {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        plural(R.string.n_chat_one, R.string.n_chat_other, chats.size.toLong()) + " · " + plural(R.string.n_project_one, R.string.n_project_other, projects.size.toLong()),
+                        if (store == com.vknxworks.askctrl.data.store.ChatStore.State.LOCKED) stringResource(R.string.store_locked)
+                        else plural(R.string.n_chat_one, R.string.n_chat_other, chats.size.toLong()) + " · " + plural(R.string.n_project_one, R.string.n_project_other, projects.size.toLong()),
                         style = CtrlType.Data,
                         color = CtrlColors.Muted,
                     )
