@@ -113,11 +113,14 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        if (!c.store.replaceProjects(b.projects)) {
+                        val before = c.store.projectsForBackup()
+                        if (before == null || !c.store.replaceProjects(b.projects)) {
                             withContext(Dispatchers.Main) { Toast.makeText(app, R.string.store_locked_projects, Toast.LENGTH_LONG).show() }
                             return@launch
                         }
                         if (!c.settings.update { SettingsBackups.apply(b.settings, it) }) {
+                            // All or nothing: the projects you had come back.
+                            c.store.replaceProjects(before)
                             withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_not_saved, Toast.LENGTH_LONG).show() }
                             return@launch
                         }

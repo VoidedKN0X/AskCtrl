@@ -273,11 +273,10 @@ class ChatStore(
         _chats.value.filter { it.project == id }.forEach { c -> save(c.copy(project = "")) }
     }
 
-    /** False: they can't be saved now, and nothing changed. */
-    fun replaceProjects(list: List<Project>): Boolean {
-        if (!available) return false
+    /** On the disk first. False: they can't be saved now, and nothing changed. */
+    suspend fun replaceProjects(list: List<Project>): Boolean = withContext(io) {
+        if (!available || !projectsFile.save(list)) return@withContext false
         _projects.value = list
-        saveProjects()
-        return true
+        true
     }
 }

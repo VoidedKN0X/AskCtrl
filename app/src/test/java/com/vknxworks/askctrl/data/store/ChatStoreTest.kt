@@ -71,7 +71,7 @@ class ChatStoreTest {
     }
 
     @Test
-    fun aDeadKeyChangesNothing() {
+    fun aDeadKeyChangesNothing() = runBlocking {
         store().fill("a")
         phone.kill()
         val before = files()
@@ -86,6 +86,18 @@ class ChatStoreTest {
         assertEquals(null, s.putBlob(byteArrayOf(1)))
         Thread.sleep(200)
         assertEquals(before, files())
+    }
+
+    @Test
+    fun aRestoreThatCannotBeWrittenIsNotDone() = runBlocking {
+        val s = store().apply { fill("a") }
+        // Nothing can be written in its place, as on a full phone.
+        val tmpFile = File(tmp.root, "projects.sealed.tmp").apply { mkdir(); resolve("x").writeText("x") }
+        assertFalse(s.replaceProjects(listOf(Project(id = "pb", name = "b"))))
+        assertEquals(listOf("Project a"), s.projects.value.map { it.name })
+        tmpFile.deleteRecursively()
+        assertTrue(s.replaceProjects(listOf(Project(id = "pb", name = "b"))))
+        assertEquals(listOf("b"), store().projects.value.map { it.name })
     }
 
     @Test
