@@ -4,9 +4,9 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.7 (2026-12-24)
+## v0.1.7 (2026-12-25)
 
-Not checked on a phone yet.
+Checked before this release was published, on a Samsung Galaxy S9 with a stand-in server, made-up keys, chats and projects: updating from 0.1.6 with a PIN and changing the PIN; the app lock's file damaged, its copy damaged, and both, with the lock's reset; the PIN's key lost, with the reset; the key of the chats and projects lost and working again, "Start empty", and a backup and a restore while they can't be opened; the API keys closed for a while, lost and typed again; the settings file damaged, "Try again" and "Start over", with a count of what was sent; a question whose answer never came; the phone turned with a half-typed name. **Only found and repaired by reading the code, not tried on a phone:** what 0.1.6 did with a backup made at such a moment, a full phone, and putting the old projects back when the settings can't be saved. **Not tried at all:** a real provider or API key, a real fingerprint, a real screen lock for the reset (a stand-in confirmed it), and a phone that lost its keys in a real update.
 
 ### Fixed
 - **No answer is no longer the same as "couldn't reach the server".** When a server has taken a question and the connection breaks before its answer, AskCtrl says that no answer came and that the provider may have counted it. AskCtrl also makes sure that the phone's own network code can't send such a request again by itself. That repeat was only seen in a test on a computer; on the phone 0.1.6 sent the question once as well.
