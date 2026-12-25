@@ -382,4 +382,8 @@
     <string name="start_empty_title">Mit einer leeren Liste beginnen?</string>
     <string name="start_empty_body">Deine Chats, Anhänge und Projekte bleiben auf dem Smartphone, lassen sich aber gerade nicht öffnen. Neue werden mit einem neuen Schlüssel gespeichert. Funktioniert der alte Schlüssel je wieder, kommen die alten dazu. Hat das Smartphone ihn endgültig verloren, kann keine Version von AskCtrl sie öffnen.</string>
     <string name="start_empty_failed">Das hat nicht geklappt. Es wurde nichts gelöscht. Versuche es später erneut.</string>
+    <string name="keys_unreadable_short">Gespeicherte Schlüssel lassen sich nicht öffnen</string>
+    <string name="keys_unreadable_more">Details</string>
+    <string name="keys_busy">Der sichere Speicher des Telefons antwortet nicht, deshalb kann AskCtrl deine gespeicherten API-Schlüssel gerade nicht öffnen. Sie sind noch da, und AskCtrl versucht es weiter.</string>
+    <string name="keys_lost">Dieses Telefon kann den sicheren Schlüssel, mit dem deine API-Schlüssel verschlüsselt sind, nicht mehr benutzen. Das kann nach einem Telefon-Update passieren. Sie bleiben, wie sie sind, und kommen zurück, wenn der Schlüssel wieder funktioniert. Gib bis dahin die benötigten erneut ein.</string>
 </resources>

@@ -56,6 +56,12 @@ class AppContainer(val context: Context) {
         appScope.launch(Dispatchers.IO) {
             apiKeys.load()
             usage.load()
+            // Keys that can't be opened are asked for again by itself, further and further apart.
+            for (pause in listOf(300L, 1_000L, 4_000L, 15_000L, 60_000L, 300_000L)) {
+                if (apiKeys.readable) break
+                kotlinx.coroutines.delay(pause)
+                apiKeys.load()
+            }
         }
     }
 

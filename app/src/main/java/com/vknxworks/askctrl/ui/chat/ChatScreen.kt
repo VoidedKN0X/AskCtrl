@@ -177,6 +177,7 @@ fun ChatScreen(route: ChatRoute) {
     val chats by c.store.chats.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     val liveMap by c.generator.live.collectAsStateWithLifecycle()
     val stored = chats.firstOrNull { it.id == route.id }
     val conv = stored ?: draft.conv.value
@@ -248,7 +249,7 @@ fun ChatScreen(route: ChatRoute) {
         val body = text.trimEnd()
         if (body.isBlank() && pending.isEmpty()) return
         if (!ready) {
-            context.toast(context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
+            context.toast(if (keysTrouble != null) context.getString(R.string.keys_unreadable_short) else context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
             return
         }
         if (!c.store.available) {
@@ -272,7 +273,7 @@ fun ChatScreen(route: ChatRoute) {
         val parent = conv.node(answerId)?.parent ?: return
         val (prov, model) = other ?: (conv.provider to conv.model)
         if (!Providers.ready(s, keys, prov)) {
-            context.toast(context.getString(R.string.add_key_first, Providers.name(s, prov)))
+            context.toast(if (keysTrouble != null) context.getString(R.string.keys_unreadable_short) else context.getString(R.string.add_key_first, Providers.name(s, prov)))
             return
         }
         c.generator.generate(conv.id, parent, prov, model)
@@ -380,10 +381,10 @@ fun ChatScreen(route: ChatRoute) {
                         Row(m, verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.Key, null, Modifier.size(20.dp), tint = CtrlColors.Muted)
                             Spacer(Modifier.width(10.dp))
-                            Text(stringResource(R.string.add_key_banner, Providers.name(s, conv.provider)), style = MaterialTheme.typography.bodyMedium)
+                            Text(if (keysTrouble != null) stringResource(R.string.keys_unreadable_short) else stringResource(R.string.add_key_banner, Providers.name(s, conv.provider)), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                    val button = @Composable { m: Modifier -> TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }, modifier = m) { Text(stringResource(R.string.add_key)) } }
+                    val button = @Composable { m: Modifier -> TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }, modifier = m) { Text(stringResource(if (keysTrouble != null) R.string.keys_unreadable_more else R.string.add_key)) } }
                     if (stacked) {
                         Column(Modifier.fillMaxWidth()) {
                             message(Modifier.padding(top = 8.dp, end = 10.dp))

@@ -57,6 +57,7 @@ class ApiKeysTest {
         val keys = ApiKeys(file, Wrapper(failing = 4))
         keys.load()
         assertNull(keys.get("a"))
+        assertEquals(ApiKeys.Trouble.LOST, keys.trouble.value)
         assertTrue(keys.set("b", "key-two"))
         assertEquals("key-two", keys.get("b"))
         val aside = tmp.root.listFiles()!!.single { ".unreadable" in it.name }
@@ -67,10 +68,24 @@ class ApiKeysTest {
         assertFalse(aside.exists())
     }
 
+    @Test fun removingAKeyThatCanNotBeReadChangesNothing() {
+        val before = file.readBytes()
+        val keys = ApiKeys(file, Wrapper(failing = 3))
+        keys.load()
+        assertFalse(keys.set("a", ""))
+        assertArrayEquals(before, file.readBytes())
+        assertEquals(1, tmp.root.listFiles()!!.size)
+        // Answers again: gone from the list of troubles, and the key is there.
+        keys.load()
+        assertNull(keys.trouble.value)
+        assertTrue(keys.has("a"))
+    }
+
     @Test fun aBusyPhoneChangesNothing() {
         val before = file.readBytes()
         val keys = ApiKeys(file, Wrapper(failing = 99, busy = true))
         keys.load()
+        assertEquals(ApiKeys.Trouble.BUSY, keys.trouble.value)
         assertFalse(keys.set("b", "key-two"))
         assertArrayEquals(before, file.readBytes())
         assertEquals(1, tmp.root.listFiles()!!.size)

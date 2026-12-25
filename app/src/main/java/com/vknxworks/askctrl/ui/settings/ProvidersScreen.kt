@@ -59,6 +59,8 @@ import com.vknxworks.askctrl.ui.components.Group
 import com.vknxworks.askctrl.ui.components.GroupRow
 import com.vknxworks.askctrl.ui.components.ScreenTopBar
 import com.vknxworks.askctrl.ui.components.TextPromptDialog
+import com.vknxworks.askctrl.ui.components.WarningCard
+import com.vknxworks.askctrl.data.store.ApiKeys
 import com.vknxworks.askctrl.ui.components.openUrl
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.nav.LocalNavigator
@@ -73,14 +75,27 @@ private const val ANTHROPIC_KEYS = "https://console.anthropic.com/settings/keys"
 private const val OPENAI_KEYS = "https://platform.openai.com/api-keys"
 
 @Composable
-private fun keyStatus(id: String, kind: Kind, keys: Set<String>): String = stringResource(
+private fun keyStatus(id: String, kind: Kind, keys: Set<String>, unreadable: Boolean): String = stringResource(
     when {
+        unreadable -> R.string.keys_unreadable_short
         kind == Kind.COMPATIBLE && id in keys -> R.string.with_key
         kind == Kind.COMPATIBLE -> R.string.no_api_key
         id in keys -> R.string.key_saved
         else -> R.string.no_key_yet
     },
 )
+
+/** Saved keys that can't be opened: why, and "Try again". Nothing when all is well. */
+@Composable
+private fun KeysTrouble(keys: ApiKeys) {
+    val trouble by keys.trouble.collectAsStateWithLifecycle()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val why = trouble ?: return
+    Column(Modifier.padding(horizontal = Gutter, vertical = 8.dp)) {
+        WarningCard(stringResource(if (why == ApiKeys.Trouble.BUSY) R.string.keys_busy else R.string.keys_lost), Icons.Outlined.Key)
+        androidx.compose.material3.TextButton(onClick = { scope.launch(Dispatchers.IO) { keys.load() } }) { Text(stringResource(R.string.unreadable_try)) }
+    }
+}
 
 /** Providers: your Anthropic and OpenAI API keys, and the OpenAI-compatible servers you add. */
 @Composable
@@ -90,18 +105,20 @@ fun ProvidersScreen() {
     val nav = LocalNavigator.current
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val trouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     var adding by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.providers))
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
             Text(stringResource(R.string.providers_intro), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, modifier = Modifier.padding(horizontal = Gutter + 4.dp, vertical = 4.dp))
+            KeysTrouble(c.apiKeys)
             Group(stringResource(R.string.api_keys), footer = stringResource(R.string.api_keys_footer)) {
-                GroupRow("Anthropic (Claude)", keyStatus(Providers.ANTHROPIC, Kind.ANTHROPIC, keys), Icons.Outlined.AutoAwesome, showChevron = true) { nav.navigate(ProviderRoute(Providers.ANTHROPIC)) }
-                GroupRow("OpenAI", keyStatus(Providers.OPENAI, Kind.OPENAI, keys), Icons.Outlined.AutoAwesome, showChevron = true) { nav.navigate(ProviderRoute(Providers.OPENAI)) }
+                GroupRow("Anthropic (Claude)", keyStatus(Providers.ANTHROPIC, Kind.ANTHROPIC, keys, trouble != null), Icons.Outlined.AutoAwesome, showChevron = true) { nav.navigate(ProviderRoute(Providers.ANTHROPIC)) }
+                GroupRow("OpenAI", keyStatus(Providers.OPENAI, Kind.OPENAI, keys, trouble != null), Icons.Outlined.AutoAwesome, showChevron = true) { nav.navigate(ProviderRoute(Providers.OPENAI)) }
             }
             Group(stringResource(R.string.your_servers), footer = stringResource(R.string.your_servers_footer)) {
                 for (e in s.endpoints) {
-                    GroupRow(e.name, "${e.baseUrl} · ${keyStatus(e.id, Kind.COMPATIBLE, keys)}", Icons.Outlined.Dns, showChevron = true) { nav.navigate(ProviderRoute(e.id)) }
+                    GroupRow(e.name, "${e.baseUrl} · ${keyStatus(e.id, Kind.COMPATIBLE, keys, trouble != null)}", Icons.Outlined.Dns, showChevron = true) { nav.navigate(ProviderRoute(e.id)) }
                 }
                 GroupRow(stringResource(R.string.add_server), icon = Icons.Outlined.Add) { adding = true }
             }
@@ -159,6 +176,7 @@ fun ProviderScreen(id: String) {
     val nav = LocalNavigator.current
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val trouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     val prov = Providers.get(s, id)
     if (prov == null) {
         LaunchedEffect(Unit) { nav.back() }
@@ -219,6 +237,7 @@ fun ProviderScreen(id: String) {
                     Kind.COMPATIBLE -> R.string.key_footer_server
                 },
             )
+            KeysTrouble(c.apiKeys)
             Group(stringResource(R.string.api_key), footer = footer) {
                 CtrlTextField(
                     value = key,
@@ -237,7 +256,7 @@ fun ProviderScreen(id: String) {
                     },
                     modifier = Modifier.fillMaxWidth().padding(8.dp),
                 )
-                GroupRow(keyStatus(id, prov.kind, keys), icon = Icons.Outlined.Key)
+                GroupRow(keyStatus(id, prov.kind, keys, trouble != null), icon = Icons.Outlined.Key)
                 if (builtin) {
                     val link = if (prov.kind == Kind.ANTHROPIC) ANTHROPIC_KEYS else OPENAI_KEYS
                     GroupRow(stringResource(R.string.get_a_key), link.removePrefix("https://"), Icons.Outlined.OpenInBrowser, showChevron = true) { ctx.openUrl(link) }
@@ -323,8 +342,8 @@ fun ProviderScreen(id: String) {
         ConfirmDialog(stringResource(R.string.remove_key_title), stringResource(R.string.remove_key_body), stringResource(R.string.remove), onDismiss = { removingKey = false }) {
             removingKey = false
             c.appScope.launch {
-                withContext(Dispatchers.IO) { c.apiKeys.set(id, "") }
-                ctx.toast(R.string.removed)
+                val ok = withContext(Dispatchers.IO) { c.apiKeys.set(id, "") }
+                ctx.toast(if (ok) R.string.removed else R.string.key_save_failed)
             }
         }
     }

@@ -82,6 +82,7 @@ fun SettingsScreen() {
     val nav = LocalNavigator.current
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     val chats by c.store.chats.collectAsStateWithLifecycle()
     fun set(t: (AppSettings) -> AppSettings) {
         c.appScope.launch { c.settings.update(t) }
@@ -94,7 +95,7 @@ fun SettingsScreen() {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(top = 4.dp, bottom = 24.dp)) {
             Group(stringResource(R.string.providers)) {
                 val ready = Providers.all(s).filter { Providers.ready(s, keys, it.id) }.map { it.name }
-                GroupRow(stringResource(R.string.providers_and_keys), if (ready.isEmpty()) stringResource(R.string.none_set_up) else ready.joinToString(", "), Icons.Outlined.Key, showChevron = true) { nav.navigate(ProvidersRoute) }
+                GroupRow(stringResource(R.string.providers_and_keys), if (keysTrouble != null) stringResource(R.string.keys_unreadable_short) else if (ready.isEmpty()) stringResource(R.string.none_set_up) else ready.joinToString(", "), Icons.Outlined.Key, showChevron = true) { nav.navigate(ProvidersRoute) }
             }
 
             Group(stringResource(R.string.new_chats)) {

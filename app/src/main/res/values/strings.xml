@@ -411,4 +411,8 @@
     <string name="start_empty_title">Start with an empty list?</string>
     <string name="start_empty_body">Your chats, attachments and projects stay on the phone, but they can\'t be opened now. New ones are saved with a new key. If the old key ever works again, the old ones join the list. If the phone has lost it for good, no version of AskCtrl can open them.</string>
     <string name="start_empty_failed">That didn\'t work. Nothing was deleted. Try again later.</string>
+    <string name="keys_unreadable_short">Saved keys can\'t be opened</string>
+    <string name="keys_unreadable_more">Details</string>
+    <string name="keys_busy">The phone\'s secure storage doesn\'t answer, so AskCtrl can\'t open your saved API keys right now. They are still there, and AskCtrl keeps trying.</string>
+    <string name="keys_lost">This phone can\'t use the secure key your API keys are encrypted with any more. That can happen after a phone update. They are kept as they are and come back if the key works again. Until then, enter the ones you need again.</string>
 </resources>

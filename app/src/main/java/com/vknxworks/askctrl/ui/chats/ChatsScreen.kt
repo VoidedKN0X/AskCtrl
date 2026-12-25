@@ -5,6 +5,7 @@ import com.vknxworks.askctrl.ui.components.toast
 import androidx.compose.runtime.remember
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
 import com.vknxworks.askctrl.ui.components.WarningCard
+import com.vknxworks.askctrl.data.store.ApiKeys
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,6 +73,7 @@ fun ChatsScreen() {
     val all by c.store.chats.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     var q by rememberSaveable { mutableStateOf("") }
     val menus = rememberChatMenus()
     val list = c.store.sorted(all).filter { q.isBlank() || it.matches(q.trim()) }
@@ -121,8 +123,9 @@ fun ChatsScreen() {
                         MessageView(Icons.AutoMirrored.Outlined.Chat, stringResource(R.string.no_chats_yet), stringResource(R.string.no_chats_yet_body), Modifier.padding(top = 40.dp))
                     } else {
                         MessageView(
-                            Icons.Outlined.Key, stringResource(R.string.add_key_to_start), stringResource(R.string.add_key_to_start_body), Modifier.padding(top = 40.dp),
-                            actionLabel = stringResource(R.string.add_provider), onAction = { nav.navigate(ProvidersRoute) },
+                            Icons.Outlined.Key, stringResource(if (keysTrouble != null) R.string.keys_unreadable_short else R.string.add_key_to_start),
+                            stringResource(when (keysTrouble) { null -> R.string.add_key_to_start_body; ApiKeys.Trouble.BUSY -> R.string.keys_busy; ApiKeys.Trouble.LOST -> R.string.keys_lost }), Modifier.padding(top = 40.dp),
+                            actionLabel = stringResource(if (keysTrouble != null) R.string.providers_and_keys else R.string.add_provider), onAction = { nav.navigate(ProvidersRoute) },
                         )
                     }
                 }

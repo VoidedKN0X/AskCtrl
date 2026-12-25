@@ -107,6 +107,7 @@ fun YouScreen() {
     val projects by c.store.projects.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
+    val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
         // Close button and a mono PROFILE label, like every Ctrl app's profile page.
@@ -143,7 +144,7 @@ fun YouScreen() {
             Group(stringResource(R.string.label_app)) {
                 GroupRow(stringResource(R.string.settings), stringResource(R.string.settings_subtitle), icon = Icons.Outlined.Tune, showChevron = true) { nav.navigate(SettingsRoute) }
                 val ready = Providers.all(s).filter { Providers.ready(s, keys, it.id) }.map { it.name }
-                GroupRow(stringResource(R.string.providers_and_keys), if (ready.isEmpty()) stringResource(R.string.none_set_up) else ready.joinToString(", "), icon = Icons.Outlined.Key, showChevron = true) { nav.navigate(ProvidersRoute) }
+                GroupRow(stringResource(R.string.providers_and_keys), if (keysTrouble != null) stringResource(R.string.keys_unreadable_short) else if (ready.isEmpty()) stringResource(R.string.none_set_up) else ready.joinToString(", "), icon = Icons.Outlined.Key, showChevron = true) { nav.navigate(ProvidersRoute) }
                 GroupRow(stringResource(R.string.about_you), stringResource(R.string.about_you_sub), icon = Icons.Outlined.Person, showChevron = true) { nav.navigate(AboutYouRoute) }
                 GroupRow(stringResource(R.string.tab_usage), stringResource(R.string.usage_sub), icon = Icons.Outlined.Insights, showChevron = true) {
                     nav.nav.navigate(UsageRoute) {

@@ -22,12 +22,18 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
     /** The providers that have a key (for the screens). */
     val ids: StateFlow<Set<String>> = _ids
 
-    /** False when the file exists but can't be opened (the Keystore key is gone): keys must be entered again. */
-    var readable = true
-        private set
+    enum class Trouble {
+        /** The phone's secure storage doesn't answer right now. */
+        BUSY,
+        /** The Keystore key can't be used any more: keys must be entered again. */
+        LOST,
+    }
 
-    /** Not [readable] because the secure storage doesn't answer right now. */
-    private var busy = false
+    private val _trouble = MutableStateFlow<Trouble?>(null)
+    /** There are saved keys that can't be opened. Never to be shown as "no key". */
+    val trouble: StateFlow<Trouble?> = _trouble
+
+    val readable: Boolean get() = _trouble.value == null
 
     @Synchronized
     private fun all(): Map<String, String> {
@@ -36,15 +42,14 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
             runCatching { open(file) }
                 .getOrElse {
                     // Not remembered: the secure storage may answer the next time.
-                    busy = wrapper.isBusy(it)
-                    readable = false
+                    _trouble.value = if (wrapper.isBusy(it)) Trouble.BUSY else Trouble.LOST
                     _ids.value = emptySet()
                     return emptyMap()
                 }
         } else {
             emptyMap()
         }.let(::withAsides)
-        readable = true
+        _trouble.value = null
         cache = m
         _ids.value = m.keys
         return m
@@ -66,11 +71,11 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
         if (!readable) { Thread.sleep(400); now = all() }
         val m = now.toMutableMap()
         if (key.isBlank()) m.remove(id) else m[id] = key.trim()
-        // Only for a moment: nothing is changed then, and the user hears that it didn't work.
-        if (!readable && busy) return false
+        // Only for a moment, or nothing to take away from what can't be read: nothing is changed then, and the user hears it.
+        if (_trouble.value == Trouble.BUSY || !readable && key.isBlank()) return false
         val plain = json.encodeToString(MapSerializer(String.serializer(), String.serializer()), m).toByteArray(Charsets.UTF_8)
         if (!write(plain)) return false
-        readable = true
+        _trouble.value = null
         cache = m
         _ids.value = m.keys
         return true
@@ -122,6 +127,6 @@ class ApiKeys(private val file: File, private val wrapper: KeyWrapper) {
         file.delete()
         cache = emptyMap()
         _ids.value = emptySet()
-        readable = true
+        _trouble.value = null
     }
 }

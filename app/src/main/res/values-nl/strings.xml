@@ -378,4 +378,8 @@
     <string name="start_empty_title">Beginnen met een lege lijst?</string>
     <string name="start_empty_body">Je chats, bijlagen en projecten blijven op de telefoon, maar kunnen nu niet geopend worden. Nieuwe worden met een nieuwe sleutel bewaard. Werkt de oude sleutel ooit weer, dan komen de oude erbij. Is de telefoon hem voorgoed kwijt, dan kan geen enkele versie van AskCtrl ze openen.</string>
     <string name="start_empty_failed">Dat is niet gelukt. Er is niets verwijderd. Probeer het later opnieuw.</string>
+    <string name="keys_unreadable_short">Bewaarde sleutels gaan niet open</string>
+    <string name="keys_unreadable_more">Details</string>
+    <string name="keys_busy">De beveiligde opslag van de telefoon geeft geen antwoord, dus AskCtrl kan je bewaarde API-sleutels nu niet openen. Ze zijn er nog, en AskCtrl blijft het proberen.</string>
+    <string name="keys_lost">Deze telefoon kan de beveiligde sleutel waarmee je API-sleutels versleuteld zijn niet meer gebruiken. Dat kan gebeuren na een update van de telefoon. Ze blijven bewaard zoals ze zijn en komen terug als de sleutel weer werkt. Voer tot dan de sleutels die je nodig hebt opnieuw in.</string>
 </resources>
