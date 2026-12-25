@@ -389,9 +389,13 @@
     <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
     <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
     <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
-    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard. Anthropic en OpenAI krijgen weer hun officiële adres, en servers die je toegevoegd had, moet je opnieuw toevoegen. Je API-sleutels en chats blijven; voordat er iets met een sleutel verstuurd wordt, vraagt AskCtrl je het adres te controleren.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
     <string name="settings_unreadable_send">Je instellingen kunnen nu niet gelezen worden, dus er is niets verstuurd.</string>
+    <string name="check_address">Controleer eerst het adres</string>
+    <string name="check_address_send">AskCtrl is opnieuw begonnen met de standaardinstellingen, dus %1$s heeft weer het officiële adres. Er is niets verstuurd. Open Providers, kies %1$s en controleer het adres: je sleutel gaat daar ook naartoe.</string>
+    <string name="check_address_page">AskCtrl is opnieuw begonnen met de standaardinstellingen. Het adres van %1$s is nu %2$s. Hoort je sleutel bij een eigen server, vul dan hieronder het adres daarvan in. Tot dan wordt er niets verstuurd.</string>
+    <string name="check_address_ok">Dit adres klopt</string>
     <string name="settings_not_saved">Dat kon niet worden opgeslagen. Er is niets gewijzigd.</string>
 </resources>

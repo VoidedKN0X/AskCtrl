@@ -135,7 +135,7 @@ fun ModelPickerSheet(provider: String, model: String, onDismiss: () -> Unit, onP
 /** Fetches every ready provider's model list (GET /models, which costs nothing) and keeps it for the pickers. */
 fun refreshModelLists(context: Context) {
     val c = context.container
-    if (c.settings.safe.unreadable.value) return context.toast(R.string.settings_unreadable_send)
+    if (!c.settings.real.value) return context.toast(R.string.settings_unreadable_send)
     context.toast(R.string.getting_lists)
     c.appScope.launch {
         val s = c.settings.settings.value
@@ -143,6 +143,10 @@ fun refreshModelLists(context: Context) {
         val failed = mutableListOf<String>()
         for (p in Providers.all(s)) {
             if (!Providers.ready(s, c.apiKeys.ids.value, p.id)) continue
+            if (c.settings.refusal(p.id) != null) {
+                failed += p.name
+                continue
+            }
             val r = withContext(Dispatchers.IO) {
                 runCatching { Providers.endpoint(s, c.apiKeys, p.id)?.let { Http.listModels(it) } }.getOrNull()
             }
@@ -160,7 +164,8 @@ fun refreshModelLists(context: Context) {
 /** Tests a provider: its model list (free). Saves the list it got. */
 fun testProvider(context: Context, id: String) {
     val c = context.container
-    if (c.settings.safe.unreadable.value) return context.toast(R.string.settings_unreadable_send)
+    if (!c.settings.real.value) return context.toast(R.string.settings_unreadable_send)
+    if (c.settings.refusal(id) != null) return context.toast(R.string.check_address)
     context.toast(R.string.testing)
     c.appScope.launch {
         val s = c.settings.settings.value

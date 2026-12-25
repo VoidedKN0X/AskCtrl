@@ -422,9 +422,13 @@
     <string name="settings_unreadable_start_over">Start over</string>
     <string name="settings_unreadable_still">The settings still can\'t be read.</string>
     <string name="settings_unreadable_sure">Start over with the standard settings?</string>
-    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
+    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept. Anthropic and OpenAI get their official addresses again, and servers you added have to be added again. Your API keys and chats stay; before anything is sent with a key, AskCtrl asks you to check the address.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
     <string name="settings_unreadable_send">Your settings can\'t be read right now, so nothing was sent.</string>
+    <string name="check_address">Check the address first</string>
+    <string name="check_address_send">AskCtrl started over with the standard settings, so %1$s has its official address again. Nothing was sent. Open Providers, choose %1$s and check the address: your key goes there too.</string>
+    <string name="check_address_page">AskCtrl started over with the standard settings. The address of %1$s is now %2$s. If your key belongs to a server of your own, enter its address below. Until then nothing is sent.</string>
+    <string name="check_address_ok">This address is right</string>
     <string name="settings_not_saved">That couldn\'t be saved. Nothing was changed.</string>
 </resources>

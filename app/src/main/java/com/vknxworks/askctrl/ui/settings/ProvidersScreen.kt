@@ -50,6 +50,7 @@ import com.vknxworks.askctrl.data.core.Api
 import com.vknxworks.askctrl.data.core.Conversation
 import com.vknxworks.askctrl.data.core.Kind
 import com.vknxworks.askctrl.data.settings.CustomEndpoint
+import com.vknxworks.askctrl.data.settings.TypedText
 import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.ui.chat.refreshModelLists
 import com.vknxworks.askctrl.ui.chat.testProvider
@@ -179,6 +180,8 @@ fun ProviderScreen(id: String) {
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
     val trouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
+    val toCheck by c.settings.toCheck.collectAsStateWithLifecycle()
+    val real by c.settings.real.collectAsStateWithLifecycle()
     val prov = Providers.get(s, id)
     if (prov == null) {
         LaunchedEffect(Unit) { nav.back() }
@@ -225,6 +228,7 @@ fun ProviderScreen(id: String) {
                     else -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(baseUrl = u) else it })
                 }
             }
+            if (ok) c.settings.addressChecked(id)
             ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
         }
     }
@@ -240,6 +244,12 @@ fun ProviderScreen(id: String) {
                 },
             )
             KeysTrouble(c.apiKeys)
+            if (real && id in toCheck) {
+                Column(Modifier.padding(horizontal = Gutter, vertical = 8.dp)) {
+                    WarningCard(stringResource(R.string.check_address_page, prov.name, prov.baseUrl), Icons.Outlined.Key)
+                    TextButton(onClick = { c.settings.addressChecked(id) }) { Text(stringResource(R.string.check_address_ok)) }
+                }
+            }
             Group(stringResource(R.string.api_key), footer = footer) {
                 CtrlTextField(
                     value = key,
@@ -289,6 +299,7 @@ fun ProviderScreen(id: String) {
                         url = u
                         c.appScope.launch {
                             val ok = c.settings.update { p -> if (id == Providers.ANTHROPIC) p.copy(anthropicUrl = u) else p.copy(openaiUrl = u) }
+                            if (ok) c.settings.addressChecked(id)
                             ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                         }
                     }
@@ -366,14 +377,15 @@ fun ProviderScreen(id: String) {
 @Composable
 fun AboutYouScreen() {
     val c = LocalContext.current.container
-    // Read again when the settings can be read again, so an empty field never takes the place of what you wrote before.
+    // Only what you typed is saved, so an empty field never takes the place of what you wrote before.
     val saved by c.settings.settings.collectAsStateWithLifecycle()
-    val unreadable by c.settings.safe.unreadable.collectAsStateWithLifecycle()
-    var text by remember(unreadable) { mutableStateOf(saved.aboutYou) }
-    LaunchedEffect(text) {
-        if (text == c.settings.settings.value.aboutYou) return@LaunchedEffect
+    val real by c.settings.real.collectAsStateWithLifecycle()
+    val field = remember { TypedText() }
+    val ctx = LocalContext.current
+    LaunchedEffect(field.typed) {
+        val text = field.toSave(c.settings.settings.value.aboutYou) ?: return@LaunchedEffect
         kotlinx.coroutines.delay(600)
-        c.settings.update { it.copy(aboutYou = text) }
+        if (!c.settings.update { it.copy(aboutYou = text) }) ctx.toast(R.string.settings_not_saved)
     }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.about_you))
@@ -381,8 +393,9 @@ fun AboutYouScreen() {
             Text(stringResource(R.string.about_you_intro), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, modifier = Modifier.padding(horizontal = Gutter + 4.dp, vertical = 4.dp))
             Group(footer = stringResource(R.string.about_you_example)) {
                 CtrlTextField(
-                    value = text,
-                    onValueChange = { text = it.take(20_000) },
+                    value = field.shown(saved.aboutYou),
+                    onValueChange = { if (c.settings.real.value) field.type(it.take(20_000)) },
+                    enabled = real,
                     minLines = 8,
                     keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences),
                     modifier = Modifier.fillMaxWidth().padding(8.dp),

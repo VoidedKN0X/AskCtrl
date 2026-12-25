@@ -52,10 +52,10 @@ fun BackupGroup() {
     fun toast(id: Int) = Toast.makeText(context, id, Toast.LENGTH_LONG).show()
 
     /** Neither saves nor replaces settings that can't be read now. */
-    fun readable() = !c.settings.safe.unreadable.value.also { if (it) toast(R.string.settings_unreadable) }
+    fun readable() = c.settings.real.value.also { if (!it) toast(R.string.settings_unreadable) }
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
+        if (uri == null || !readable()) return@rememberLauncherForActivityResult
         val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, c.store.projects.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
         val app = context.applicationContext
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.

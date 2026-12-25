@@ -136,7 +136,8 @@ class MainActivity : ComponentActivity() {
                 // Nothing of the app is shown while the app lock is locked.
                 AppLockGate {
                     AppRoot()
-                    com.vknxworks.askctrl.ui.components.SettingsNotice(c.settings.safe)
+                    val unreadable by c.settings.safe.notice.collectAsStateWithLifecycle()
+                    if (unreadable) com.vknxworks.askctrl.ui.components.SettingsNotice(c.settings.safe::dismissNotice, c.settings.safe::tryAgain) { c.startOverSettings() }
                 }
             }
         }

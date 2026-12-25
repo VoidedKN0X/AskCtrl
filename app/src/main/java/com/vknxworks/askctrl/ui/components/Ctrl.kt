@@ -377,9 +377,11 @@ fun CtrlTextField(
     visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
     /** A hardware keyboard's Enter (with its modifiers: ctrl, shift); true when handled. Null: Enter as usual. */
     onEnter: ((ctrl: Boolean, shift: Boolean) -> Boolean)? = null,
+    enabled: Boolean = true,
 ) {
     OutlinedTextField(
         value = value,
+        enabled = enabled,
         onValueChange = onValueChange,
         modifier = if (onEnter == null) modifier else modifier.onPreviewKeyEvent { e ->
             val enter = e.key == androidx.compose.ui.input.key.Key.Enter || e.key == androidx.compose.ui.input.key.Key.NumPadEnter

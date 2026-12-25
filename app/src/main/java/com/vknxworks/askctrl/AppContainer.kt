@@ -10,6 +10,7 @@ import com.vknxworks.askctrl.data.lock.LockVault
 import com.vknxworks.askctrl.data.settings.SettingsRepository
 import com.vknxworks.askctrl.data.store.ApiKeys
 import com.vknxworks.askctrl.data.store.ChatStore
+import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.data.store.UsageCounter
 import com.vknxworks.askctrl.ui.lock.AppLock
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -46,6 +47,9 @@ class AppContainer(val context: Context) {
     val usage = UsageCounter(File(context.filesDir, "usage.json"), File(context.noBackupFilesDir, "usage.json.copy"))
 
     val generator = Generator(context, appScope, settings, store, apiKeys, usage)
+
+    /** "Start over" for settings that can't be read. Keys that can't be opened now count as there. */
+    suspend fun startOverSettings() = settings.startOver(if (apiKeys.readable) apiKeys.ids.value else setOf(Providers.ANTHROPIC, Providers.OPENAI))
 
     /** The app lock's PIN and fingerprint key (the shared Ctrl series lock). */
     val vault = LockVault(context, "askctrl")

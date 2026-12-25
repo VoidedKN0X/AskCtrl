@@ -2,6 +2,9 @@ package com.vknxworks.askctrl.data.settings
 
 import android.content.Context
 import androidx.annotation.StringRes
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -10,10 +13,11 @@ import com.vknxworks.askctrl.R
 import com.vknxworks.askctrl.data.core.Api
 import com.vknxworks.askctrl.data.core.Models
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -95,38 +99,82 @@ data class AppSettings(
     fun price(model: String): Pair<Double, Double>? = prices.firstOrNull { it.model == model }?.let { it.input to it.output }
 }
 
-class SettingsRepository(private val context: Context, scope: CoroutineScope) {
+/** The [SettingsRepository] on the phone. */
+fun SettingsRepository(context: Context, scope: CoroutineScope) = SettingsRepository(
+    context.appDataStore,
+    File(context.filesDir, "datastore/askctrl.preferences_pb"),
+    AddressCheck(File(context.filesDir, "check_addresses")),
+    scope,
+)
+
+class SettingsRepository(store: DataStore<Preferences>, file: File, private val addresses: AddressCheck, scope: CoroutineScope) {
     private val key = stringPreferencesKey("settings")
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; coerceInputValues = true }
 
     /**
-     * The settings file. While it can't be read: hidden in screenshots and recent apps, no web search, no other model
-     * instead, and nothing is sent at all ([com.vknxworks.askctrl.data.Generator]), because your own servers are in it too.
+     * The settings file. While it, or the text in it, can't be read: hidden in screenshots and recent apps, no web search,
+     * no other model instead, and nothing is sent at all ([refusal]), because your own servers are in it too.
      */
-    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/askctrl.preferences_pb")) {
+    val safe = SafePrefs(store, file, usable = { p -> p[key].let { it == null || decodeOrNull(it) != null } }) {
         it[key] = json.encodeToString(AppSettings.serializer(), AppSettings(hideScreenshots = true, hideRecents = true, webSearch = false, fallbacks = false))
     }
 
     private val current = MutableStateFlow(decode(safe.cautious[key]))
     private val read = MutableStateFlow(false)
+    private val _real = MutableStateFlow(false)
 
-    /** The settings; careful ones until the saved ones have been read (see [loaded]). */
+    /** The settings; careful ones until the saved ones have been read, and while they can't be (see [real]). */
     val settings: StateFlow<AppSettings> = current
 
-    /** True once the saved settings have been read from storage (set after [settings] got them). */
+    /** True once it is known what [settings] are: the saved ones, or that those can't be read. */
     val loaded: StateFlow<Boolean> = read
+
+    /**
+     * [settings] are the saved ones. Not the same as "not unreadable": that turns first, and [settings] follow a moment
+     * later. Look at this one first and at [settings] after it.
+     */
+    val real: StateFlow<Boolean> = _real
 
     init {
         scope.launch {
-            safe.dataOrCautious.map { decode(it[key]) }.collect { s ->
-                current.value = s
+            safe.dataOrCautious.collect { p ->
+                val saved = p !== safe.cautious
+                if (!saved) _real.value = false
+                current.value = decode(p[key])
+                _real.value = saved
                 read.value = true
             }
         }
     }
 
-    private fun decode(text: String?): AppSettings =
-        text?.let { runCatching { json.decodeFromString(AppSettings.serializer(), it) }.getOrNull() } ?: AppSettings()
+    private fun decodeOrNull(text: String): AppSettings? = runCatching { json.decodeFromString(AppSettings.serializer(), text) }.getOrNull()
+
+    /** No text is a first start; one that can't be read never gets here ([safe]). */
+    private fun decode(text: String?): AppSettings = text?.let(::decodeOrNull) ?: AppSettings()
+
+    enum class Refusal { UNREADABLE, CHECK_ADDRESS }
+
+    /** Why nothing may be sent to provider [id] now, or null. Ask this before reading [settings] for its address. */
+    fun refusal(id: String): Refusal? = when {
+        !real.value -> Refusal.UNREADABLE
+        id in addresses.ids.value -> Refusal.CHECK_ADDRESS
+        else -> null
+    }
+
+    /** The providers whose address has to be looked at first, after [startOver]. */
+    val toCheck: StateFlow<Set<String>> = addresses.ids
+
+    fun addressChecked(id: String) = addresses.done(id)
+
+    /**
+     * "Start over": the addresses of Anthropic and OpenAI are the official ones again, and the keys stay. A key for a server
+     * of your own would go to them, so nothing is sent for [withKey] until you looked at the address. That is noted before
+     * anything changes.
+     */
+    suspend fun startOver(withKey: Set<String>) {
+        withContext(Dispatchers.IO) { addresses.ask(withKey) }
+        safe.startOver()
+    }
 
     /** Saves a change. False when that isn't possible: the settings stay as they were. */
     suspend fun update(transform: (AppSettings) -> AppSettings): Boolean = try {
@@ -138,4 +186,19 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
     } catch (e: IOException) {
         false
     }
+}
+
+/** What is typed in a field that saves by itself. Until something is typed it shows what is saved, whenever that arrives. */
+class TypedText {
+    var typed by mutableStateOf<String?>(null)
+        private set
+
+    fun shown(saved: String) = typed ?: saved
+
+    fun type(text: String) {
+        typed = text
+    }
+
+    /** Null: nothing of yours to save. */
+    fun toSave(saved: String): String? = typed?.takeIf { it != saved }
 }

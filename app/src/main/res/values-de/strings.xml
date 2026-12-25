@@ -393,9 +393,13 @@
     <string name="settings_unreadable_start_over">Neu beginnen</string>
     <string name="settings_unreadable_still">Die Einstellungen können immer noch nicht gelesen werden.</string>
     <string name="settings_unreadable_sure">Mit den Standardeinstellungen neu beginnen?</string>
-    <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt.</string>
+    <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt. Anthropic und OpenAI bekommen wieder ihre offiziellen Adressen, und Server, die du hinzugefügt hattest, musst du erneut hinzufügen. Deine API-Schlüssel und Chats bleiben; bevor etwas mit einem Schlüssel gesendet wird, bittet dich AskCtrl, die Adresse zu prüfen.</string>
     <string name="settings_unreadable_back">Zurück</string>
     <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
     <string name="settings_unreadable_send">Deine Einstellungen können gerade nicht gelesen werden, daher wurde nichts gesendet.</string>
+    <string name="check_address">Prüfe zuerst die Adresse</string>
+    <string name="check_address_send">AskCtrl hat mit den Standardeinstellungen neu begonnen, daher hat %1$s wieder die offizielle Adresse. Es wurde nichts gesendet. Öffne Anbieter, wähle %1$s und prüfe die Adresse: Dein Schlüssel geht auch dorthin.</string>
+    <string name="check_address_page">AskCtrl hat mit den Standardeinstellungen neu begonnen. Die Adresse von %1$s ist jetzt %2$s. Gehört dein Schlüssel zu einem eigenen Server, gib unten dessen Adresse ein. Bis dahin wird nichts gesendet.</string>
+    <string name="check_address_ok">Diese Adresse stimmt</string>
     <string name="settings_not_saved">Das konnte nicht gespeichert werden. Es wurde nichts geändert.</string>
 </resources>

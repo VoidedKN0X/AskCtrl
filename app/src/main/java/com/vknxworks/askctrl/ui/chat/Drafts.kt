@@ -15,12 +15,17 @@ class ChatDraft(conv: Conversation?) {
     val text = mutableStateOf("")
     val pending = mutableStateListOf<Attachment>()
     var sharedTaken = false
+
+    /** Made while the settings couldn't be read: its provider and model aren't the ones you chose. */
+    var withoutSettings = false
 }
 
 object Drafts {
     private val map = HashMap<String, ChatDraft>()
 
-    fun get(id: String, make: () -> Conversation?): ChatDraft = map.getOrPut(id) { ChatDraft(make()) }
+    /** [withoutSettings]: looked at before [make] reads the settings. */
+    fun get(id: String, withoutSettings: Boolean, make: () -> Conversation?): ChatDraft =
+        map.getOrPut(id) { ChatDraft(make()).also { it.withoutSettings = withoutSettings } }
 
     fun remove(id: String): ChatDraft? = map.remove(id)
 }

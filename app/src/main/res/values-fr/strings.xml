@@ -393,9 +393,13 @@
     <string name="settings_unreadable_start_over">Recommencer</string>
     <string name="settings_unreadable_still">Les réglages ne peuvent toujours pas être lus.</string>
     <string name="settings_unreadable_sure">Recommencer avec les réglages par défaut ?</string>
-    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
+    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé. Anthropic et OpenAI retrouvent leur adresse officielle, et les serveurs que vous aviez ajoutés sont à ajouter de nouveau. Vos clés API et vos discussions restent ; avant tout envoi avec une clé, AskCtrl vous demande de vérifier l\'adresse.</string>
     <string name="settings_unreadable_back">Retour</string>
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
     <string name="settings_unreadable_send">Vos réglages ne peuvent pas être lus pour le moment, rien n\'a donc été envoyé.</string>
+    <string name="check_address">Vérifiez d\'abord l\'adresse</string>
+    <string name="check_address_send">AskCtrl a recommencé avec les réglages par défaut : %1$s a donc de nouveau son adresse officielle. Rien n\'a été envoyé. Ouvrez Fournisseurs, choisissez %1$s et vérifiez l\'adresse : votre clé y est envoyée aussi.</string>
+    <string name="check_address_page">AskCtrl a recommencé avec les réglages par défaut. L\'adresse de %1$s est maintenant %2$s. Si votre clé est celle d\'un serveur à vous, saisissez son adresse ci-dessous. D\'ici là, rien n\'est envoyé.</string>
+    <string name="check_address_ok">Cette adresse est la bonne</string>
     <string name="settings_not_saved">Impossible d\'enregistrer. Rien n\'a été modifié.</string>
 </resources>

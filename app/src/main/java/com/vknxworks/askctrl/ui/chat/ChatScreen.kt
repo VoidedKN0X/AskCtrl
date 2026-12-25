@@ -173,7 +173,14 @@ fun ChatScreen(route: ChatRoute) {
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val draft = remember(route.id) { Drafts.get(route.id) { if (route.isNew) newConversation(context, route.id, route.project) else null } }
+    val draft = remember(route.id) { Drafts.get(route.id, withoutSettings = route.isNew && !c.settings.real.value) { if (route.isNew) newConversation(context, route.id, route.project) else null } }
+    val real by c.settings.real.collectAsStateWithLifecycle()
+    LaunchedEffect(real, route.id) {
+        if (real && draft.withoutSettings) {
+            draft.withoutSettings = false
+            if (c.store.chat(route.id) == null) draft.conv.value = newConversation(context, route.id, route.project)
+        }
+    }
     val chats by c.store.chats.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val keys by c.apiKeys.ids.collectAsStateWithLifecycle()
@@ -248,6 +255,11 @@ fun ChatScreen(route: ChatRoute) {
         if (busy) return
         val body = text.trimEnd()
         if (body.isBlank() && pending.isEmpty()) return
+        // Nothing is saved for it: the chat would keep a provider that isn't the one you chose.
+        if (!c.settings.real.value || draft.withoutSettings) {
+            context.toast(R.string.settings_unreadable_send)
+            return
+        }
         if (!ready) {
             if (keysTrouble != null) context.toast(R.string.keys_unreadable_short) else context.toast(context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
             return

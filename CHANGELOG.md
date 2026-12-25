@@ -18,6 +18,9 @@ Not checked on a phone yet.
 - A save that fails halfway no longer costs the last good copy of the file.
 - **A damaged file can no longer turn the app lock off.** Android reads such a file as empty, and AskCtrl then took it for "no PIN was ever set". The lock now has a second copy. If neither can be read, AskCtrl stays locked and offers the reset with the phone's own screen lock.
 - **Settings that can't be read are no longer taken for the standard ones.** AskCtrl says so, keeps the file, and lets you try again or start over. Until then nothing is sent, because your own servers and addresses are among the settings, and "Hide in screenshots" and "Hide in recent apps" count as on.
+- After "Start over" the API keys stay, but AskCtrl asks you to check a provider's address before it sends anything there. Your own address was among the settings that were lost, and without this a key could have gone to the provider's standard address.
+- A damaged list of models or addresses inside the settings counts as damaged settings, no longer as an empty list.
+- "About you" is only saved when you typed something in it. A new chat no longer keeps a provider or model that AskCtrl took because the settings couldn't be read.
 - The usage counter is kept twice, and a damaged one is no longer written over.
 
 ### Security
