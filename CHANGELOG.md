@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.8 (2026-12-26)
 
-Not checked on a phone yet.
+Checked before this release was published, with a stand-in for the AI provider and made-up chats, projects and keys. **On a Samsung Galaxy S9, with a build shrunk like the released one:** updating from 0.1.7 with a PIN, with a wrong and the right PIN; the app lock off and on; chats with answers; deleting one chat and all chats, with a restart after each; a backup to a new file and over an existing one. **On the same phone with a test build:** deleting when the folder doesn't allow it; a chat with an attachment deleted while its answer was still coming in; a backup when the projects can't be opened any more once the file is picked; settings that can't be read, with "Try again"; and a lock that stays on because nothing can be saved. Almost all of this was repeated on an Android emulator, partly with a test build instead of the shrunk one, and there also the changed messages in English, German, French and Dutch, dark with normal text and light with the largest. **Not tried:** a real provider or API key, a real fingerprint, and a phone that is really full.
 
 ### Fixed
 - **Deleting chats only counts when they are gone.** "Delete all chats" said "Deleted" before the files were gone, and nobody looked. Now a chat that is still on the phone stays in the list, and AskCtrl says that not everything could be deleted.
