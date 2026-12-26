@@ -23,6 +23,7 @@ import com.vknxworks.askctrl.BuildConfig
 import com.vknxworks.askctrl.R
 import com.vknxworks.askctrl.container
 import com.vknxworks.askctrl.data.settings.BackupFormatException
+import com.vknxworks.askctrl.data.settings.ChosenFile
 import com.vknxworks.askctrl.data.settings.SettingsExport
 import com.vknxworks.askctrl.data.settings.SettingsBackups
 import com.vknxworks.askctrl.ui.components.CtrlAlertDialog
@@ -55,9 +56,19 @@ fun BackupGroup() {
     fun readable() = c.settings.real.value.also { if (!it) toast(R.string.settings_unreadable) }
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
-        if (uri == null || !readable()) return@rememberLauncherForActivityResult
+        if (uri == null) return@rememberLauncherForActivityResult
+        // Nothing to write: the file page made an empty file for it.
+        fun nothing() = c.appScope.launch(Dispatchers.IO) { ChosenFile.deleteIfEmpty(context.applicationContext.contentResolver, uri) }
+        if (!readable()) {
+            nothing()
+            return@rememberLauncherForActivityResult
+        }
         // Asked again: they may have been closed since the file was picked. A backup without them would look whole.
-        val projects = c.store.projectsForBackup() ?: return@rememberLauncherForActivityResult toast(R.string.backup_projects_locked)
+        val projects = c.store.projectsForBackup()
+        if (projects == null) {
+            nothing()
+            return@rememberLauncherForActivityResult toast(R.string.backup_projects_locked)
+        }
         val part = c.store.unopened.value > 0
         val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, projects, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
         val app = context.applicationContext
@@ -65,7 +76,7 @@ fun BackupGroup() {
         c.appScope.launch {
             val ok = runCatching {
                 withContext(Dispatchers.IO) {
-                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
+                    ChosenFile.write(app.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
             }.isSuccess
             withContext(Dispatchers.Main) {

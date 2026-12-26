@@ -11,6 +11,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -157,5 +158,36 @@ class ChatStoreTest {
         s.save(Conversation(id = "chat-c", title = "Chat c"))
         settled { File(tmp.root, "chats/chat-c.chat").exists() }
         assertEquals(before, files()["chats/broken.chat"])
+    }
+
+    @Test
+    fun deletingCountsWhenItIsGone() {
+        val s = store()
+        val blob = s.fill("a")
+        s.fill("b")
+        assertTrue(runBlocking { s.delete("chat-a") })
+        assertEquals(listOf("Chat b"), store().titles())
+        assertTrue(runBlocking { s.deleteAll() })
+        assertTrue(s.titles().isEmpty() && store().titles().isEmpty())
+        assertNull(s.blob(blob))
+        assertEquals(2, store().projects.value.size)
+    }
+
+    @Test
+    fun whatCouldNotBeDeletedIsStillListed() {
+        val s = store()
+        s.fill("a")
+        val chats = File(tmp.root, "chats")
+        assertTrue(chats.setWritable(false))
+        try {
+            assertFalse(runBlocking { s.delete("chat-a") })
+            assertEquals(listOf("Chat a"), s.titles())
+            assertFalse(runBlocking { s.deleteAll() })
+            assertEquals(listOf("Chat a"), s.titles())
+        } finally {
+            chats.setWritable(true)
+        }
+        assertTrue(runBlocking { s.deleteAll() })
+        assertTrue(store().titles().isEmpty())
     }
 }

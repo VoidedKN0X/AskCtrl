@@ -155,6 +155,7 @@
     <string name="share">Partager…</string>
     <string name="delete">Supprimer</string>
     <string name="deleted">Supprimé</string>
+    <string name="delete_failed">Tout n\'a pas pu être supprimé. Réessayez.</string>
     <string name="delete_chat_title">Supprimer cette discussion ?</string>
     <string name="delete_chat_body">Elle est supprimée de ce téléphone avec ses pièces jointes. C\'est irréversible.</string>
     <string name="write_failed">Impossible d’écrire le fichier</string>
@@ -400,7 +401,7 @@
     <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé. Anthropic et OpenAI retrouvent leur adresse officielle, et les serveurs que vous aviez ajoutés sont à ajouter de nouveau. Vos clés API et vos discussions restent ; avant tout envoi avec une clé, AskCtrl vous demande de vérifier l\'adresse.</string>
     <string name="settings_unreadable_back">Retour</string>
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
-    <string name="settings_unreadable_send">Vos réglages ne peuvent pas être lus pour le moment, rien n\'a donc été envoyé.</string>
+    <string name="settings_unreadable_send">Rien n\'a été envoyé : vos réglages sont illisibles pour l\'instant.</string>
     <string name="check_address">Vérifiez d\'abord l\'adresse</string>
     <string name="check_address_send">AskCtrl a recommencé avec les réglages par défaut : %1$s a donc de nouveau son adresse officielle. Rien n\'a été envoyé. Ouvrez Fournisseurs, choisissez %1$s et vérifiez l\'adresse : votre clé y est envoyée aussi.</string>
     <string name="check_address_page">AskCtrl a recommencé avec les réglages par défaut. L\'adresse de %1$s est maintenant %2$s. Si votre clé est celle d\'un serveur à vous, saisissez son adresse ci-dessous. D\'ici là, rien n\'est envoyé.</string>

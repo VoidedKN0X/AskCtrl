@@ -67,6 +67,7 @@ import com.vknxworks.askctrl.ui.nav.LocalNavigator
 import com.vknxworks.askctrl.ui.nav.ProvidersRoute
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.PulseAccent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -188,8 +189,7 @@ fun SettingsScreen() {
             // Not while they can't be opened: nobody could see what goes.
             if (!c.store.available) context.toast(R.string.store_locked) else {
                 c.generator.stopAll()
-                c.store.deleteAll(projectsToo = false)
-                context.toast(R.string.deleted)
+                c.appScope.launch(Dispatchers.Main) { context.toast(if (c.store.deleteAll()) R.string.deleted else R.string.delete_failed) }
             }
         }
     }

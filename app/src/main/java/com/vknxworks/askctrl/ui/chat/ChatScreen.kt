@@ -109,6 +109,7 @@ import com.vknxworks.askctrl.data.core.Models
 import com.vknxworks.askctrl.data.core.Node
 import com.vknxworks.askctrl.data.core.Role
 import com.vknxworks.askctrl.data.now
+import com.vknxworks.askctrl.data.settings.ChosenFile
 import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.ui.components.ChoiceSheet
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
@@ -295,7 +296,7 @@ fun ChatScreen(route: ChatRoute) {
         if (uri == null) return@rememberLauncherForActivityResult
         val md = conv.toMarkdown(context.getString(R.string.you), context.getString(R.string.assistant))
         c.appScope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(md.toByteArray()) } ?: error("no stream") }.isSuccess }
+            val ok = withContext(Dispatchers.IO) { runCatching { ChosenFile.write(context.contentResolver, uri) { it.write(md.toByteArray()) } }.isSuccess }
             context.toast(if (ok) R.string.saved else R.string.write_failed)
         }
     }
@@ -540,8 +541,7 @@ fun ChatScreen(route: ChatRoute) {
         ConfirmDialog(stringResource(R.string.delete_chat_title), stringResource(R.string.delete_chat_body), stringResource(R.string.delete), onDismiss = { deleting = false }) {
             deleting = false
             c.generator.stop(conv.id)
-            c.store.delete(conv.id)
-            context.toast(R.string.deleted)
+            c.appScope.launch(Dispatchers.Main) { context.toast(if (c.store.delete(conv.id)) R.string.deleted else R.string.delete_failed) }
             nav.back()
         }
     }

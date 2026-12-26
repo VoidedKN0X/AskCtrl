@@ -7,6 +7,7 @@ import com.vknxworks.askctrl.data.crypto.SealedFile
 import com.vknxworks.askctrl.data.crypto.openSealed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -129,13 +130,7 @@ class ChatStore(
             _state.value = State.LOCKED
             return
         }
-        val list = mutableListOf<Conversation>()
-        var shut = 0
-        chatsDir.listFiles { f -> f.name.endsWith(".chat") }?.forEach { f ->
-            runCatching { json.decodeFromString(Conversation.serializer(), String(open(k, f)!!, Charsets.UTF_8)) }
-                .onSuccess { list += it }
-                .onFailure { shut++ }
-        }
+        var (list, shut) = readChats(k)
         var projects = projectsFile.load()
         // The key works and this file doesn't open: damaged, or from another key. Set aside, never written over.
         if (projects == null && projectsFile.startEmpty()) projects = projectsFile.load()
@@ -145,6 +140,18 @@ class ChatStore(
         _unopened.value = shut
         _mayStartEmpty.value = false
         _state.value = State.READY
+    }
+
+    /** The chats on the phone, and how many of them can't be opened. */
+    private fun readChats(k: ByteArray): Pair<List<Conversation>, Int> {
+        val list = mutableListOf<Conversation>()
+        var shut = 0
+        chatsDir.listFiles { f -> f.name.endsWith(".chat") }?.forEach { f ->
+            runCatching { json.decodeFromString(Conversation.serializer(), String(open(k, f)!!, Charsets.UTF_8)) }
+                .onSuccess { list += it }
+                .onFailure { shut++ }
+        }
+        return list to shut
     }
 
     /** What [file] holds. Sealed with a key from before a [startEmpty] that works again: sealed again with the one of now. */
@@ -196,24 +203,35 @@ class ChatStore(
         return c
     }
 
-    fun delete(id: String) {
-        val blobs = chat(id)?.nodes?.flatMap { n -> n.attachments.map { it.blob } }.orEmpty()
+    /** Deletes a chat and its attachments. False when it is still on the phone: then it is still in the list too. */
+    suspend fun delete(id: String): Boolean {
+        val was = chat(id)
         _chats.update { l -> l.filter { it.id != id } }
-        scope.launch(io) {
-            if (safe(id)) File(chatsDir, "$id.chat").delete()
-            blobs.forEach { deleteBlobNow(it) }
+        return withContext(NonCancellable + io) {
+            val file = File(chatsDir, "$id.chat")
+            if (safe(id) && !file.delete() && file.exists()) {
+                was?.let(::put)
+                return@withContext false
+            }
+            was?.nodes?.flatMap { n -> n.attachments.map { it.blob } }.orEmpty().forEach { deleteBlobNow(it) }
+            true
         }
     }
 
-    /** Deletes every chat and attachment; projects stay unless [projectsToo]. */
-    fun deleteAll(projectsToo: Boolean) {
+    /** Deletes every chat and attachment; projects stay. False when something is left: the chats among it are listed again. */
+    suspend fun deleteAll(): Boolean {
         _chats.value = emptyList()
-        if (projectsToo) _projects.value = emptyList()
-        scope.launch(io) {
+        return withContext(NonCancellable + io) {
             chatsDir.deleteRecursively()
             blobsDir.deleteRecursively()
-            if (projectsToo) runCatching { projectsFile.wipe() }
             _unopened.value = if (projectsFile.hasAside) 1 else 0
+            val left = listOf(chatsDir, blobsDir).any { !it.list().isNullOrEmpty() }
+            if (left) key()?.let { k ->
+                val (list, shut) = readChats(k)
+                list.forEach(::put)
+                _unopened.update { it + shut }
+            }
+            !left
         }
     }
 

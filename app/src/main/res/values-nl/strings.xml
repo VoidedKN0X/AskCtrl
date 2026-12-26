@@ -151,6 +151,7 @@
     <string name="share">Delen…</string>
     <string name="delete">Wissen</string>
     <string name="deleted">Verwijderd</string>
+    <string name="delete_failed">Niet alles kon gewist worden. Probeer het opnieuw.</string>
     <string name="delete_chat_title">Deze chat wissen?</string>
     <string name="delete_chat_body">Ze wordt met haar bijlagen van deze telefoon verwijderd. Dit kan niet ongedaan worden.</string>
     <string name="write_failed">Het bestand schrijven is niet gelukt</string>
@@ -396,7 +397,7 @@
     <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard. Anthropic en OpenAI krijgen weer hun officiële adres, en servers die je toegevoegd had, moet je opnieuw toevoegen. Je API-sleutels en chats blijven; voordat er iets met een sleutel verstuurd wordt, vraagt AskCtrl je het adres te controleren.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
-    <string name="settings_unreadable_send">Je instellingen kunnen nu niet gelezen worden, dus er is niets verstuurd.</string>
+    <string name="settings_unreadable_send">Niets verstuurd: je instellingen kunnen nu niet gelezen worden.</string>
     <string name="check_address">Controleer eerst het adres</string>
     <string name="check_address_send">AskCtrl is opnieuw begonnen met de standaardinstellingen, dus %1$s heeft weer het officiële adres. Er is niets verstuurd. Open Providers, kies %1$s en controleer het adres: je sleutel gaat daar ook naartoe.</string>
     <string name="check_address_page">AskCtrl is opnieuw begonnen met de standaardinstellingen. Het adres van %1$s is nu %2$s. Hoort je sleutel bij een eigen server, vul dan hieronder het adres daarvan in. Tot dan wordt er niets verstuurd.</string>

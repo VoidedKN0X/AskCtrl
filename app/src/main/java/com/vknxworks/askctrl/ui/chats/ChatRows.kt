@@ -46,6 +46,7 @@ import com.vknxworks.askctrl.R
 import com.vknxworks.askctrl.container
 import com.vknxworks.askctrl.data.core.Conversation
 import com.vknxworks.askctrl.data.core.Models
+import com.vknxworks.askctrl.data.settings.ChosenFile
 import com.vknxworks.askctrl.ui.chat.safeFileName
 import com.vknxworks.askctrl.ui.components.ChoiceSheet
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
@@ -158,7 +159,7 @@ fun ChatMenus(menus: ChatMenuState) {
         if (uri == null) return@rememberLauncherForActivityResult
         val md = conv.toMarkdown(ctx.getString(R.string.you), ctx.getString(R.string.assistant))
         c.appScope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openOutputStream(uri, "wt")?.use { it.write(md.toByteArray()) } ?: error("no stream") }.isSuccess }
+            val ok = withContext(Dispatchers.IO) { runCatching { ChosenFile.write(ctx.contentResolver, uri) { it.write(md.toByteArray()) } }.isSuccess }
             ctx.toast(if (ok) R.string.saved else R.string.write_failed)
         }
     }
@@ -205,8 +206,7 @@ fun ChatMenus(menus: ChatMenuState) {
         ConfirmDialog(stringResource(R.string.delete_chat_title), stringResource(R.string.delete_chat_body), stringResource(R.string.delete), onDismiss = { menus.deleteFor = null }) {
             menus.deleteFor = null
             c.generator.stop(conv.id)
-            c.store.delete(conv.id)
-            ctx.toast(R.string.deleted)
+            c.appScope.launch(Dispatchers.Main) { ctx.toast(if (c.store.delete(conv.id)) R.string.deleted else R.string.delete_failed) }
         }
     }
 }

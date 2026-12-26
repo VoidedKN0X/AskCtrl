@@ -184,6 +184,7 @@
     <string name="share">Share…</string>
     <string name="delete">Delete</string>
     <string name="deleted">Deleted</string>
+    <string name="delete_failed">Not everything could be deleted. Try again.</string>
     <string name="delete_chat_title">Delete this chat?</string>
     <string name="delete_chat_body">It\'s removed from this phone with its attachments. This can\'t be undone.</string>
     <string name="write_failed">Couldn\'t write the file</string>
@@ -429,7 +430,7 @@
     <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept. Anthropic and OpenAI get their official addresses again, and servers you added have to be added again. Your API keys and chats stay; before anything is sent with a key, AskCtrl asks you to check the address.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
-    <string name="settings_unreadable_send">Your settings can\'t be read right now, so nothing was sent.</string>
+    <string name="settings_unreadable_send">Nothing was sent: your settings can\'t be read right now.</string>
     <string name="check_address">Check the address first</string>
     <string name="check_address_send">AskCtrl started over with the standard settings, so %1$s has its official address again. Nothing was sent. Open Providers, choose %1$s and check the address: your key goes there too.</string>
     <string name="check_address_page">AskCtrl started over with the standard settings. The address of %1$s is now %2$s. If your key belongs to a server of your own, enter its address below. Until then nothing is sent.</string>
