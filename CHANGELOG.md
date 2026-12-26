@@ -4,6 +4,16 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.8 (2026-12-26)
+
+Not checked on a phone yet.
+
+### Fixed
+- **Deleting chats only counts when they are gone.** "Delete all chats" said "Deleted" before the files were gone, and nobody looked. Now a chat that is still on the phone stays in the list, and AskCtrl says that not everything could be deleted.
+- **A backup leaves no empty file behind.** When the chats or projects couldn't be opened any more by the time you had picked a file, an empty one stayed. AskCtrl now only opens the file when it has something to write, and never deletes a file that was there before with something in it.
+- **Turning the app lock off only counts once that's saved.** If it can't be saved, for example on a full phone, the lock stays on with the same PIN and says so.
+- The message for settings that can't be read starts with what matters: nothing was sent.
+
 ## v0.1.7 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with a stand-in server, made-up keys, chats and projects: updating from 0.1.6 with a PIN and changing the PIN; the app lock's file damaged, its copy damaged, and both, with the lock's reset; the PIN's key lost, with the reset; the key of the chats and projects lost and working again, "Start empty", and a backup and a restore while they can't be opened; the API keys closed for a while, lost and typed again; the settings file damaged, "Try again" and "Start over", with a count of what was sent; a question whose answer never came; the phone turned with a half-typed name. **Only found and repaired by reading the code, not tried on a phone:** what 0.1.6 did with a backup made at such a moment, a full phone, and putting the old projects back when the settings can't be saved. **Not tried at all:** a real provider or API key, a real fingerprint, a real screen lock for the reset (a stand-in confirmed it), and a phone that lost its keys in a real update.
