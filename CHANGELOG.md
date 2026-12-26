@@ -4,6 +4,18 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.9 (2026-12-26)
+
+Not checked on a phone yet.
+
+### Fixed
+- **Turning on fingerprint unlock asks for your app PIN first.** Before, somebody who got hold of the unlocked phone and could add a fingerprint to it could keep a way into AskCtrl.
+- **The PIN page fits a phone on its side**, with the digits next to the dots. The keys no longer lose their background after a wrong PIN, and a long message that goes away doesn't move them. While a PIN is being saved the page says so, and Cancel and Back wait for it.
+- **While your settings can't be read, a chat says so.** A chat with a server of your own asked for "your ep-... API key", with an internal ID and no way on. Now it says that your settings can't be read and offers "Try again". When you tap Send, a dialog says that nothing was sent; the short message was cut off at the largest text sizes.
+- When the server of a chat was removed, the chat asks you to pick another model instead of asking for a key.
+- A setting that can't be saved, for example on a full phone, says so. The switch only jumped back.
+- In Settings, the rows with a switch have the same icon tile as the other rows.
+
 ## v0.1.8 (2026-12-26)
 
 Checked before this release was published, with a stand-in for the AI provider and made-up chats, projects and keys. **On a Samsung Galaxy S9, with a build shrunk like the released one:** updating from 0.1.7 with a PIN, with a wrong and the right PIN; the app lock off and on; chats with answers; deleting one chat and all chats, with a restart after each; a backup to a new file and over an existing one. **On the same phone with a test build:** deleting when the folder doesn't allow it; a chat with an attachment deleted while its answer was still coming in; a backup when the projects can't be opened any more once the file is picked; settings that can't be read, with "Try again"; and a lock that stays on because nothing can be saved. Almost all of this was repeated on an Android emulator, partly with a test build instead of the shrunk one, and there also the changed messages in English, German, French and Dutch, dark with normal text and light with the largest. **Not tried:** a real provider or API key, a real fingerprint, and a phone that is really full.

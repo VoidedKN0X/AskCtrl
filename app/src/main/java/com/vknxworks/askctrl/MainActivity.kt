@@ -137,6 +137,7 @@ class MainActivity : ComponentActivity() {
                 AppLockGate {
                     AppRoot()
                     val unreadable by c.settings.safe.notice.collectAsStateWithLifecycle()
+                    com.vknxworks.askctrl.ui.components.NotSavedNotice(c.settings.notSaved)
                     if (unreadable) com.vknxworks.askctrl.ui.components.SettingsNotice(c.settings.safe::dismissNotice, c.settings.safe::tryAgain) { c.startOverSettings() }
                 }
             }

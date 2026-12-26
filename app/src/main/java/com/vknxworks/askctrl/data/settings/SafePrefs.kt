@@ -166,6 +166,11 @@ class SafePrefs(
         }
     }
 
+    /** Something was tapped that needs the settings: says again that they can't be read. */
+    fun showNotice() {
+        _notice.value = _unreadable.value
+    }
+
     /** "Not now": the settings stay as they are, and [cautious] counts. */
     fun dismissNotice() {
         _notice.value = false

@@ -34,6 +34,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vknxworks.askctrl.R
+import com.vknxworks.askctrl.data.settings.AppSettings
+import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.ui.lock.AppLock
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import java.util.Locale
@@ -118,6 +120,10 @@ fun Context.plural(@StringRes one: Int, @StringRes other: Int, n: Long): String 
 
 @Composable
 fun plural(@StringRes one: Int, @StringRes other: Int, n: Long): String = LocalContext.current.plural(one, other, n)
+
+/** The provider's name; its internal ID means nothing to you when it isn't in the settings (any more, or while they can't be read). */
+@Composable
+fun providerName(s: AppSettings, id: String): String = Providers.get(s, id)?.name ?: stringResource(R.string.own_server)
 
 fun Context.toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
 

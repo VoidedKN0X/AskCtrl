@@ -83,10 +83,8 @@ class AppContainer(val context: Context) {
         if (vault.isOpen) onUnlocked() else AppLock.lock()
     }
 
-    /** Turns the app lock off (after the PIN was confirmed). */
-    fun disableLock() {
-        vault.disable()
-    }
+    /** After the PIN was confirmed. Nothing is sealed with the lock here. Throws, still on, when it can't or the app locked. */
+    fun disableLock() = vault.turnOff()
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so everything behind

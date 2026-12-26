@@ -64,6 +64,7 @@ import com.vknxworks.askctrl.ui.components.TabTitle
 import com.vknxworks.askctrl.ui.components.TextPromptDialog
 import com.vknxworks.askctrl.ui.components.WarningCard
 import com.vknxworks.askctrl.ui.components.plural
+import com.vknxworks.askctrl.ui.components.providerName
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.nav.ChatRoute
 import com.vknxworks.askctrl.ui.nav.LocalNavigator
@@ -174,7 +175,7 @@ fun ProjectScreen(id: String) {
                 )
             }
             Group(stringResource(R.string.model)) {
-                val sub = if (pr.model.isEmpty()) stringResource(R.string.your_default_model) else "${Models.displayName(pr.model)} · ${Providers.name(s, pr.provider)}"
+                val sub = if (pr.model.isEmpty()) stringResource(R.string.your_default_model) else "${Models.displayName(pr.model)} · ${providerName(s, pr.provider)}"
                 GroupRow(stringResource(R.string.model_for_new_chats), sub, Icons.Outlined.AutoAwesome, showChevron = true) { picking = true }
                 if (pr.model.isNotEmpty()) {
                     GroupRow(stringResource(R.string.use_default_model), icon = Icons.Outlined.Undo) {

@@ -58,6 +58,7 @@ import com.vknxworks.askctrl.ui.components.GroupSwitch
 import com.vknxworks.askctrl.ui.components.ScreenTopBar
 import com.vknxworks.askctrl.ui.components.TextPromptDialog
 import com.vknxworks.askctrl.ui.components.plural
+import com.vknxworks.askctrl.ui.components.providerName
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.lock.AppLock
 import com.vknxworks.askctrl.ui.lock.PinRequest
@@ -86,7 +87,7 @@ fun SettingsScreen() {
     val keysTrouble by c.apiKeys.trouble.collectAsStateWithLifecycle()
     val chats by c.store.chats.collectAsStateWithLifecycle()
     fun set(t: (AppSettings) -> AppSettings) {
-        c.appScope.launch { c.settings.update(t) }
+        c.appScope.launch { c.settings.update(transform = t) }
     }
     var pickDefault by remember { mutableStateOf(false) }
     var addPrice by remember { mutableStateOf(false) }
@@ -100,7 +101,7 @@ fun SettingsScreen() {
             }
 
             Group(stringResource(R.string.new_chats)) {
-                GroupRow(stringResource(R.string.default_model), "${Models.displayName(s.defaultModel)} · ${Providers.name(s, s.defaultProvider)}", Icons.Outlined.AutoAwesome, showChevron = true) { pickDefault = true }
+                GroupRow(stringResource(R.string.default_model), "${Models.displayName(s.defaultModel)} · ${providerName(s, s.defaultProvider)}", Icons.Outlined.AutoAwesome, showChevron = true) { pickDefault = true }
                 GroupSwitch(stringResource(R.string.search_the_web), stringResource(R.string.search_the_web_sub), s.webSearch, Icons.Outlined.Language) { on -> set { it.copy(webSearch = on) } }
             }
 
@@ -224,21 +225,7 @@ private fun PrivacyAndSecurityGroup(settings: AppSettings) {
                 checked = c.vault.biometricEnabled,
                 icon = Icons.Outlined.Fingerprint,
             ) { on ->
-                if (!on) {
-                    c.vault.disableBiometric()
-                } else if (bioAvailable) {
-                    val activity = context.findActivity()
-                    val cipher = c.vault.biometricEnrolCipher()
-                    if (activity == null || cipher == null) {
-                        Toast.makeText(context, context.getString(R.string.lock_fingerprint_setup_failed), Toast.LENGTH_SHORT).show()
-                    } else {
-                        AppLock.biometricPrompt(activity, context.getString(R.string.lock_fingerprint_enable_title), context.getString(R.string.lock_fingerprint_enable_subtitle), cipher) { unlocked ->
-                            if (!c.vault.finishBiometricEnrol(unlocked)) {
-                                Toast.makeText(context, context.getString(R.string.lock_fingerprint_setup_failed), Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }
-                }
+                if (!on) c.vault.disableBiometric() else if (bioAvailable) AppLock.request = PinRequest.FINGERPRINT
             }
             GroupChoice(stringResource(R.string.lock_again), LockTimeout.entries.map { it to stringResource(it.label) }, settings.lockTimeout, icon = Icons.Outlined.Timer) { t ->
                 c.appScope.launch { c.settings.update { it.copy(lockTimeout = t) } }

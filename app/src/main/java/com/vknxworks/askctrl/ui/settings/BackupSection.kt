@@ -129,7 +129,7 @@ fun BackupGroup() {
                             withContext(Dispatchers.Main) { Toast.makeText(app, R.string.store_locked_projects, Toast.LENGTH_LONG).show() }
                             return@launch
                         }
-                        if (!c.settings.update { SettingsBackups.apply(b.settings, it) }) {
+                        if (!c.settings.update(quiet = true) { SettingsBackups.apply(b.settings, it) }) {
                             // All or nothing: the projects you had come back.
                             c.store.replaceProjects(before)
                             withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_not_saved, Toast.LENGTH_LONG).show() }

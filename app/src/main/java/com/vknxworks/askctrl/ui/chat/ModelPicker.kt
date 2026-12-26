@@ -135,7 +135,7 @@ fun ModelPickerSheet(provider: String, model: String, onDismiss: () -> Unit, onP
 /** Fetches every ready provider's model list (GET /models, which costs nothing) and keeps it for the pickers. */
 fun refreshModelLists(context: Context) {
     val c = context.container
-    if (!c.settings.real.value) return context.toast(R.string.settings_unreadable_send)
+    if (!c.settings.real.value) return c.settings.safe.showNotice()
     context.toast(R.string.getting_lists)
     c.appScope.launch {
         val s = c.settings.settings.value
@@ -164,7 +164,7 @@ fun refreshModelLists(context: Context) {
 /** Tests a provider: its model list (free). Saves the list it got. */
 fun testProvider(context: Context, id: String) {
     val c = context.container
-    if (!c.settings.real.value) return context.toast(R.string.settings_unreadable_send)
+    if (!c.settings.real.value) return c.settings.safe.showNotice()
     if (c.settings.refusal(id) != null) return context.toast(R.string.check_address)
     context.toast(R.string.testing)
     c.appScope.launch {

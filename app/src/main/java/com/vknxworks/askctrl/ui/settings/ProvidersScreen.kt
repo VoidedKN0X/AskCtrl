@@ -163,7 +163,7 @@ fun ProvidersScreen() {
             }
             val id = "ep-${Conversation.newId()}"
             c.appScope.launch {
-                if (c.settings.update { it.copy(endpoints = it.endpoints + CustomEndpoint(id, name, url, emptyList())) }) nav.navigate(ProviderRoute(id))
+                if (c.settings.update(quiet = true) { it.copy(endpoints = it.endpoints + CustomEndpoint(id, name, url, emptyList())) }) nav.navigate(ProviderRoute(id))
                 else ctx.toast(R.string.settings_not_saved)
             }
         }
@@ -221,7 +221,7 @@ fun ProviderScreen(id: String) {
         }
         urlRefused = false
         c.appScope.launch {
-            val ok = c.settings.update { p ->
+            val ok = c.settings.update(quiet = true) { p ->
                 when (id) {
                     Providers.ANTHROPIC -> p.copy(anthropicUrl = u)
                     Providers.OPENAI -> p.copy(openaiUrl = u)
@@ -298,7 +298,7 @@ fun ProviderScreen(id: String) {
                         val u = if (id == Providers.ANTHROPIC) Api.ANTHROPIC_URL else Api.OPENAI_URL
                         url = u
                         c.appScope.launch {
-                            val ok = c.settings.update { p -> if (id == Providers.ANTHROPIC) p.copy(anthropicUrl = u) else p.copy(openaiUrl = u) }
+                            val ok = c.settings.update(quiet = true) { p -> if (id == Providers.ANTHROPIC) p.copy(anthropicUrl = u) else p.copy(openaiUrl = u) }
                             if (ok) c.settings.addressChecked(id)
                             ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                         }
@@ -313,7 +313,7 @@ fun ProviderScreen(id: String) {
                             IconButton(onClick = {
                                 val n = name.trim()
                                 c.appScope.launch {
-                                    val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(name = n) else it }) }
+                                    val ok = c.settings.update(quiet = true) { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(name = n) else it }) }
                                     ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                                 }
                             }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) }
@@ -333,7 +333,7 @@ fun ProviderScreen(id: String) {
                             IconButton(onClick = {
                                 val list = models.split(',').map { it.trim() }.filter { it.isNotEmpty() }
                                 c.appScope.launch {
-                                    val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(models = list) else it }) }
+                                    val ok = c.settings.update(quiet = true) { p -> p.copy(endpoints = p.endpoints.map { if (it.id == id) it.copy(models = list) else it }) }
                                     ctx.toast(if (ok) R.string.saved else R.string.settings_not_saved)
                                 }
                             }) { Icon(Icons.Outlined.CheckCircle, stringResource(R.string.save), tint = CtrlColors.AccentText) }
@@ -364,7 +364,7 @@ fun ProviderScreen(id: String) {
         ConfirmDialog(stringResource(R.string.remove_server_title), stringResource(R.string.remove_server_body), stringResource(R.string.remove), onDismiss = { removingServer = false }) {
             removingServer = false
             c.appScope.launch {
-                val ok = c.settings.update { p -> p.copy(endpoints = p.endpoints.filter { it.id != id }, modelLists = p.modelLists - id) }
+                val ok = c.settings.update(quiet = true) { p -> p.copy(endpoints = p.endpoints.filter { it.id != id }, modelLists = p.modelLists - id) }
                 if (ok) withContext(Dispatchers.IO) { c.apiKeys.set(id, "") }
                 ctx.toast(if (ok) R.string.removed else R.string.settings_not_saved)
             }
@@ -385,7 +385,7 @@ fun AboutYouScreen() {
     LaunchedEffect(field.typed) {
         val text = field.toSave(c.settings.settings.value.aboutYou) ?: return@LaunchedEffect
         kotlinx.coroutines.delay(600)
-        if (!c.settings.update { it.copy(aboutYou = text) }) ctx.toast(R.string.settings_not_saved)
+        if (!c.settings.update(quiet = true) { it.copy(aboutYou = text) }) ctx.toast(R.string.settings_not_saved)
     }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.about_you))

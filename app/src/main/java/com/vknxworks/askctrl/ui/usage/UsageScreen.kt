@@ -53,6 +53,7 @@ import com.vknxworks.askctrl.ui.components.MessageView
 import com.vknxworks.askctrl.ui.components.SectionLabel
 import com.vknxworks.askctrl.ui.components.TabTitle
 import com.vknxworks.askctrl.ui.components.plural
+import com.vknxworks.askctrl.ui.components.providerName
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.nav.UsageRoute
 import com.vknxworks.askctrl.ui.nav.rememberTabScrollState
@@ -135,7 +136,7 @@ fun UsageScreen() {
                 Kind.OPENAI -> stringResource(R.string.usage_footer_openai)
                 Kind.COMPATIBLE -> stringResource(R.string.usage_footer_other)
             }
-            Group(Providers.name(s, prov), footer = footer) {
+            Group(providerName(s, prov), footer = footer) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row {
                         Stat(Models.money(sum.cost), stringResource(R.string.cost), Modifier.weight(1f))

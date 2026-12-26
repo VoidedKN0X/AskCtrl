@@ -48,6 +48,7 @@
     <string name="lock_repeat_pin">Dieselbe PIN noch einmal eingeben</string>
     <string name="lock_pin_too_easy">Zu leicht zu erraten. Wähle eine weniger offensichtliche PIN.</string>
     <string name="lock_pin_mismatch">Die PINs stimmen nicht überein. Fang noch einmal an.</string>
+    <string name="lock_saving">Wird gespeichert…</string>
     <string name="lock_save_failed">PIN konnte nicht gespeichert werden. Versuche es erneut.</string>
     <string name="lock_off_failed">Die Sperre konnte nicht ausgeschaltet werden und ist noch an. Versuche es noch einmal.</string>
     <string name="lock_ok">OK</string>
@@ -92,7 +93,7 @@
     <string name="lock_erase_continue">Weiter</string>
     <string name="lock_erase_sure_title">Endgültig löschen?</string>
     <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. Deine Chats und Projekte, deine API-Schlüssel und dein Text unter „Über dich“ sind endgültig weg; die Schlüssel musst du neu eingeben.</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von AskCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
     <string name="lock_forgot_confirm">Alles löschen</string>
     <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Handys. Wenn du sie vergisst, muss alles in AskCtrl gelöscht werden, auch deine Chats und API-Schlüssel.</string>
     <string name="privacy_footer">Solange AskCtrl gesperrt ist, wird nichts angezeigt; Antworten, die gerade entstehen, kommen im Hintergrund weiter an.</string>
@@ -171,6 +172,7 @@
     <string name="send">Senden</string>
     <string name="stop">Stoppen</string>
     <string name="add_key">Schlüssel hinzufügen</string>
+    <string name="own_server">Dein eigener Server</string>
     <string name="add_key_banner">Füge deinen API-Schlüssel von %1$s hinzu, um zu chatten</string>
     <string name="add_key_first">Füge zuerst deinen API-Schlüssel von %1$s hinzu</string>
     <string name="stop_first">Stoppe zuerst die Antwort</string>

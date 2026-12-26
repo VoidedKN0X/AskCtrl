@@ -125,6 +125,7 @@ import com.vknxworks.askctrl.ui.components.TextPromptDialog
 import com.vknxworks.askctrl.ui.components.copyText
 import com.vknxworks.askctrl.ui.components.openUrl
 import com.vknxworks.askctrl.ui.components.plural
+import com.vknxworks.askctrl.ui.components.providerName
 import com.vknxworks.askctrl.ui.components.toast
 import com.vknxworks.askctrl.ui.lock.AppLock
 import com.vknxworks.askctrl.ui.nav.ChatRoute
@@ -198,6 +199,8 @@ fun ChatScreen(route: ChatRoute) {
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     var selectText by remember { mutableStateOf<String?>(null) }
+    // Tapped Send while the settings can't be read: a dialog, because a toast cuts the text off at the largest text sizes.
+    var notSent by remember { mutableStateOf(false) }
 
     // Closed (popped off the back stack): unsent attachments go with the draft.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -258,11 +261,15 @@ fun ChatScreen(route: ChatRoute) {
         if (body.isBlank() && pending.isEmpty()) return
         // Nothing is saved for it: the chat would keep a provider that isn't the one you chose.
         if (!c.settings.real.value || draft.withoutSettings) {
-            context.toast(R.string.settings_unreadable_send)
+            notSent = true
             return
         }
         if (!ready) {
-            if (keysTrouble != null) context.toast(R.string.keys_unreadable_short) else context.toast(context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
+            when {
+                Providers.get(s, conv.provider) == null -> context.toast(R.string.err_no_provider)
+                keysTrouble != null -> context.toast(R.string.keys_unreadable_short)
+                else -> context.toast(context.getString(R.string.add_key_first, Providers.name(s, conv.provider)))
+            }
             return
         }
         if (!c.store.available) {
@@ -285,8 +292,16 @@ fun ChatScreen(route: ChatRoute) {
         if (busy) return
         val parent = conv.node(answerId)?.parent ?: return
         val (prov, model) = other ?: (conv.provider to conv.model)
+        if (!c.settings.real.value) {
+            notSent = true
+            return
+        }
         if (!Providers.ready(s, keys, prov)) {
-            if (keysTrouble != null) context.toast(R.string.keys_unreadable_short) else context.toast(context.getString(R.string.add_key_first, Providers.name(s, prov)))
+            when {
+                Providers.get(s, prov) == null -> context.toast(R.string.err_no_provider)
+                keysTrouble != null -> context.toast(R.string.keys_unreadable_short)
+                else -> context.toast(context.getString(R.string.add_key_first, Providers.name(s, prov)))
+            }
             return
         }
         c.generator.generate(conv.id, parent, prov, model)
@@ -385,6 +400,8 @@ fun ChatScreen(route: ChatRoute) {
         // The composer.
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Gutter, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!ready) {
+                // Without the settings, or when its server was removed, nothing is known about this chat's provider: no key would help.
+                val gone = Providers.get(s, conv.provider) == null
                 // Narrow or large text: the button goes under the message, so the message isn't squeezed to a word a line.
                 androidx.compose.foundation.layout.BoxWithConstraints(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, RoundedCornerShape(18.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
@@ -394,10 +411,23 @@ fun ChatScreen(route: ChatRoute) {
                         Row(m, verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.Key, null, Modifier.size(20.dp), tint = CtrlColors.Muted)
                             Spacer(Modifier.width(10.dp))
-                            Text(if (keysTrouble != null) stringResource(R.string.keys_unreadable_short) else stringResource(R.string.add_key_banner, Providers.name(s, conv.provider)), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                when {
+                                    !real -> stringResource(R.string.settings_unreadable)
+                                    gone -> stringResource(R.string.err_no_provider)
+                                    keysTrouble != null -> stringResource(R.string.keys_unreadable_short)
+                                    else -> stringResource(R.string.add_key_banner, Providers.name(s, conv.provider))
+                                },
+                                style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                    val button = @Composable { m: Modifier -> TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }, modifier = m) { Text(stringResource(if (keysTrouble != null) R.string.keys_unreadable_more else R.string.add_key)) } }
+                    val button = @Composable { m: Modifier ->
+                        when {
+                            !real -> TextButton(onClick = { c.appScope.launch { if (!c.settings.safe.tryAgain()) context.toast(R.string.settings_unreadable_still) } }, modifier = m) { Text(stringResource(R.string.settings_unreadable_try_again)) }
+                            gone -> Spacer(m)
+                            else -> TextButton(onClick = { nav.navigate(ProviderRoute(conv.provider)) }, modifier = m) { Text(stringResource(if (keysTrouble != null) R.string.keys_unreadable_more else R.string.add_key)) }
+                        }
+                    }
                     if (stacked) {
                         Column(Modifier.fillMaxWidth()) {
                             message(Modifier.padding(top = 8.dp, end = 10.dp))
@@ -537,6 +567,20 @@ fun ChatScreen(route: ChatRoute) {
             update { it.copy(title = t, titled = true) }
         }
     }
+    if (notSent) {
+        CtrlAlertDialog(
+            onDismissRequest = { notSent = false },
+            title = { Text(stringResource(R.string.settings_unreadable), style = MaterialTheme.typography.titleLarge) },
+            text = { Text(stringResource(R.string.settings_unreadable_send), Modifier.verticalScroll(rememberScrollState())) },
+            confirmButton = {
+                TextButton(onClick = {
+                    notSent = false
+                    c.appScope.launch { if (!c.settings.safe.tryAgain()) c.settings.safe.showNotice() }
+                }) { Text(stringResource(R.string.settings_unreadable_try_again)) }
+            },
+            dismissButton = { TextButton(onClick = { notSent = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     if (deleting) {
         ConfirmDialog(stringResource(R.string.delete_chat_title), stringResource(R.string.delete_chat_body), stringResource(R.string.delete), onDismiss = { deleting = false }) {
             deleting = false
@@ -584,7 +628,7 @@ private fun EmptyChat(conv: Conversation) {
             Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(30.dp), tint = CtrlColors.Text)
         }
         Text(stringResource(R.string.how_can_i_help), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-        var sub = stringResource(R.string.model_provider, Models.displayName(conv.model), Providers.name(s, conv.provider))
+        var sub = stringResource(R.string.model_provider, Models.displayName(conv.model), providerName(s, conv.provider))
         c.store.project(conv.project)?.let { sub += "\n" + stringResource(R.string.in_project, it.name) }
         Text(sub, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center)
     }

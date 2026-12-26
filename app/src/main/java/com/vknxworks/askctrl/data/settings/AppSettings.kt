@@ -15,6 +15,9 @@ import com.vknxworks.askctrl.data.core.Models
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -176,14 +179,20 @@ class SettingsRepository(store: DataStore<Preferences>, file: File, private val 
         safe.startOver()
     }
 
-    /** Saves a change. False when that isn't possible: the settings stay as they were. */
-    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean = try {
+    private val _notSaved = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.askctrl.ui.components.NotSavedNotice]). */
+    val notSaved: SharedFlow<Unit> = _notSaved
+
+    /** Saves a change. False when that isn't possible: the settings stay as they were. [quiet]: whoever asks says so itself. */
+    suspend fun update(quiet: Boolean = false, transform: (AppSettings) -> AppSettings): Boolean = try {
         safe.edit { p ->
             val s = transform(decode(p[key]))
             p[key] = json.encodeToString(AppSettings.serializer(), s)
         }
         true
     } catch (e: IOException) {
+        if (!quiet && !safe.unreadable.value) _notSaved.tryEmit(Unit)
         false
     }
 }
