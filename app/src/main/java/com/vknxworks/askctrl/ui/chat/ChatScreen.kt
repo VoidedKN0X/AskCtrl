@@ -110,6 +110,7 @@ import com.vknxworks.askctrl.data.core.Node
 import com.vknxworks.askctrl.data.core.Role
 import com.vknxworks.askctrl.data.now
 import com.vknxworks.askctrl.data.settings.ChosenFile
+import com.vknxworks.askctrl.data.store.ChatStore
 import com.vknxworks.askctrl.data.store.Providers
 import com.vknxworks.askctrl.ui.components.ChoiceSheet
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
@@ -213,8 +214,9 @@ fun ChatScreen(route: ChatRoute) {
     }
 
     if (conv == null) {
-        // Deleted (here or elsewhere).
-        LaunchedEffect(Unit) { nav.back() }
+        // Deleted (here or elsewhere). Not while the chats are still being read, as when Android ended the app behind a file page.
+        val loading = c.store.state.collectAsStateWithLifecycle().value == ChatStore.State.LOADING
+        LaunchedEffect(loading) { if (!loading && c.store.chat(route.id) == null) nav.back() }
         return
     }
 

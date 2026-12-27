@@ -4,6 +4,14 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.10 (2026-12-27)
+
+Not checked on a phone yet.
+
+### Fixed
+- **A chat you export from the chat list or a project is saved also when Android ends AskCtrl behind its file page**, which it does when memory is short. That left an empty file and no message. If the chat can't be read any more, AskCtrl says so and leaves no empty file.
+- An open chat stays open when Android ended AskCtrl in the meantime, also when reading your chats takes a moment. AskCtrl could go back to the list before they were read.
+
 ## v0.1.9 (2026-12-27)
 
 Checked before this release was published, with a made-up AI server on the PC and without a crash of AskCtrl. **On a Samsung Galaxy S9, with a test copy shrunk like the released one:** updating from 0.1.8 with a PIN, a key, a project and a chat, all still there; a new message; a wrong PIN and then the right one; the PIN page on its side in English, German and Dutch, also with larger text and with the phone turned while typing; "Cancel" and Back while the lock is being turned off and on; Settings, light and dark, with normal and larger text; the settings backup, restored after a setting was changed and a project deleted: both were back; the backup over an older, longer file; a chat exported as Markdown; a place that refuses to be written, which says so, leaves no empty file and leaves an older file as it was; and a chat after its server was removed. **On an Android emulator:** settings that can't be read, also at the largest text size: nothing is sent, "Try again" brings the settings back and then the message goes out once; a setting that can't be saved; fingerprint unlock with a stand-in for the finger; the settings backup when Android had ended AskCtrl behind the file page; and the main pages in English, German, French and Dutch, also with the largest text. **Not tried:** a real AI provider in this version, a real fingerprint, and a phone that is really full.

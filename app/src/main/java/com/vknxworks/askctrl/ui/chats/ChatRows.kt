@@ -30,6 +30,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +48,7 @@ import com.vknxworks.askctrl.container
 import com.vknxworks.askctrl.data.core.Conversation
 import com.vknxworks.askctrl.data.core.Models
 import com.vknxworks.askctrl.data.settings.ChosenFile
+import com.vknxworks.askctrl.data.store.ChatStore
 import com.vknxworks.askctrl.ui.chat.safeFileName
 import com.vknxworks.askctrl.ui.components.ChoiceSheet
 import com.vknxworks.askctrl.ui.components.ConfirmDialog
@@ -61,6 +63,7 @@ import com.vknxworks.askctrl.ui.nav.LocalNavigator
 import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.CtrlType
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -68,6 +71,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.withTimeoutOrNull
 
 private fun startOfToday(): Long = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toEpochSecond()
 
@@ -103,7 +107,6 @@ class ChatMenuState {
     var renameFor by mutableStateOf<Conversation?>(null)
     var moveFor by mutableStateOf<Conversation?>(null)
     var deleteFor by mutableStateOf<Conversation?>(null)
-    var exportFor: Conversation? = null
 }
 
 /** One chat in a list: title, the last message, model (and project) and time, with its ⋮ menu. */
@@ -153,13 +156,24 @@ fun ChatRow(c: Conversation, showProject: Boolean, menus: ChatMenuState, divider
 fun ChatMenus(menus: ChatMenuState) {
     val ctx = LocalContext.current
     val c = ctx.container
+    // Kept when Android ends the app behind its file page.
+    var exportId by rememberSaveable { mutableStateOf<String?>(null) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/markdown")) { uri ->
-        val conv = menus.exportFor ?: return@rememberLauncherForActivityResult
-        menus.exportFor = null
+        val id = exportId
+        exportId = null
         if (uri == null) return@rememberLauncherForActivityResult
-        val md = conv.toMarkdown(ctx.getString(R.string.you), ctx.getString(R.string.assistant))
         c.appScope.launch {
-            val ok = withContext(Dispatchers.IO) { runCatching { ChosenFile.write(ctx.contentResolver, uri) { it.write(md.toByteArray()) } }.isSuccess }
+            // After such a new start the chats are there a moment later.
+            withTimeoutOrNull(CHATS_READ_MS) { c.store.state.first { it != ChatStore.State.LOADING } }
+            val md = id?.let(c.store::chat)?.toMarkdown(ctx.getString(R.string.you), ctx.getString(R.string.assistant))
+            val ok = withContext(Dispatchers.IO) {
+                if (md == null) {
+                    ChosenFile.deleteIfEmpty(ctx.contentResolver, uri)
+                    false
+                } else {
+                    runCatching { ChosenFile.write(ctx.contentResolver, uri) { it.write(md.toByteArray()) } }.isSuccess
+                }
+            }
             ctx.toast(if (ok) R.string.saved else R.string.write_failed)
         }
     }
@@ -174,7 +188,7 @@ fun ChatMenus(menus: ChatMenuState) {
                 },
                 MenuItem(stringResource(R.string.move_to_project_menu), Icons.Outlined.DriveFileMove) { menus.moveFor = conv },
                 MenuItem(stringResource(R.string.export_markdown), Icons.Outlined.FileDownload) {
-                    menus.exportFor = conv
+                    exportId = conv.id
                     AppLock.expectReturn()
                     export.launch("${safeFileName(conv.displayTitle())}.md")
                 },
@@ -213,3 +227,6 @@ fun ChatMenus(menus: ChatMenuState) {
 
 @Composable
 fun rememberChatMenus() = remember { ChatMenuState() }
+
+/** How long a chosen file waits for the chats to be read. */
+private const val CHATS_READ_MS = 15_000L
