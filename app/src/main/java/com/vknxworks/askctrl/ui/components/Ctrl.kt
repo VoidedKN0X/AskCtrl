@@ -1,5 +1,7 @@
 package com.vknxworks.askctrl.ui.components
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -7,6 +9,8 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import com.vknxworks.askctrl.ui.theme.islandToggle
 import com.vknxworks.askctrl.ui.theme.islandTrack
 import com.vknxworks.askctrl.ui.theme.islandBar
@@ -433,7 +437,7 @@ fun CtrlAlertDialog(
             confirmButton()
         },
         dismissButton = dismissButton,
-        title = title,
+        title = title?.let { titleWithRoom(it, text != null) },
         text = text,
         modifier = Modifier.border(1.dp, CtrlColors.Outline, CtrlShapes.Dialog),
         shape = CtrlShapes.Dialog,
@@ -442,6 +446,14 @@ fun CtrlAlertDialog(
         textContentColor = CtrlColors.Muted,
         tonalElevation = 0.dp,
     )
+}
+
+/** A title takes at most a quarter of the window, and scrolls beyond that: with the largest text and the phone on its side it left no room for the text below. */
+@Composable
+private fun titleWithRoom(title: @Composable () -> Unit, hasText: Boolean): @Composable () -> Unit {
+    if (!hasText) return title
+    val most = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height / 4).toDp() }
+    return { Box(Modifier.heightIn(max = most).verticalScroll(rememberScrollState())) { title() } }
 }
 
 /**
