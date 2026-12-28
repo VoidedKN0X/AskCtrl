@@ -6,7 +6,13 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.10 (2026-12-29)
 
-Not checked on a phone yet.
+Checked before this release was published, with a made-up AI server on a computer and test builds shrunk like the released one, without a crash of AskCtrl.
+
+On a Samsung Galaxy S9: the update from 0.1.9 with the app lock on, where the PIN, the API key, a project and a chat were kept, also after a restart, and a new message went out once; a wrong PIN, the PIN page on its side, Cancel and Back while the lock is saved, and the lock off and on again. A chat exported from the chat list and from its own page while Android ended AskCtrl behind its file page: written whole. When a made-up storage app refused, no file was left, and an earlier file stayed as it was.
+
+On an Android emulator: the same from a project, and with the app lock on, where the file was written after the PIN; an open chat that came back after Android had ended AskCtrl, the chat list when that chat was gone, and the message with "Try again" when the chats couldn't be opened; settings that can't be read, with "Try again" and "Start over"; long questions in German with the largest text and the phone on its side, readable to the last word (their pictures from a test build that allows screenshots there); and words typed into a question, still there after turning the phone.
+
+**Not tried:** a real AI provider, a real fingerprint, and a phone that is really full.
 
 ### Fixed
 - **A chat you export from the chat list or a project is saved also when Android ends AskCtrl behind its file page**, which it does when memory is short. That left an empty file and no message. If the chat can't be read any more, AskCtrl says so and leaves no empty file.
