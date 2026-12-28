@@ -11,7 +11,7 @@ Not checked on a phone yet.
 ### Fixed
 - **A chat you export from the chat list or a project is saved also when Android ends AskCtrl behind its file page**, which it does when memory is short. That left an empty file and no message. If the chat can't be read any more, AskCtrl says so and leaves no empty file.
 - An open chat stays open when Android ended AskCtrl in the meantime, also when reading your chats takes a moment. AskCtrl could go back to the list before they were read.
-- A question whose words don't fit on the screen, with large text or the phone on its side, scrolls. The end of it was cut off. A long title above it leaves room for the words.
+- A question whose words don't fit on the screen, with large text or the phone on its side, scrolls. The end of it was cut off. With the phone on its side its title scrolls along with the words.
 
 ## v0.1.9 (2026-12-27)
 
