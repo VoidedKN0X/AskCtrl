@@ -86,7 +86,7 @@ fun TextPromptDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (body != null) {
                     Text(body, style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(12.dp))

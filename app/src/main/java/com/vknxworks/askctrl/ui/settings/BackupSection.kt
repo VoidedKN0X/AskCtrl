@@ -5,6 +5,8 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
@@ -17,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.vknxworks.askctrl.BuildConfig
@@ -117,7 +120,7 @@ fun BackupGroup() {
         CtrlAlertDialog(
             onDismissRequest = { pending = null },
             title = { Text(stringResource(R.string.backup_restore_title), style = MaterialTheme.typography.titleLarge) },
-            text = { Text(stringResource(R.string.backup_restore_body, b.created?.take(10) ?: "?", b.projects.size, c.store.projects.value.size), style = MaterialTheme.typography.bodyMedium) },
+            text = { Text(stringResource(R.string.backup_restore_body, b.created?.take(10) ?: "?", b.projects.size, c.store.projects.value.size), Modifier.verticalScroll(rememberScrollState()), style = MaterialTheme.typography.bodyMedium) },
             confirmButton = {
                 TextButton(onClick = {
                     pending = null
