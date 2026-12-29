@@ -44,6 +44,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 - **Launcher shortcuts:** New chat, Projects, Usage
 - **English, Dutch, French and German**, following your phone's language
 - **Ctrl look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (AskCtrl's is a warm stone, or your wallpaper's), your phone's own fonts; landscape, tablet and foldable layouts
+- **Short vibrations** when you switch tabs, flip a switch, send a message, change to another version of an answer or type your PIN; a firmer one after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 ## Requirements
 
@@ -168,8 +169,6 @@ You need [Android Studio](https://developer.android.com/studio), or JDK 17 and t
 ## Support the project
 
 AskCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). In the app, tap your profile picture: **About** at the bottom of the You page has **Support AskCtrl** and **Report a bug**, which opens the [issue tracker](https://github.com/VoidedKN0X/AskCtrl/issues). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/AskCtrl/issues/new/choose). Starring the repo helps too.
-
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
 
 ## The Ctrl series
 
