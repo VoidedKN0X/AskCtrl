@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -235,7 +236,7 @@ fun ProviderScreen(id: String) {
 
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(prov.name)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
             val footer = stringResource(
                 when (prov.kind) {
                     Kind.ANTHROPIC -> R.string.key_footer_anthropic
@@ -389,7 +390,7 @@ fun AboutYouScreen() {
     }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.about_you))
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
+        Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
             Text(stringResource(R.string.about_you_intro), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, modifier = Modifier.padding(horizontal = Gutter + 4.dp, vertical = 4.dp))
             Group(footer = stringResource(R.string.about_you_example)) {
                 CtrlTextField(
