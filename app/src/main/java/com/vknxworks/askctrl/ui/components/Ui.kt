@@ -97,7 +97,7 @@ fun ScreenTopBar(
             title,
             style = MaterialTheme.typography.titleLarge,
             color = CtrlColors.Text,
-            maxLines = 1,
+            maxLines = linesAt(1),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
@@ -225,18 +225,20 @@ fun GroupRow(
             Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = titleColor, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = titleColor, maxLines = 6, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = CtrlColors.Muted,
-                    maxLines = 6,
+                    maxLines = 10,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            // With large text the value stands under the name: beside it, both would lose their ends.
+            if (value != null && largeText()) Text(value, style = CtrlType.Data, color = CtrlColors.Muted)
         }
-        if (value != null) {
+        if (value != null && !largeText()) {
             Spacer(Modifier.width(12.dp))
             Text(value, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -270,7 +272,7 @@ fun GroupSwitch(title: String, subtitle: String? = null, checked: Boolean, icon:
             Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = CtrlColors.Text, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = CtrlColors.Text)
             if (!subtitle.isNullOrBlank()) {
                 // A switch's explanation is read before turning it on or off: never cut short (large text, long translations).
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted)

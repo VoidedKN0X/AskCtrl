@@ -1,5 +1,6 @@
 package com.vknxworks.askctrl.ui.chat
 
+import com.vknxworks.askctrl.ui.components.linesAt
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -8,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.foundation.clickable
@@ -344,7 +346,7 @@ fun ChatScreen(route: ChatRoute) {
             Text(
                 title,
                 style = MaterialTheme.typography.titleLarge,
-                maxLines = 1,
+                maxLines = linesAt(1),
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable { renaming = true }.padding(vertical = 4.dp),
             )
@@ -508,7 +510,7 @@ fun ChatScreen(route: ChatRoute) {
             MenuSheet(null, items) { if (sheet == Sheet.Menu) sheet = null }
         }
         Sheet.Attach -> CtrlBottomSheet(onDismissRequest = { sheet = null }) {
-            Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 GroupRow(stringResource(R.string.photo_or_image), icon = Icons.Outlined.Image) {
                     sheet = null
                     AppLock.expectReturn()
@@ -698,7 +700,7 @@ private fun EditCard(n: Node, onCancel: () -> Unit, onSend: (String) -> Unit) {
     ) {
         CtrlTextField(t, { t = it }, Modifier.fillMaxWidth().heightIn(max = 260.dp), keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
         Text(stringResource(R.string.edit_note), style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel), color = CtrlColors.Text) }
             TextButton(onClick = { if (t.isNotBlank() || n.attachments.isNotEmpty()) onSend(t) }) { Text(stringResource(R.string.send)) }
         }
@@ -740,7 +742,7 @@ private fun Answer(conv: Conversation, n: Node, live: Live?, onRegenerate: () ->
             if (status != null) Row(verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = CtrlColors.AccentText)
                 Spacer(Modifier.width(10.dp))
-                Text(status, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(status, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
             }
         }
         if (text.isNotEmpty()) MdView(text)
@@ -820,13 +822,13 @@ private fun AttachmentChip(a: Attachment, onRemove: (() -> Unit)?) {
         }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.widthIn(max = 140.dp)) {
-            Text(a.name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            Text(a.name, style = MaterialTheme.typography.labelLarge, maxLines = linesAt(1), overflow = TextOverflow.MiddleEllipsis)
             val kind = when (a.kind) {
                 com.vknxworks.askctrl.data.core.AttachKind.IMAGE -> stringResource(R.string.image)
                 com.vknxworks.askctrl.data.core.AttachKind.PDF -> "PDF"
                 com.vknxworks.askctrl.data.core.AttachKind.TEXT -> stringResource(R.string.text)
             }
-            Text("$kind · ${Attachments.humanSize(a.size)}", style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("$kind · ${Attachments.humanSize(a.size)}", style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
         }
         if (onRemove != null) {
             SmallAction(Icons.Outlined.Close, stringResource(R.string.remove), onClick = onRemove)

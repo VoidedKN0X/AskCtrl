@@ -1,5 +1,6 @@
 package com.vknxworks.askctrl.ui.settings
 
+import com.vknxworks.askctrl.ui.components.linesAt
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -133,7 +134,7 @@ fun YouScreen() {
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
                     Text(
                         if (store == com.vknxworks.askctrl.data.store.ChatStore.State.LOCKED) stringResource(R.string.store_locked)
                         else plural(R.string.n_chat_one, R.string.n_chat_other, chats.size.toLong()) + " · " + plural(R.string.n_project_one, R.string.n_project_other, projects.size.toLong()),

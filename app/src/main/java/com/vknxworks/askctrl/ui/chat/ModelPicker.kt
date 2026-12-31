@@ -1,5 +1,6 @@
 package com.vknxworks.askctrl.ui.chat
 
+import com.vknxworks.askctrl.ui.components.linesAt
 import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -89,8 +90,8 @@ fun ModelPickerSheet(provider: String, model: String, onDismiss: () -> Unit, onP
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(name, style = MaterialTheme.typography.bodyLarge, color = if (selected) CtrlColors.AccentText else CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (name != id) Text(id, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(name, style = MaterialTheme.typography.bodyLarge, color = if (selected) CtrlColors.AccentText else CtrlColors.Text, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
+                            if (name != id) Text(id, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
                         }
                         Models.known(id)?.let { k ->
                             Spacer(Modifier.width(8.dp))

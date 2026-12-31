@@ -1,5 +1,6 @@
 package com.vknxworks.askctrl.ui.chats
 
+import com.vknxworks.askctrl.ui.components.linesAt
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -132,7 +133,7 @@ fun ChatRow(c: Conversation, showProject: Boolean, menus: ChatMenuState, divider
                     CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = CtrlColors.AccentText)
                     Spacer(Modifier.width(6.dp))
                 }
-                Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), maxLines = linesAt(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
                 Text(whenText(c.updated), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -140,7 +141,7 @@ fun ChatRow(c: Conversation, showProject: Boolean, menus: ChatMenuState, divider
             if (snippet.isNotEmpty()) Text(snippet, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             var meta = Models.shortName(c.model)
             if (showProject) container.store.project(c.project)?.let { meta += " · ${it.name}" }
-            Text(meta, style = MaterialTheme.typography.labelMedium, color = CtrlColors.AccentText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(meta, style = MaterialTheme.typography.labelMedium, color = CtrlColors.AccentText, maxLines = linesAt(1), overflow = TextOverflow.Ellipsis)
         }
         val desc = stringResource(R.string.more)
         Icon(
