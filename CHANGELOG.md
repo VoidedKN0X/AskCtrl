@@ -10,6 +10,7 @@ Not checked on a phone yet.
 
 ### Fixed
 - With the phone on its side, the panel for adding something to a message scrolls to its last line.
+- A field low on a page no longer ends up behind the keyboard: a provider's API key and address, and, with the phone on its side, "About you" and a project's instructions.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With the phone on its side and the keyboard open, a chat's title makes room for the message field, and the message field for an earlier message you edit. Files you attached aren't shown then; the "+" is coloured instead.
 - What you changed in an earlier message is no longer lost when that message is scrolled off the page before you send it.
