@@ -77,6 +77,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -130,6 +131,7 @@ import com.vknxworks.askctrl.ui.components.openUrl
 import com.vknxworks.askctrl.ui.components.plural
 import com.vknxworks.askctrl.ui.components.providerName
 import com.vknxworks.askctrl.ui.components.toast
+import com.vknxworks.askctrl.ui.components.keyboardOnItsSide
 import com.vknxworks.askctrl.ui.lock.AppLock
 import com.vknxworks.askctrl.ui.nav.ChatRoute
 import com.vknxworks.askctrl.ui.nav.LocalNavigator
@@ -336,7 +338,10 @@ fun ChatScreen(route: ChatRoute) {
 
     Column(Modifier.fillMaxSize().imePadding()) {
         // Top bar: back, the title (tap to rename), the model, the menu.
-        Row(
+        // Its menus and questions stand outside it: nothing goes away with it.
+        val low = keyboardOnItsSide()
+        if (low) Spacer(Modifier.statusBarsPadding())
+        else Row(
             Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 72.dp).padding(horizontal = Gutter, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -401,8 +406,8 @@ fun ChatScreen(route: ChatRoute) {
             }
         }
 
-        // The composer.
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Gutter, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The composer. While an earlier message is edited on a phone on its side, the keyboard leaves room for that one only.
+        if (!low || editing == null) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Gutter, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!ready) {
                 // Without the settings, or when its server was removed, nothing is known about this chat's provider: no key would help.
                 val gone = Providers.get(s, conv.provider) == null
@@ -445,7 +450,8 @@ fun ChatScreen(route: ChatRoute) {
                     }
                 }
             }
-            if (pending.isNotEmpty()) {
+            // No room for them next to the keyboard on its side: the "+" is coloured then.
+            if (pending.isNotEmpty() && !low) {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (a in pending.toList()) AttachmentChip(a) {
                         pending.remove(a)
@@ -454,7 +460,7 @@ fun ChatScreen(route: ChatRoute) {
                 }
             }
             Row(verticalAlignment = Alignment.Bottom) {
-                CtrlSquareButton(Icons.Outlined.Add, stringResource(R.string.attach), onClick = { sheet = Sheet.Attach }, size = 52.dp)
+                CtrlSquareButton(Icons.Outlined.Add, stringResource(R.string.attach), onClick = { sheet = Sheet.Attach }, size = 52.dp, tint = if (low && pending.isNotEmpty()) CtrlColors.AccentText else CtrlColors.Text)
                 Spacer(Modifier.width(8.dp))
                 CtrlTextField(
                     value = text,
@@ -693,7 +699,8 @@ private fun UserMessage(conv: Conversation, n: Node, onSwitch: (Int) -> Unit, on
 /** Editing an earlier message: an editor in its place; sending makes a new branch from there. */
 @Composable
 private fun EditCard(n: Node, onCancel: () -> Unit, onSend: (String) -> Unit) {
-    var t by remember(n.id) { mutableStateOf(n.text) }
+    // Kept while the message is scrolled off the page.
+    var t by rememberSaveable(n.id) { mutableStateOf(n.text) }
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, RoundedCornerShape(22.dp)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

@@ -1,9 +1,5 @@
 package com.vknxworks.askctrl.ui.components
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import com.vknxworks.askctrl.ui.theme.glass
 
-import com.vknxworks.askctrl.ui.theme.PulseColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,9 +11,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,9 +24,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -67,6 +67,8 @@ import com.vknxworks.askctrl.ui.theme.CtrlColors
 import com.vknxworks.askctrl.ui.theme.CtrlShapes
 import com.vknxworks.askctrl.ui.theme.CtrlType
 import com.vknxworks.askctrl.ui.theme.Gutter
+import com.vknxworks.askctrl.ui.theme.PulseColors
+import com.vknxworks.askctrl.ui.theme.glass
 
 // ---------- Top bars ----------
 
@@ -134,6 +136,12 @@ fun TabTitle(
         Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = CtrlColors.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
+
+/** The keyboard is open on a phone on its side: there is room for a page's title or for the field under it, not for both. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun keyboardOnItsSide(): Boolean = WindowInsets.isImeVisible &&
+    with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toDp() < 480.dp }
 
 /**
  * The profile picture; tapping it opens the You page with Settings, Backup and About (there is no
