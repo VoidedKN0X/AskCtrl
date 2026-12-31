@@ -87,18 +87,6 @@ class ChatStore(
     private val _projects = MutableStateFlow<List<Project>>(emptyList())
     val projects: StateFlow<List<Project>> = _projects
 
-    init {
-        scope.launch(io) {
-            load()
-            for (pause in retries) {
-                if (_state.value != State.LOCKED) break
-                delay(pause)
-                keys.reset()
-                load()
-            }
-        }
-    }
-
     /** Never makes a key where something sealed is waiting for the one it was sealed with. */
     private fun key(): ByteArray? = keys.get(create = !anythingKept())
 
@@ -164,6 +152,18 @@ class ChatStore(
     }
 
     val available: Boolean get() = _state.value == State.READY
+
+    init {
+        scope.launch(io) {
+            load()
+            for (pause in retries) {
+                if (_state.value != State.LOCKED) break
+                delay(pause)
+                keys.reset()
+                load()
+            }
+        }
+    }
 
     private fun safe(id: String) = id.isNotEmpty() && id.length <= 64 && id.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' }
 

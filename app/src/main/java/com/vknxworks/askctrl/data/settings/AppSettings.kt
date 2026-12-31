@@ -138,18 +138,6 @@ class SettingsRepository(store: DataStore<Preferences>, file: File, private val 
      */
     val real: StateFlow<Boolean> = _real
 
-    init {
-        scope.launch {
-            safe.dataOrCautious.collect { p ->
-                val saved = p !== safe.cautious
-                if (!saved) _real.value = false
-                current.value = decode(p[key])
-                _real.value = saved
-                read.value = true
-            }
-        }
-    }
-
     private fun decodeOrNull(text: String): AppSettings? = runCatching { json.decodeFromString(AppSettings.serializer(), text) }.getOrNull()
 
     /** No text is a first start; one that can't be read never gets here ([safe]). */
@@ -183,6 +171,18 @@ class SettingsRepository(store: DataStore<Preferences>, file: File, private val 
 
     /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.askctrl.ui.components.NotSavedNotice]). */
     val notSaved: SharedFlow<Unit> = _notSaved
+
+    init {
+        scope.launch {
+            safe.dataOrCautious.collect { p ->
+                val saved = p !== safe.cautious
+                if (!saved) _real.value = false
+                current.value = decode(p[key])
+                _real.value = saved
+                read.value = true
+            }
+        }
+    }
 
     /** Saves a change. False when that isn't possible: the settings stay as they were. [quiet]: whoever asks says so itself. */
     suspend fun update(quiet: Boolean = false, transform: (AppSettings) -> AppSettings): Boolean = try {
