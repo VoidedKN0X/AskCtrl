@@ -16,6 +16,7 @@ Not checked on a phone yet.
 - What you changed in an earlier message is no longer lost when that message is scrolled off the page before you send it.
 - A panel from the bottom that is almost as tall as the screen could stick, with the phone on its side and large text: no tap and no Back closed it. It keeps a fixed distance from the top now. This was seen in two other apps of this series that have the same kind of panel, not in AskCtrl.
 - With large text, a setting's choice stands under its name, and more of names, chats and models is shown before it's cut off. A question's buttons that don't fit beside each other go below each other.
+- In light mode, a switch that is on is easier to see: a darker colour behind its white knob.
 
 ## v0.1.10 (2026-12-29)
 
