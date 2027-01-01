@@ -1,6 +1,4 @@
 package com.vknxworks.askctrl.ui.nav
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.displayCutout
@@ -202,9 +200,7 @@ private fun PhoneLayout(
 
     CompositionLocalProvider(LocalBottomClearance provides if (showTabs) overlayHeight else 0.dp) {
         Box(Modifier.fillMaxSize()) {
-            // The page comes from the layout with the rail, which had kept it clear of the navigation bar. Without a word about that here it
-            // went on leaving that height out, and the keyboard covered as much of the field above it.
-            Box(Modifier.fillMaxSize().consumeWindowInsets(WindowInsets(0, 0, 0, 0))) { host() }
+            host()
             AnimatedVisibility(
                 visible = showTabs,
                 enter = fadeIn() + slideInVertically { it / 2 },
