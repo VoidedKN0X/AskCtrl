@@ -412,8 +412,9 @@ fun ChatScreen(route: ChatRoute) {
                 // Without the settings, or when its server was removed, nothing is known about this chat's provider: no key would help.
                 val gone = Providers.get(s, conv.provider) == null
                 // Narrow or large text: the button goes under the message, so the message isn't squeezed to a word a line.
+                // The message field gets its room first; this takes what is left and scrolls: with large text on a phone on its side it pushed the field behind the keyboard.
                 androidx.compose.foundation.layout.BoxWithConstraints(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, RoundedCornerShape(18.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                    Modifier.weight(1f, fill = false).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CtrlColors.Surface).border(1.dp, CtrlColors.Outline, RoundedCornerShape(18.dp)).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                 ) {
                     val stacked = maxWidth / androidx.compose.ui.platform.LocalDensity.current.fontScale < 300.dp
                     val message = @Composable { m: Modifier ->
