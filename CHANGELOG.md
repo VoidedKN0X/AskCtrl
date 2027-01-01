@@ -13,6 +13,7 @@ Not checked on a phone yet.
 - A field low on a page no longer ends up behind the keyboard: a provider's API key and address, and, with the phone on its side, "About you" and a project's instructions.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With the phone on its side and the keyboard open, a chat's title makes room for the message field, and the message field for an earlier message you edit. Files you attached aren't shown then; the "+" is coloured instead.
+- With large text and the phone on its side, the note that an API key is missing no longer pushes the message field behind the keyboard. The note scrolls when it has less room.
 - What you changed in an earlier message is no longer lost when that message is scrolled off the page before you send it.
 - A panel from the bottom that is almost as tall as the screen could stick, with the phone on its side and large text: no tap and no Back closed it. It keeps a fixed distance from the top now. This was seen in two other apps of this series that have the same kind of panel, not in AskCtrl.
 - With large text, a setting's choice stands under its name, and more of names, chats and models is shown before it's cut off. A question's buttons that don't fit beside each other go below each other.
