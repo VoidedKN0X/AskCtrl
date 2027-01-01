@@ -4,7 +4,7 @@ What changed in each AskCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.11 (2026-12-31)
+## v0.1.11 (2027-01-01)
 
 Not checked on a phone yet.
 
@@ -14,6 +14,7 @@ Not checked on a phone yet.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With the phone on its side and the keyboard open, a chat's title makes room for the message field, and the message field for an earlier message you edit. Files you attached aren't shown then; the "+" is coloured instead.
 - What you changed in an earlier message is no longer lost when that message is scrolled off the page before you send it.
+- A panel from the bottom that is almost as tall as the screen could stick, with the phone on its side and large text: no tap and no Back closed it. It keeps a fixed distance from the top now. This was seen in two other apps of this series that have the same kind of panel, not in AskCtrl.
 - With large text, a setting's choice stands under its name, and more of names, chats and models is shown before it's cut off. A question's buttons that don't fit beside each other go below each other.
 
 ## v0.1.10 (2026-12-29)
