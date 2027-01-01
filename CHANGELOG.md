@@ -6,7 +6,13 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.11 (2027-01-01)
 
-Not checked on a phone yet.
+Checked before this release was published, with a made-up AI server on a computer and without a crash of AskCtrl.
+
+**On a Samsung Galaxy S9**, with test builds shrunk like the released one: the update from 0.1.10 with the app lock on, where the PIN, the API key, a project and a chat were kept, also after a restart, and a new message went out once; a wrong PIN; the PIN page on its side in English, German and Dutch; Cancel and Back while the lock is saved, and the lock off and on again; the settings in light and dark mode. With the phone on its side, in English and in German with the largest text: a message typed, an earlier message edited, and the last switch of the panel behind the "+" tapped.
+
+**On an Android emulator:** the same, and the message field with a file attached and with the note that an API key is missing; a chat's menu at six heights and text sizes, tapped and closed with Back; a chat renamed with the phone on its side; every setting, "About you", a project and a provider changed, and still there after a new start; the settings and projects saved to a file and brought back, a broken file refused, and a chat exported; a wrong PIN in German with the phone on its side. In a test build that isn't shrunk: every page with its panels and questions in German and French with the largest text, upright and on its side.
+
+**Not tried:** a real AI provider, a real fingerprint, and TalkBack.
 
 ### Fixed
 - With the phone on its side, the panel for adding something to a message scrolls to its last line.
