@@ -135,6 +135,8 @@ While AskCtrl is locked nothing is shown; answers being written keep coming in t
 
 Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/AskCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
+**Certificate authorities:** AskCtrl checks the certificates of the servers it talks to (Anthropic and OpenAI too) with Android's own list and the ones you installed yourself in Android's settings, so a server with its own certificate authority works too. Only install a certificate authority you trust.
+
 ## What AskCtrl can't do on Android
 
 - **Voice input and voice mode:** AskCtrl has no microphone permission; use your keyboard's voice typing if it has one. Voice mode, image generation, artifacts/canvas, memory across chats and syncing with claude.ai or chatgpt.com belong to the subscription apps and accounts, not to the APIs AskCtrl uses (and a subscription can't be used through an API key).
