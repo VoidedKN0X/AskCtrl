@@ -112,6 +112,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.remember
 import com.vknxworks.askctrl.ui.theme.CtrlColors
+import com.vknxworks.askctrl.ui.theme.LocalCtrlColors
 import com.vknxworks.askctrl.ui.theme.CtrlShapes
 import com.vknxworks.askctrl.ui.theme.CtrlType
 
@@ -290,7 +291,9 @@ fun CtrlAvatar(
 /** The Ctrl switch: a 52x32dp rounded rectangle with a 24dp square knob. */
 @Composable
 fun CtrlSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    val track by animateColorAsState(if (checked) CtrlColors.Accent else CtrlColors.SwitchTrackOff, label = "switch-track")
+    // the darker colour in light mode: the white knob needs 3:1 against it
+    val on = if (LocalCtrlColors.current.isDark) CtrlColors.Accent else CtrlColors.AccentText
+    val track by animateColorAsState(if (checked) on else CtrlColors.SwitchTrackOff, label = "switch-track")
     val knob by animateColorAsState(if (checked) Color.White else CtrlColors.SwitchKnobOff, label = "switch-knob")
     val x by animateDpAsState(if (checked) 20.dp else 0.dp, animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = androidx.compose.animation.core.Spring.StiffnessMedium), label = "switch-x")
     val shape = RoundedCornerShape(percent = 50)
